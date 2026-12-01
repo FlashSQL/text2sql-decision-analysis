@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Figure 2: average number of decisions per question, grouped by decision type.
 
-Reads results/tables/figure2_data.json (written by make_sec2.py).
+Reads results/tables/figure2_data.json (written by make_benchmark_tables.py).
 Writes results/figures/figure2.pdf. Needs matplotlib.
 
     python3 analysis/plot_figure2.py

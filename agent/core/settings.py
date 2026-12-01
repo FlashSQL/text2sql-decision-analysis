@@ -145,7 +145,7 @@ def seed_from_standard_prompt(prompt: str, dataset: str | None = None) -> str:
 
 @dataclass(frozen=True)
 class Budgets:
-    """Per-episode budgets (part of ``config_sha``); the paper's values come from ``study_v2_arm_budgets``.
+    """Per-episode budgets (part of ``config_sha``); the paper's values come from ``arm_budgets``.
 
     The per-channel limits are safety caps. ``action_units`` is the primary
     cross-tool interaction budget; the three costs make unlike actions
@@ -226,7 +226,7 @@ def arm_default_budgets(arm: str) -> "Budgets":
     return Budgets()
 
 
-def study_v2_arm_budgets(
+def arm_budgets(
     arm: str,
     *,
     probe: int | None = None,

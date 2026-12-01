@@ -7,7 +7,7 @@ results/judgments/benchmark/checked_candidates.csv and
 results/judgments/benchmark/expert_review.csv for the Section 2.2 and 2.5 counts.
 Writes results/tables/. No API keys, databases or network needed.
 
-    python3 analysis/make_sec2.py
+    python3 analysis/make_benchmark_tables.py
 """
 import collections, csv, gzip, json
 from pathlib import Path
@@ -126,7 +126,7 @@ def main():
         coverage_agrees=sum(r['agreed_settled_by_standard'] == r['annotation_settled_by_standard'] for r in dec),
         source_agrees=f"{sum(r['agreed_missing_source'] == r['annotation_missing_source'] for r in both_open)}"
                       f"/{len(both_open)}")
-    json.dump(text, open(OUT / 'section2_counts.json', 'w'), indent=1)
+    json.dump(text, open(OUT / 'benchmark_counts.json', 'w'), indent=1)
     print(json.dumps(text, indent=1))
 
 

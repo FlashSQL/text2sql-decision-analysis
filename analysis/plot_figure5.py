@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Figure 5: clarification by list length (GPT-5.5, Sonnet 5, DeepSeek), one column wide.
 
-Reads results/tables/figure5_data.csv (written by make_sec6.py).
+Reads results/tables/figure5_data.csv (written by make_refinement_tables.py).
 Writes results/figures/figure5.pdf.
 
     python3 analysis/plot_figure5.py

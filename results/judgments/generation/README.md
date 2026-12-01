@@ -10,7 +10,7 @@
 | `ex_pass_with_mismatch_sample.csv` | 181 sampled queries | Section 5.3 (1) | LLM reader, Claude Sonnet 5.5, from the question, the gold SQL, Q0 and its decision labels; for BIRD it could run the SQLite database read-only (`database_checked`). The `reason` labels are LLM readings without a separate human review |
 | `ex_fail_all_implemented.csv` | 165 Specified queries | Section 5.3 (3) | `reason`: same reader as the previous row (Claude Sonnet 5.5). `output_difference`, `format_stated_in_input`: LLM reader, Claude Opus 5.5, for the 113 `output_presentation` cases, from the question, both SQL queries and the output decisions. LLM reading without a separate human review |
 
-The reader instructions are in `prompts/judges/section5_case_readers.txt`. Label values were
+The reader instructions are in `prompts/judges/case_readers.txt`. Label values were
 renamed to the paper's terms when the files were written; the original reader value is given in
 brackets below.
 

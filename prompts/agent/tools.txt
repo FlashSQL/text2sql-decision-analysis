@@ -13,12 +13,12 @@ ASK followed by one clarification question: request clarification of query inten
 Same lines without the three DESCRIBE lines (BEAVER offers no DESCRIBE).
 
 === Templates in the code ===
-DESCRIBE (release/agent_standard_v3/study_v3.py DESCRIBE_ACTION_LINES; max_columns=8, page_chars=6000):
+DESCRIBE (agent/runner/agent_loop.py DESCRIBE_ACTION_LINES; max_columns=8, page_chars=6000):
 DESCRIBE {{"table":"<table>","columns":["<column>", ...]}}: return the documentation provided with the benchmark for up to {max_columns} columns of a table in the given schema (for each column, whichever of column name, description, value description and data format is stored, with its source). One action.
 DESCRIBE {{"documents":true}}: list the documents provided with the benchmark for this database (document ID, title, section IDs and headings). One action.
 DESCRIBE {{"document":"<document ID>","section":"<section ID>"}}: return the text of one section of such a document, up to {page_chars} characters per call; add "offset":<number> to continue from the returned next_offset. One action.
 
-ASK (study_v3.ASK_ACTION_SPECIFIED_CAPPED; cap=3):
+ASK (agent_loop.ASK_ACTION_SPECIFIED_CAPPED; cap=3):
 ASK followed by one clarification question: request clarification of query intent, business definitions, and result requirements (one action; at most {cap} ASK actions per episode).
 
 === Budget line closing every turn ===

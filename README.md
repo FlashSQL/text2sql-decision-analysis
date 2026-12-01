@@ -24,21 +24,45 @@ In `decisions.jsonl.gz`, a decision counts as determined by Standard only when `
 
 ## Setup
 
-1. Python 3.12 and `pip install -r requirements.txt`. Regenerating the tables needs only matplotlib
-   (and gnuplot for Figure 3).
-2. Benchmarks. Download BIRD (development set), BEAVER (DW) and Spider 2.0-Lite as described in
-   [`data/README.md`](data/README.md) and put them under `benchmarks/` (`benchmarks/bird/`,
-   `benchmarks/beaver/dev_dw.json`, `benchmarks/spider2-lite/`), or point `BIRD_ROOT`, `BEAVER_DEV_FILE` and
-   `SPIDER2_LITE_ROOT` to them.
-3. MySQL for BEAVER. Load the BEAVER DW dump into a local MySQL database `dw`; the code connects read-only
-   with `BEAVER_MYSQL_HOST`, `BEAVER_MYSQL_USER`, `BEAVER_MYSQL_PASSWORD`, `BEAVER_MYSQL_DATABASE` (defaults
-   `127.0.0.1`, `root`, empty, `dw`).
-4. API keys, in the environment or as `KEY=value` lines in `agent/.env`: `OPENAI_API_KEY` (GPT-4o,
-   GPT-5.5 and the simulated user GPT-5 mini; needed by every live run), `ANTHROPIC_API_KEY` (Claude Sonnet 5),
-   `DEEPSEEK_API_KEY` (DeepSeek-V4 Pro).
-5. BigQuery. 100 of the 115 Spider 2.0-Lite questions of the analysis set run on BigQuery, billed to your
-   Google Cloud project (`GOOGLE_APPLICATION_CREDENTIALS`, `BIGQUERY_PROJECT`). Pass `--backends sqlite` to
-   the agent run scripts to run only the 15 local Spider questions.
+Python 3.12. Regenerating the tables needs only matplotlib (and gnuplot for Figure 3).
+
+```bash
+pip install -r requirements.txt
+```
+
+Download BIRD (development set), BEAVER (DW) and Spider 2.0-Lite as described in
+[`data/README.md`](data/README.md) and put them under `benchmarks/`:
+
+```
+benchmarks/
+  bird/             dev.json, dev_databases/
+  beaver/dev_dw.json
+  spider2-lite/     spider2-lite.jsonl, resource/, evaluation_suite/
+```
+
+or point the code to them:
+
+```bash
+export BIRD_ROOT=<path to bird>
+export BEAVER_DEV_FILE=<path to dev_dw.json>
+export SPIDER2_LITE_ROOT=<path to spider2-lite>
+```
+
+API keys, in the environment or as `KEY=value` lines in `agent/.env`:
+
+```bash
+export OPENAI_API_KEY=<your key>      # GPT-4o, GPT-5.5 and the simulated user (GPT-5 mini); every live run
+export ANTHROPIC_API_KEY=<your key>   # Claude Sonnet 5
+export DEEPSEEK_API_KEY=<your key>    # DeepSeek-V4 Pro
+```
+
+MySQL for BEAVER: load the BEAVER DW dump into a local MySQL database `dw`. The code connects read-only with
+`BEAVER_MYSQL_HOST`, `BEAVER_MYSQL_USER`, `BEAVER_MYSQL_PASSWORD`, `BEAVER_MYSQL_DATABASE` (defaults
+`127.0.0.1`, `root`, empty, `dw`).
+
+BigQuery: 100 of the 115 Spider 2.0-Lite questions of the analysis set run on BigQuery, billed to your Google
+Cloud project (`GOOGLE_APPLICATION_CREDENTIALS`, `BIGQUERY_PROJECT`). Pass `--backends sqlite` to the agent run
+scripts to run only the 15 local Spider questions.
 
 ## Running the experiments
 
@@ -63,20 +87,9 @@ The pipeline, in order:
    `<model>-<dataset>-<condition>-b<budget>`.
 2. **Score EX.** `experiments/score_ex.sh` writes `agent/scores/<run id>/per_item.csv`.
 3. **Judge the decisions.** The judge-calling code is not released; the prompts, models and settings are.
-   Each judge reads one annotated decision from `annotations/decisions.jsonl.gz` together with a run trace
-   (the input and the tool responses before Q0 for acquisition, the SQL query for implementation; the
-   implementation judge never sees the gold SQL). Each prompt file begins with where it was used and its
-   model; the fields it is filled with are the placeholders in braces.
-
-   | Label | Prompt (`prompts/judges/`) | Model | Released labels (`results/judgments/`) |
-   | --- | --- | --- | --- |
-   | Acquisition before Q0 | `acquisition_judge.txt` | `gpt-5-mini-2025-08-07`, reasoning effort low, two passes | `acquisition/acquisition*.jsonl.gz`, `existing_systems/acquisition.jsonl.gz` |
-   | Related calls, Self-check list | `related_call_judge.txt`, `selfcheck_list_match.txt` | `gpt-5-mini-2025-08-07`, reasoning effort low | `acquisition/related_calls.jsonl.gz` |
-   | Clarification requests | `ask_audit_prompt.txt` | `gpt-5.5-2026-04-23`, reasoning effort low, two passes | `acquisition/ask_audit.csv` |
-   | SQL implementation | `implementation_judge_v2_3.txt`, `implementation_alternatives_merge.txt` | `gpt-5-mini-2025-08-07`, reasoning effort low | `generation/implementation.jsonl.gz`, `refinement/*decisions.jsonl.gz`, `existing_systems/implementation.jsonl.gz` |
-   | Clarification delivery | `refinement_clarification_delivery.txt` | `gpt-5-mini-2025-08-07` | `refinement/clarification_delivery.csv` |
-   | Re-examination of "differs" labels | `implementation_differs_recheck.txt` | Claude Opus 5.5 | `judge_validation/` |
-   | Section 5 case readings | `section5_case_readers.txt` | Claude Opus 5.5, Claude Sonnet 5.5 | `generation/*.csv` |
+   Each judge reads one annotated decision from `annotations/decisions.jsonl.gz` together with a run trace.
+   [`prompts/README.md`](prompts/README.md) lists each judge prompt with its model and the label files it
+   produced in `results/judgments/`.
 
 4. **Make the tables.** `analysis/make_all.sh` (below) computes the tables and figures from the label files.
 
@@ -102,12 +115,12 @@ figures to `results/figures/`.
 
 | Paper | Script (`analysis/`) |
 | --- | --- |
-| Tables 1–3, Figure 2 | `make_sec2.py`, `plot_figure2.py` |
-| Section 3.3 judge validation | `make_sec3.py` |
+| Tables 1–3, Figure 2 | `make_benchmark_tables.py`, `plot_figure2.py` |
+| Section 3.3 judge validation | `make_judge_validation.py` |
 | Table 4, Figure 3 | `make_table4_figure3.py`, `plot_figure3.py` |
 | Tables 5, 6, 7 | `make_table5.py`, `make_table6.py`, `make_table7a.py`, `make_table7b.py` |
-| Tables 8–10, Figure 4, Sections 5.2–5.3 | `make_table8_table9.py`, `make_sec5.py`, `plot_figure4.py`, `make_sec5_case_readings.py` |
-| Tables 11–13, Figure 5 | `make_sec6.py`, `plot_figure5.py` |
+| Tables 8–10, Figure 4, Sections 5.2–5.3 | `make_table8_table9.py`, `make_generation_tables.py`, `plot_figure4.py`, `make_case_readings.py` |
+| Tables 11–13, Figure 5 | `make_refinement_tables.py`, `plot_figure5.py` |
 | Table 14 | `make_table14.py` |
 
 The output file of each table and the files each script reads are listed in

@@ -28,9 +28,9 @@ A revised query is a final query whose SQL differs from Q0 (final_sql_changed).
 
 Writes results/tables/table11.csv (correction rates by decision type), table12.csv (Answer Specification
 corrections, breaks, net change and implementation rate), table13.csv (break rates by information availability
-before Q0), figure5_data.csv, section6_counts.json.
+before Q0), figure5_data.csv, refinement_counts.json.
 
-    python3 analysis/make_sec6.py
+    python3 analysis/make_refinement_tables.py
 """
 import csv, gzip, json
 from collections import Counter, defaultdict
@@ -280,7 +280,7 @@ def main():
                              'informed_text': fx(sub, 'text_final_label'),
                              'clarification': sum(fixed((r['model'], r['decision_id']), 'Clarification') for r in sub)}}
 
-    (OUT / 'section6_counts.json').write_text(json.dumps(n, indent=1, ensure_ascii=False) + '\n')
+    (OUT / 'refinement_counts.json').write_text(json.dumps(n, indent=1, ensure_ascii=False) + '\n')
     for name in ('table11.csv', 'table12.csv', 'table13.csv', 'figure5_data.csv'):
         print(f'== {name}\n' + (OUT / name).read_text())
     print(json.dumps(n, indent=1, ensure_ascii=False))

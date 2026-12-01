@@ -19,7 +19,7 @@
 Reads  results/judgments/generation/implementation.jsonl.gz, queries.csv and the three sample files
 Writes results/tables/case_reading_numbers.json
 
-    python3 analysis/make_sec5_case_readings.py
+    python3 analysis/make_case_readings.py
 """
 import collections, csv, gzip, json
 from pathlib import Path

@@ -4,8 +4,8 @@
 Expected local layout (standard BIRD dev release -- download separately, this
 module NEVER downloads anything)::
 
-    data/bird/dev.json
-    data/bird/dev_databases/<db_id>/<db_id>.sqlite
+    benchmarks/bird/dev.json
+    benchmarks/bird/dev_databases/<db_id>/<db_id>.sqlite
 
 Root overridable via ``BIRD_ROOT`` env var or the constructor ``root`` arg.
 

@@ -5,7 +5,7 @@ Groups: All | four Data Grounding types | four Answer Specification types, four 
 Two bars per type group, Missing (Standard) and Stated (Specified), on the same decisions;
 the All group adds Available (Standard).
 
-Reads results/tables/figure4_data.csv (written by make_sec5.py).
+Reads results/tables/figure4_data.csv (written by make_generation_tables.py).
 Writes results/figures/figure4.pdf. Needs matplotlib.
 
     python3 analysis/plot_figure4.py

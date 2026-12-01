@@ -147,9 +147,9 @@ def parse_selection(text, n):
 def make_selector(model, cache_path, allow_api, config_sha):
     """Selector call for rules select / select_two / single_call (cached StudyLLM, gpt-5-mini by default)."""
     import time
-    from core import base_loop as study_v2
+    from core import base_loop
 
-    llm = study_v2.StudyLLM(model, cache_path, allow_api, config_sha + ":clarification-selector", system=SELECT_SYSTEM)
+    llm = base_loop.StudyLLM(model, cache_path, allow_api, config_sha + ":clarification-selector", system=SELECT_SYSTEM)
 
     def select(prompt):
         start = time.monotonic()
@@ -157,7 +157,7 @@ def make_selector(model, cache_path, allow_api, config_sha):
             "model": model,
             "role": "selector",
             "prompt": prompt,
-            "prompt_sha256": study_v2.digest(prompt),
+            "prompt_sha256": base_loop.digest(prompt),
             "requested_max_output_tokens": 2048,
             "sdk_max_retries": 0,
         }
@@ -190,8 +190,8 @@ def matcher_prompt(matcher):
 
 
 def make_judge(matcher, model, cache_path, allow_api, config_sha):
-    """Mapper for a matcher setting. loose = study_v2.make_study_judge (identical calls and cache key)."""
-    from core import base_loop as study_v2
+    """Mapper for a matcher setting. loose = base_loop.make_study_judge (identical calls and cache key)."""
+    from core import base_loop
 
     if matcher == "split":
         return split_judge(
@@ -199,9 +199,9 @@ def make_judge(matcher, model, cache_path, allow_api, config_sha):
             make_judge("strict", model, cache_path, allow_api, config_sha),
         )
     if matcher == "loose":
-        return study_v2.make_study_judge(model, cache_path, allow_api, config_sha)
+        return base_loop.make_study_judge(model, cache_path, allow_api, config_sha)
     system, template = matcher_prompt(matcher)
-    llm = study_v2.StudyLLM(
+    llm = base_loop.StudyLLM(
         model, cache_path, allow_api, config_sha + ":clarification-mapper:" + matcher, system=system
     )
 
@@ -214,7 +214,7 @@ def make_judge(matcher, model, cache_path, allow_api, config_sha):
             "model": model,
             "matcher": matcher,
             "prompt": prompt,
-            "prompt_sha256": study_v2.digest(prompt),
+            "prompt_sha256": base_loop.digest(prompt),
             "requested_max_output_tokens": 2048,
             "sdk_max_retries": 0,
         }

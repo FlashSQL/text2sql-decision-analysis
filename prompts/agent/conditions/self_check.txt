@@ -15,7 +15,7 @@ CHECK {"candidate_id":"c1","sql":"..."}: check a candidate property; each statem
 === Rejection text when a candidate, answer, EXECUTE or CHECK comes too early (recorded) ===
 investigation phase: at least 2 PROBE, DESCRIBE or ASK actions are required before CANDIDATE or ANSWER (N done)
 
-=== Templates in the code (study_v3; PROBE/ASK is replaced by the counted tools) ===
+=== Templates in the code (agent/runner/agent_loop.py; PROBE/ASK is replaced by the counted tools) ===
 Investigation phase: at least {k} PROBE/ASK actions are required before a candidate or answer can be submitted ({done} done).
 investigation phase: at least {k} PROBE/ASK actions are required before CANDIDATE or ANSWER ({done} done)
 investigation phase: at least {k} {tools} actions are required before EXECUTE or CHECK ({done} done)

@@ -12,9 +12,9 @@
    that Standard leaves missing, with and without the labels the experts changed.
 
 Reads results/judgments/judge_validation/*.csv and results/judgments/generation/implementation.jsonl.gz.
-Writes results/tables/section3_counts.json.
+Writes results/tables/judge_validation_counts.json.
 
-    python3 analysis/make_sec3.py
+    python3 analysis/make_judge_validation.py
 """
 import csv, gzip, json
 from pathlib import Path
@@ -82,7 +82,7 @@ def main():
                  f"/{sum(r['is_control'] == 'True' for r in sj)} implements")
     res['standard_to_specified_improvement'] = improvement(dr)
     OUT.mkdir(parents=True, exist_ok=True)
-    json.dump(res, open(OUT / 'section3_counts.json', 'w'), indent=1)
+    json.dump(res, open(OUT / 'judge_validation_counts.json', 'w'), indent=1)
     print(json.dumps(res, indent=1))
 
 

@@ -257,7 +257,7 @@ def main(argv=None):
         ap.error("SQLite database not found (see agent/README.md): %s" % missing_db[:3])
     uses_bigquery = any(records[i]["backend"] == "bigquery" for i in items)
 
-    budgets = C.study_v2_arm_budgets("generic", action=a.budget)
+    budgets = C.arm_budgets("generic", action=a.budget)
     if investigation_mode == "pre_ask" and a.pre_min_actions > budgets.ask:
         ap.error("ask-first needs --pre-min-actions at most the ASK cap (%d)" % budgets.ask)
     target_lists = load_target_lists(items) if guidance_mode == "targets" else None

@@ -131,7 +131,7 @@ GUIDANCE_FOLLOWUP = (
     "writing the query. The number of actions is limited, so decide which points to check first. "
     "You do not have to check every point."
 )
-# DESCRIBE (2026-11-16, agent_standard_v3). Neutral action lines: what each form returns, never when to use it.
+# DESCRIBE. Neutral action lines: what each form returns, never when to use it.
 # The caps are filled from describe.py constants by describe_action_lines(); the text is pinned in configs.
 DESCRIBE_ACTION_LINES = (
     'DESCRIBE {{"table":"<table>","columns":["<column>", ...]}}: return the documentation provided with the '
@@ -404,7 +404,7 @@ def instructions(
                 "VALUES followed by table.column: list the distinct stored values of that column with counts (one action).",
                 "ROWS followed by table WHERE condition SHOW columns: show rows matching a condition (one action).",
             ]
-        if "describe" in channels:  # agent_standard_v3; absent (BEAVER, Direct) = study_v2 text
+        if "describe" in channels:  # absent for BEAVER: no DESCRIBE lines
             actions += list(describe_lines)
         if "retrieve" in channels:
             actions += [
@@ -472,7 +472,7 @@ def run_episode_v2(
     ask_action=None,
     guidance=None,
 ):
-    """``tools["describe"]`` (opt-in, agent_standard_v3): DESCRIBE <json> is one action on the
+    """``tools["describe"]`` (opt-in): DESCRIBE <json> is one action on the
     ``retrieve`` budget channel. It counts toward an investigation phase only under pre_lookup and pre_tool
     (pre_probe counts PROBE, pre_ask counts ASK, pre_lookup counts PROBE and DESCRIBE, pre_tool counts PROBE,
     DESCRIBE and ASK) and is rejected, like any other action, before a selfcheck CHECKLIST.
@@ -1128,7 +1128,7 @@ def run_episode_v2(
         # --probe-tools sql+inspect only, so a default trace keeps its exact shape.
         trace["inspect_actions"] = inspect_action_count(events)
     if describe is not None:
-        # DESCRIBE offered only, so a BEAVER / Direct trace keeps the study_v2 shape.
+        # DESCRIBE offered only, so a BEAVER trace has no DESCRIBE fields.
         trace["capabilities"]["benchmark_documentation_lookup"] = True
         trace.update(
             describe_calls=describe_call_count(events),

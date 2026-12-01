@@ -19,7 +19,7 @@ Standard and Specified are separate generations, so each pair compares two diffe
 Reads  results/judgments/generation/implementation.jsonl.gz, results/judgments/generation/queries.csv
 Writes results/tables/figure4_data.csv, text_numbers.csv, table10.csv
 
-    python3 analysis/make_sec5.py
+    python3 analysis/make_generation_tables.py
 """
 import collections, csv, gzip, json
 from pathlib import Path

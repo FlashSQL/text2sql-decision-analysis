@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Beaver DW 121 dataset (MySQL, oracle-SL inputs).
+"""BEAVER DW dataset (MySQL).
 
-Items come from ``data/formatted_data.json`` and carry the oracle join_keys and
+Items come from the BEAVER question file (``BEAVER_DEV_FILE``) and carry the oracle join_keys and
 phrase->column mapping, so the prompt emits both sections.  Execution targets the
 local MySQL ``dw`` warehouse.
 """
@@ -47,7 +47,7 @@ class BeaverDataset(Dataset):
         return MySQLExecutor(**DB_PARAMS)
 
     def extra_knowledge(self, item: dict) -> str:
-        # Beaver oracle-SL inputs are join_keys/mapping (structural), not a free
+        # BEAVER inputs are join_keys/mapping (structural), not a free
         # knowledge string; C0 uses none by policy.
         return ""
 
