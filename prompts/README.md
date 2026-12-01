@@ -2,23 +2,24 @@
 
 Every prompt text that a model saw in the paper's experiments, as plain text. Files with several parts
 separate them with `=== title ===` lines. Texts marked "recorded" are copied from the run traces of the
-paper runs. The other texts are the constants in the code under `../agent_env/`. Placeholders are in
-braces.
+paper runs. The other texts are the constants in the code under `agent/`. Placeholders are in braces.
+Paths in the File column are relative to `prompts/`, paths in the Code column to `agent/`. The judge
+labels are in `results/judgments/` (see the root README for which prompt produced which file).
 
 ## Agent (Sections 3.2, 4, 5)
 
 | File | Paper | Code |
 | --- | --- | --- |
 | `agent/system_prompt.txt` | 3.2, system message of every agent call | `core/prompts.py` `AGENT_SYSTEM` |
-| `agent/turn_layout.txt` | 2.1, 3.2: Standard input sections and how a turn is assembled | `agent/agent_loop.py` `instructions`, `run_episode_v2` |
+| `agent/turn_layout.txt` | 2.1, 3.2: Standard input sections and how a turn is assembled | `runner/agent_loop.py` `instructions`, `run_episode_v2` |
 | `agent/tools.txt` | 3.2: PROBE, DESCRIBE, ASK, EXECUTE (and ANSWER, CANDIDATE, CHECK), budget line | `agent_loop.py` `instructions`, `DESCRIBE_ACTION_LINES`, `ASK_ACTION_SPECIFIED_CAPPED` |
-| `agent/examples/first_turn_default_*.txt` | 3.2: full first turn of a recorded Default run (GPT-5.5), one per benchmark | runs `ch42defaultgpt55-20261116-*` |
+| `agent/examples/first_turn_default_*.txt` | 3.2: full first turn of a recorded Default run (GPT-5.5), one per benchmark | recorded Default runs of GPT-5.5 |
 | `agent/conditions/tool_first.txt` | Table 5, Tool-first | `--condition tool-first` (`agent_loop.py`, investigation mode `pre_tool`) |
 | `agent/conditions/lookup_first.txt` | Table 5, Lookup-first | `--condition lookup-first` (investigation mode `pre_lookup`) |
 | `agent/conditions/ask_first.txt` | Table 5, Ask-first | `--condition ask-first` (investigation mode `pre_ask`) |
 | `agent/conditions/self_check.txt` | Table 5, Self-check (with the Tool-first instruction) | `--condition self-check`; `agent_loop.py` `CHECKLIST_*`, `render_guidance_block` |
-| `agent/conditions/target_list.txt` | Table 5, Target list (with the Tool-first instruction) | `--condition target-list`; list from `../data/target_lists.json` |
-| `agent/conditions/specified_input.txt` | 5, Specified input | `--condition specified`; `agent/run.py` `SPECIFIED_SEPARATOR` |
+| `agent/conditions/target_list.txt` | Table 5, Target list (with the Tool-first instruction) | `--condition target-list`; list from `data/target_lists.json` |
+| `agent/conditions/specified_input.txt` | 5, Specified input | `--condition specified`; `runner/run.py` `SPECIFIED_SEPARATOR` |
 | `agent/refinement/review_instruction.txt` | 6: instruction common to every refinement condition | `refinement/prompt_blocks.py` `review_instruction(False)`; `refinement/review_loop.py` `build_context` |
 | `agent/refinement/basic.txt` | 6, Basic condition (Section 6 setup) | arm `S` |
 | `agent/refinement/type_guided.txt` | 6, Type-guided condition (Section 6 setup) | arm `TG`, `prompt_blocks.TG_*` |
@@ -31,12 +32,12 @@ braces.
 | File | Paper | Code |
 | --- | --- | --- |
 | `simulated_user/ask_mapper_loose.txt` | 3.2 ASK: matches a request to a Data Grounding decision | `core/tools.py` `ON_TOPIC_*` |
-| `simulated_user/ask_mapper_strict.txt` | 3.2 ASK: matches a request to an Answer Specification decision | `agent/simulated_user.py` `STRICT_*` |
+| `simulated_user/ask_mapper_strict.txt` | 3.2 ASK: matches a request to an Answer Specification decision | `runner/simulated_user.py` `STRICT_*` |
 | `simulated_user/ask_selector.txt` | 3.2 ASK: picks one decision when several match | `simulated_user.py` `SELECT_*` |
 | `simulated_user/ask_replies.txt` | 3.2, 4.4: reply rule and fixed replies (refusal, redirect, too broad) | `simulated_user.py` `SpecifiedAskTool`; `core/settings.py` `NEUTRAL_ASK_REPLY` |
 | `simulated_user/refinement_answerer.txt` | 6, Clarification: answers from the Specified statements | `prompt_blocks.ANSWERER_*`, `NEUTRAL_REPLY` |
 
-The ASK answers themselves are pre-annotated (`../data/ask_answers.jsonl.gz`); no model writes them.
+The ASK answers themselves are pre-annotated (`data/ask_answers.jsonl.gz`); no model writes them.
 
 ## Judges (Sections 3.3–6)
 

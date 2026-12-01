@@ -1,6 +1,6 @@
 === Used by ===
 Section 5 LLM readers. Each reader read the cases of one input file (a shard) and wrote one JSON line per
-case; the release keeps the labels in sec5_generation/judgments/.
+case; the release keeps the labels in results/judgments/generation/.
 Model: Claude Opus 5.5 (claude-opus-5-5) for every reader except "EX and implementation disagree", which
 used Claude Sonnet 5.5 (claude-sonnet-5-5). File paths in the texts below are replaced by {input file} and
 {output file}; the texts are otherwise as recorded, except where a section says it is a translation.

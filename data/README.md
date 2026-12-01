@@ -11,7 +11,7 @@ see "Benchmark files you download yourself" below.
 | `analysis_set.json` | The 1,328 question ids of the analysis set, per benchmark. The 488 excluded questions (BIRD 374, BEAVER 68, Spider 2.0-Lite 46), with the exclusion criterion and reason for each, are in `annotations/gold_validation.csv`. |
 | `standard_inputs/<benchmark>.json` | Standard input (Section 2.1) per question: `items[id].prompt` is the first user message (question, benchmark note/evidence, schema of the relevant tables, explicit question-phrase to column correspondences; no sample rows). |
 | `specified_inputs/<benchmark>.json` | Specified input (Section 5): the Standard input followed by one natural-language statement per annotated decision. Four BIRD questions of the analysis set (listed in `items_without_specified_input`) have no Specified input and no Specified run. |
-| `ask_answers.jsonl.gz` | Simulated-user (ASK) answer per annotated decision: `decision_id`, `item_id`, `benchmark`, `type`, `family`, `ask_answer` (`null` = nothing a user could say; the user then gives the fixed neutral reply). An ASK is matched to decisions by their `question` in `annotations/decisions.jsonl.gz`. This is the final answer set (used by the Specified runs of Section 5 and the 2026-11-27 reruns). |
+| `ask_answers.jsonl.gz` | Simulated-user (ASK) answer per annotated decision: `decision_id`, `item_id`, `benchmark`, `type`, `family`, `ask_answer` (`null` = nothing a user could say; the user then gives the fixed neutral reply). An ASK is matched to decisions by their `question` in `annotations/decisions.jsonl.gz`. This is the final answer set (used by the Specified runs of Section 5 and by the reruns described in the notes below). |
 | `ask_answers_earlier.csv` | The Section 4 runs used two earlier answer sets. Each row is a decision whose answer in that set differs from `ask_answers.jsonl.gz` (`answer_set`, `used_by`, `ask_answer_in_run`). Every other decision had the same answer. |
 | `target_lists.json` | Target list condition (Section 4): per question, the decisions to check (`decision_id`, `question`). The choices themselves are not shown. |
 | `spider2_bigquery_gold_results.json` | Spider 2.0-Lite BigQuery: result of re-executing the benchmark's gold SQL in July 2026 for 51 BigQuery questions of the analysis set (`columns`, `rows`, `executed_at`). The EX scorer accepts a prediction that matches either the benchmark's answer file or this result. |
@@ -20,13 +20,13 @@ see "Benchmark files you download yourself" below.
 Notes.
 - Five questions (BEAVER 9 and 120, BIRD 28, 39 and 1381) first had a few annotation phrases in Korean.
   They were translated, and every run whose agent, simulated user or judge saw such a phrase was rerun
-  or rejudged (2026-11-27); the files here are the English versions used by those reruns.
+  or rejudged; the files here are the English versions used by those reruns.
 - In the earlier answer sets, `bird:39:new4` was a non-English sentence; `ask_answers_earlier.csv`
   gives its English text and says so in `note`.
 
 ## Benchmark files you download yourself
 
-`../agent_env/README.md` says where to put them for the agent code (by default under `../benchmarks/`).
+`agent/README.md` says where to put them for the agent code (by default under `benchmarks/` at the repository root).
 
 | Benchmark | What to download | Version we used |
 | --- | --- | --- |

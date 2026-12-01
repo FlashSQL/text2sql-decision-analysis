@@ -3,5 +3,12 @@ __pycache__/
 .DS_Store
 .env
 benchmarks/
-agent_env/runs/
-agent_env/scores/
+# outputs of your own agent runs
+agent/runs/
+agent/scores/
+agent/refinement/runs/
+agent/refinement/dbcache/
+agent/refinement/checkpoints*.jsonl
+# cloud credentials
+agent/bigquery_credential.json
+agent/snowflake_credential.json

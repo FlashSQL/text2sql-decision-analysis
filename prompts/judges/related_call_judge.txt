@@ -1,5 +1,5 @@
 === Used by ===
-Section 4.3, Table 6 and the Self-check numbers: which calls made before Q0 relate to which undetermined decision (labels in sec4_acquisition/judgments/related_calls.jsonl.gz). gpt-5-mini-2025-08-07, reasoning effort low, 16,384 output tokens; every prompt is run in two passes with the same text. The judge sees the request text of the PROBE and DESCRIBE calls made before Q0, never their responses, and all undetermined decisions of the question.
+Section 4.3, Table 6 and the Self-check numbers: which calls made before Q0 relate to which undetermined decision (labels in results/judgments/acquisition/related_calls.jsonl.gz). gpt-5-mini-2025-08-07, reasoning effort low, 16,384 output tokens; every prompt is run in two passes with the same text. The judge sees the request text of the PROBE and DESCRIBE calls made before Q0, never their responses, and all undetermined decisions of the question.
 
 A decision has a related call when any of these holds:
   1. ASK: an ASK request before Q0 that the simulated user's matcher maps to the decision (prompts/simulated_user/ask_mapper_*.txt; no extra judge call).
