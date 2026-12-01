@@ -1,0 +1,23 @@
+=== Common review instruction (every condition; the paper runs used --no-checklist) ===
+Review turn. These instructions, the action list and the budget line below replace the ones stated earlier.
+Under review: candidate {cid}, the first query you registered. The system has executed it; its execution result (the error message or the result rows) is the last event above.
+Review: check {cid} against the request and the evidence already available. Lack of information about a choice is not by itself evidence that the current choice is wrong.
+Revision rule: change {cid} only when you have found a specific defect, and fix that defect. If you conclude that {cid} is correct, submit it unchanged with ANSWER {{"candidate_id":"{cid}"}}.
+Procedure: a corrected query must be executed and its result read before you submit it. Register it with CANDIDATE and run it with EXECUTE. If you submit a corrected query that has not been executed, the system executes it and asks you to submit again.
+
+=== Layout of every review call ===
+{Q0 first-turn prompt}
+Observed events after that call (complete, no summarization):
+{JSON: Q0 registration event, system execution of Q0}
+
+{REVIEW_INSTRUCTION}
+
+{CONDITION_BLOCK}{turn instructions and action list, as in agent/tools.txt}
+Observed events in this review (complete, no summarization):
+{JSON: review events}
+
+=== Message when a corrected query is submitted without being executed ===
+Not accepted yet: {cid} has not been executed in this review. The system executed it (next event). Read the result, then submit ANSWER again: ANSWER {{"candidate_id":"{cid}"}} to keep it, or a corrected query.
+
+=== Budget ===
+At most 10 model calls and 2 database actions per run, every condition.

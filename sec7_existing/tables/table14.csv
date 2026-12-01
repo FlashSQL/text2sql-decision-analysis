@@ -1,0 +1,13 @@
+panel,row,col1,col2,col3
+(a) Systems,,Ours,Spider-Agent,ReFoRCE
+(a),Lookup decisions acquired (%),6.2,36.0,--
+(a),Clarification decisions acquired (%),0.0,0.0,--
+(a),"Missing choices implemented, Standard (%)",61.9,59.9,56.6
+(a),"Missing choices implemented, Specified (%)",97.5,97.2,96.4
+"(b) Spider-Agent, requests",,Available,Target list,Ask-first
+(b),Questions with a request,0/115,0/115,115/115
+(b),Clarification decisions resolved,0/308,0/308,84/308
+"(c) Spider-Agent, refinement",,Basic,Targeted,Informed
+(c),Unchanged Q0,103/110,95/105,31/105
+(c),Corrections,4/136,4/136,123/136
+(c),Breaks,3/204,4/204,1/204

@@ -1,0 +1,89 @@
+{
+ "5.2": {
+  "population": 492,
+  "sample": 119,
+  "error_class": {
+   "operation_omitted_or_changed": 58,
+   "undecided": 20,
+   "other_mismatch": 17,
+   "operation_on_wrong_rows_or_groups": 11,
+   "requirement_met": 7,
+   "specified_statement_inconsistent": 6
+  },
+  "llm_error_class": {
+   "operation_omitted_or_changed": 64,
+   "other_mismatch": 32,
+   "judgment_or_annotation_issue": 17,
+   "operation_on_wrong_rows_or_groups": 6
+  },
+  "llm_and_author_agree": 73,
+  "flagged_for_second_reading": 34,
+  "confidence": {
+   "medium": 37,
+   "high": 79,
+   "low": 3
+  }
+ },
+ "5.3(1)": {
+  "sampled_queries": 181,
+  "sampled_queries_still_mismatch_and_ex_pass": 137,
+  "of_which_judge_error": 2,
+  "cases_counted": 135,
+  "reason": {
+   "same_result_on_data": 101,
+   "scorer_accepts_difference": 33,
+   "annotation_conflict": 1
+  },
+  "reason_by_condition": {
+   "Standard": {
+    "scorer_accepts_difference": 28,
+    "same_result_on_data": 77
+   },
+   "Specified": {
+    "annotation_conflict": 1,
+    "same_result_on_data": 24,
+    "scorer_accepts_difference": 5
+   }
+  },
+  "sampled_queries_outside_analysis_set": 2,
+  "outside_analysis_set_reason_excluding_judge_error": {
+   "same_result_on_data": 2
+  },
+  "sampled_queries_no_longer_mismatch_and_ex_pass": 42,
+  "current_population_mismatch_and_ex_pass": {
+   "Standard": 1240,
+   "Specified": 355
+  }
+ },
+ "5.3(3)": {
+  "specified_all_implemented_ex_fail": 195,
+  "of_which_executed": 169,
+  "executed_and_read": 150,
+  "readings_no_longer_in_this_group": 15,
+  "reason": {
+   "output_presentation": 113,
+   "gold_or_scorer_issue": 16,
+   "outside_annotated_decisions": 16,
+   "missed_violation": 4,
+   "unclear": 1
+  },
+  "output_presentation": 113,
+  "output_presentation_format_stated_in_input": {
+   "no": 107,
+   "yes": 4,
+   "model_follows_stated_form": 2
+  },
+  "output_presentation_by_benchmark": {
+   "bird": 107,
+   "beaver": 5,
+   "spider2": 1
+  },
+  "output_presentation_kind": {
+   "column_order": 34,
+   "value_format": 31,
+   "different_columns": 28,
+   "extra_columns": 16,
+   "row_granularity": 4
+  }
+ }
+}

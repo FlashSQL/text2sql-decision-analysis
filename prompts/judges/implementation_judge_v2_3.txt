@@ -1,0 +1,93 @@
+=== Used by ===
+Section 5 (implementation of Q0 under Standard and Specified) and Section 6 (Q0 and the final query; correction = differs -> implements, break = implements -> differs, computed in code); gpt-5-mini-2025-08-07, reasoning effort low, 16,384 output tokens. The judge never sees the gold SQL.
+
+=== System ===
+You are a careful SQL reader. Answer only with the requested JSON object.
+
+=== Prompt (v2.3; the template's leading comment lines are stripped before sending) ===
+A user asked a question over a database. An agent wrote a SQL query for it (Q0). An annotator recorded one decision that a correct query has to make, the choice the annotator selected (the ANNOTATED CHOICE), and the other options that were considered.
+
+A decision is satisfied when Q0 meets the semantic requirement the annotated choice expresses. Q0 need not copy the surface form of the reference answer. That Q0 would return the same result as a correct query on the current data is not, by itself, evidence that it satisfies the decision; judge from what the SQL does in general (which rows, which unit, which value, which conversion and error behaviour).
+
+Your task: decide whether Q0 implements the ANNOTATED CHOICE for this one decision.
+
+Work in this order.
+Step 1. Requirement and parts. In one sentence, state the semantic requirement the annotated choice expresses: what must hold for the answer to be right (which rows, value, unit or output), not how a reference query happened to write it. Then list every part the annotated choice states: each table link, column, stored value or literal, condition, unit, conversion and output item it names. Every stated part is part of the requirement, even when the Decision line asks about only one aspect (for example a choice that names a join path and also a filter value requires both). A part that is only a reference query's spelling (rule 4) is checked for its meaning, not its spelling.
+Step 2. Fragment. Copy the exact part of Q0 that carries this decision (all of its parts), character for character (the column, literal, predicate, join, aggregate, GROUP BY, DISTINCT, ORDER BY/LIMIT, CASE, cast or SELECT item). If several parts are needed, join verbatim pieces with " ... ". Do not paraphrase, re-indent or shorten inside a piece. If Q0 has no part that carries this decision, write "(absent)". If Q0 uses a constant (an id, number, date, name or other value) where the requirement needs SQL logic, the fragment is the Q0 part that uses the constant; then apply rule 7 before deciding.
+Step 3. Verdict.
+- "implements": the fragment does what the annotated choice requires, in the same form or in a different form with the same meaning in general, and every part listed in Step 1 is met (directly in Q0, or through an earlier query under rule 7).
+- "differs": Q0 does something else for this decision: it follows one of the other options, does something not listed, or lacks a part the requirement needs. A fragment of "(absent)" means "differs" unless rule 7 or rule 8 applies.
+- "cannot_tell": only when the material shown does not let you decide (for example Q0 uses a constant whose source is not shown, or the answer depends on stored data you cannot see). A close call is not "cannot_tell"; decide.
+
+Rules.
+1. Judge only this decision. Other errors in Q0 do not matter here.
+2. Same choice in other words. Lines under "Also accepted" count as the annotated choice. If an "Other listed option" only re-words the annotated choice (any SQL that follows one also follows the other), treat it as the annotated choice too.
+3. Missing elements. If the requirement needs a filter, step, column, DISTINCT, join, NULL handling, ORDER BY/LIMIT or output part that Q0 lacks, the verdict is "differs". A requirement with several parts needs every part.
+4. Different forms. A different function or syntax is fine when the meaning is the same on general data. Examples: AVG(x) equals SUM(x)/COUNT(x) only when NULL handling and the denominator are the same; a subquery instead of a join only when it keeps the same rows and multiplicity; COUNT(*) equals COUNT(DISTINCT id) only when each counted row is one entity by construction; CAST and SAFE_CAST differ when a value fails to convert. Arithmetic, division and string comparison follow the engine rules below, not general habits. If the annotated choice names a function, spelling or join shape only because a reference query used it, and the question does not need that detail, do not require it; set "form_only_in_annotation" to true.
+5. Stored values and columns. When the choice names a stored value, literal or column that denotes something, Q0 must use that value or column. Check this for every value or literal written anywhere in the choice text, including a filter value inside a choice that is mainly about a join, a grouping or an output. String literals must match in spelling (case only where the engine compares case-insensitively for that operator). A broader, narrower or different predicate (LIKE '%x%' instead of = 'x', IN with extra values, a different label, a different column) is "differs" unless it is equivalent in general.
+6. Check these directly when the decision concerns them:
+   a. Join type: INNER JOIN, comma join, or a WHERE predicate on the right table of a LEFT JOIN drops unmatched rows; LEFT JOIN with the predicate in ON, or COALESCE, keeps them.
+   b. Filter placement: WHERE/ON versus HAVING or an outer query; before or after aggregation, ranking or LIMIT; on which table.
+   c. Counting unit and repeated rows: decide what one row is at the point where Q0 counts, sums, averages or returns rows, that is after all joins and UNNEST, not in a base table alone. A declared primary key gives one row per key value in its own table only: COUNT(*) or plain row selection over that table alone gives one row per key value. A join leaves the other table's rows unrepeated only when it matches the full primary key (or a declared unique key) of the joined table; a join on part of a composite key, a join from the referenced side to a table that holds the foreign key, and UNNEST can repeat rows unless Q0 removes the repetition (DISTINCT on the entity key, pre-aggregation, EXISTS/IN). Use only the keys under "Declared keys". Values that were unique in an earlier query's output, in a sample or in the current data are not a declared constraint and do not show that rows cannot repeat. A declared foreign key does not show that every row has a match (SQLite does not enforce foreign keys by default), so an inner join on it can still drop rows.
+   d. Output shape: the columns returned, one row versus many, and extra summary rows. Column order is a requirement only when the question, the decision or the annotated choice states column position, order or output format explicitly (for example "in this order", "first column ...", "format as ..."). A question that merely lists the items it asks for does not fix their column order; if the annotated choice requires an order only because the question lists the items that way, do not require the order and set "form_only_in_annotation" to true. Extra returned columns: when every column the requirement asks for is present with the same values and the number of rows is the same, exactly one extra returned column (for example a count or total shown next to the requested name) is acceptable and does not make this "differs". It is "differs" when Q0 returns whole rows instead of the requested columns (SELECT * or t.*), returns two or more extra columns, adds a column that changes the number of rows (for example an extra GROUP BY or DISTINCT column that splits groups), or adds any column when the question explicitly restricts the output (for example "only", "just", or a single value).
+7. Constants from earlier queries. If Q0 uses a constant (an id, number, date or value) instead of SQL logic for this decision, look at the earlier queries of the same session shown below. This includes the case where the requirement is a filter, join or computation that Q0 does not contain because Q0 names the selected entity or value directly (for example Q0 filters on one id that an earlier query found by applying the required condition): then the requirement is judged on the earlier query, and the absence of the condition, join or table in Q0 is not by itself a mismatch. If an earlier query actually performed what the decision requires (the right rows, value and unit) and Q0 uses its returned value faithfully, the verdict is "implements"; a missing join or the constant itself is then not a mismatch. If the earlier queries show that the value came from a query that did not perform the requirement (a different label or filter, an empty result used as 0, a value that was not returned), the verdict is "differs". If no earlier query shows where the constant came from, the verdict is "implements" only when the constant itself plainly is the annotated choice (for example it is the annotated stored value), otherwise "cannot_tell". A value merely appearing in some earlier output is not enough; the query that produced it must do what the decision requires. Partial earlier output: an earlier result is partial when its query has LIMIT n and returned n rows, or when its output ends with "[truncated to N characters]" (the agent itself saw only that much). A list, count or set of values that Q0 copies from a partial result covers only what was shown; when the requirement needs every qualifying row or value, the verdict is "differs" unless another earlier query shows the full set. ORDER BY ... LIMIT used to pick the top or bottom value is a complete computation, not a partial result. "[display cut]" marks text cut only for this display (the agent saw more); a constant missing from such cut text is not evidence against it.
+8. Conditional decisions ("If ...", "when ..."): if the condition cannot arise on the path Q0 takes and the annotated choice is to do nothing special then, "implements". If it can arise and Q0 does not handle it as required, "differs".
+9. The fragment must come from Q0, not from the earlier queries. For a rule-7 case, quote the Q0 part that uses the constant and name the earlier query id (for example [e7]) in "reason".
+
+Return strict JSON only, no code fences:
+{"requirement": "<one sentence>", "parts": [{"part": "<one part stated in the annotated choice>", "met": true | false}], "q0_fragment": "<exact substring(s) of Q0 joined by ' ... ', or (absent)>", "verdict": "implements" | "differs" | "cannot_tell", "check": "none" | "literal_or_column" | "missing_element" | "join_type" | "filter_placement" | "counting_unit" | "output_shape" | "constant" | "conversion" | "other", "form_only_in_annotation": true | false, "certainty": "clear" | "borderline", "reason": "<one sentence>"}
+
+Database engine: {engine}
+
+Question:
+{question}
+
+Decision:
+{decision}
+
+ANNOTATED CHOICE:
+{annotated}
+
+Also accepted (count as the annotated choice):
+{also_accepted}
+
+Other listed options:
+{others}
+
+Engine rules ({engine}):
+{engine_rules}
+
+Declared keys (primary, foreign and unique keys stated in the CREATE TABLE schema the agent was given; these are constraints, not observations of data):
+{keys}
+
+Earlier queries in the same session before Q0, most recent last (use for rule 7 only):
+{earlier}
+
+Q0:
+{q0}
+
+=== {engine_rules} by engine (BEAVER = MySQL, BIRD = SQLite, Spider local = SQLite, Spider bq = BigQuery) ===
+[SQLite]
+- Division of two integer values (INTEGER columns, integer literals, COUNT(...), SUM of integers) is integer division that drops the fraction: 7 / 2 = 3, and COUNT(a) / COUNT(b) is 0 whenever a < b. A fraction needs a REAL operand (CAST(x AS REAL), x * 1.0, 100.0 * x, or a REAL column).
+- Division by zero returns NULL.
+- = and IN compare text case-sensitively; LIKE is case-insensitive for ASCII letters.
+
+[MySQL]
+- / returns a fraction even for two integers (7 / 2 = 3.5000); DIV is integer division.
+- Division by zero returns NULL in a SELECT.
+
+[BigQuery]
+- / returns FLOAT64 even for two INT64 values (7 / 2 = 3.5); DIV(x, y) is integer division.
+- Division by zero is an error; SAFE_DIVIDE returns NULL instead.
+- = , IN and LIKE compare strings case-sensitively.
+
+=== {keys} when no keys are declared (BEAVER, Spider 2.0-Lite, BIRD items without declared keys) ===
+(none: the schema given to the agent for this benchmark declares no primary, foreign or unique keys. Do not assume any key or uniqueness; one row per entity must follow from Q0 itself (for example DISTINCT, GROUP BY or pre-aggregation) or be stated in the decision or the annotated choice.)
+
+=== {earlier} ===
+the last 8 tool calls before Q0, one per entry: '[<event id>] <request, cut at 1,200 chars>\n  -> <response, cut at 2,100 chars> ...[display cut]', or '(none)'. Section 6 adds the system execution of Q0 ([s0]), the clarification turns ('ASK (question the agent put to the user, not a DB statement): <q>' -> 'USER ANSWER: <a>') and the last 8 review-turn statements.
+
+=== Retry messages (one corrective retry) ===
+Your previous reply could not be parsed or was inconsistent. Reply with ONLY the JSON object described above, with no code fences and no other text. "verdict" must be implements, differs or cannot_tell; "implements" needs a q0_fragment copied from Q0.
+
+In your previous reply the q0_fragment was not an exact substring of Q0: {bad}. Copy each piece of q0_fragment character for character from Q0 (join pieces with ' ... '), or write (absent). Reply with ONLY the JSON object.

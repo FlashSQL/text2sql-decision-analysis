@@ -1,0 +1,5 @@
+choice_category,same_choice decisions,same_choice (%),different_choices decisions,different_choices (%),not_identified decisions,not_identified (%)
+Direct reading,700,88.7,454,56.6,36,86.1
+Extra processing,170,22.9,136,41.9,8,0.0
+Multiple interpretations,119,42.9,147,39.6,9,33.3
+Overall,989,71.9,737,50.5,53,64.2

@@ -1,0 +1,173 @@
+=== Used by ===
+Section 5 LLM readers. Each reader read the cases of one input file (a shard) and wrote one JSON line per
+case; the release keeps the labels in sec5_generation/judgments/.
+Model: Claude Opus 5.5 (claude-opus-5-5) for every reader except "EX and implementation disagree", which
+used Claude Sonnet 5.5 (claude-sonnet-5-5). File paths in the texts below are replaced by {input file} and
+{output file}; the texts are otherwise as recorded, except where a section says it is a translation.
+The authors reviewed each of the 119 Section 5.2 cases; the other labels are LLM readings.
+
+  Choice category                        -> choice_category.csv (category; second_reading_category is an
+                                            independent second run of the same instruction on 150 decisions)
+  Cross-model choice, no model correct   -> cross_model_choice.csv (models_implemented = 0)
+  Cross-model choice, accepted choices   -> cross_model_choice.csv (models_implemented = 4)
+  Shared incorrect choice                -> cross_model_choice.csv (shared_incorrect_kind)
+  Specified mismatch                     -> specified_mismatch_sample.csv
+  EX and implementation disagree         -> ex_pass_with_mismatch_sample.csv, ex_fail_all_implemented.csv (reason)
+  Output difference                      -> ex_fail_all_implemented.csv (output_difference, format_stated_in_input)
+
+=== Choice category (Section 5.1 (2), Table 8) ===
+You are labeling text-to-SQL benchmark annotations. No code execution or web access is needed beyond reading one input file and writing one output file.
+
+INPUT: {input file}
+It is a JSON list of about 150 records. Each record is one "decision": a choice that a SQL query must make to answer a natural-language question, where the question and schema alone do not settle the choice. Fields: decision_id, benchmark, type, question (the user's NL question), decision_question, alternatives (the candidate choices), reference_choice (the one the benchmark's reference SQL takes).
+
+TASK: for EVERY record, assign three labels.
+
+1. "relation" — how the reference_choice relates to a straightforward, literal translation of the question into SQL (what a competent SQL writer would write with no further instructions):
+   - "direct": the reference choice IS what the straightforward translation produces; the other alternative(s) would add an operation or special rule (an extra filter, deduplication, tie rule, conversion, extra columns, special-case handling), or would be a less usual reading.
+   - "extra": the reference choice requires an operation or rule that the straightforward translation would lack (e.g., an added exclusion filter, DISTINCT, a tie-handling rule, rounding/scaling, NULL or zero special-casing, additional output columns, a specific ordering).
+   - "parallel": the alternatives are comparably direct; neither is the plain default (e.g., which of two plausible columns, which of two thresholds/definitions, which of two join paths), so the pick depends on dataset- or requester-specific knowledge.
+   Judge from the texts given. Do not guess which one models actually choose; judge only the relation defined above.
+
+2. "theme" — exactly one of:
+   null_handling | duplicates (DISTINCT, what counts as one unit) | ties_topk (ties, LIMIT, top-N) | join (join type, path, key) | filter_scope (which records are included or excluded, status, time range) | aggregation (grouping unit, aggregate function) | formula (how a measure is computed, scale, rounding, casting) | output_columns (which columns are returned) | output_shape (row grain, ordering, output format) | value_match (literal, case, pattern, stored value format) | other
+
+3. "note" — at most 12 words saying what the reference choice does (e.g., "returns one row for the maximum, ignoring ties").
+
+OUTPUT: write a JSON Lines file to
+{output file}
+with one line per record: {"decision_id": "...", "relation": "...", "theme": "...", "note": "..."}
+Every decision_id in the input must appear exactly once, with relation and theme drawn only from the allowed values. Read the records yourself and judge each one individually; do not write a script that assigns labels by keyword. After writing, verify the line count equals the number of input records and fix any gap.
+
+Reply with only: the number of records labeled and the counts of each relation value.
+
+=== Cross-model choice, decisions no model implements (Section 5.1 (3), Table 9) ===
+Labeling task for a Text-to-SQL paper. Read {input file} (a JSON list; read the whole file, in parts if needed). Each entry is one annotated "decision" (a semantic choice a SQL query must make) for which an earlier judge found that all four models' SQL did NOT implement the reference choice. Fields: question, decision_question, alternatives (listed options), reference_choice, acceptable_choices (also count as correct), sql_by_model (four models; final_sql, and q0_sql_if_different which you may ignore unless final_sql is null).
+
+For each entry, read the four SQL queries and decide, for THIS decision only, what each model actually did. Then decide whether the four models made the same semantic choice on this decision (ignore all other differences between the queries; SQL text need not match, only the meaning with respect to this decision).
+
+Write one JSON object per line to {output file} with exactly these keys:
+- "decision_id"
+- "choice_by_model": object model -> one of: "alt:<index>" (0-based index into alternatives that the SQL implements), "other:<5-10 word description>" (a choice not among the listed alternatives), "ref" (you find the SQL actually implements the reference or an acceptable choice, i.e. you disagree with the earlier judge), "unclear" (cannot tell from the SQL, or the SQL does not reach the point where this decision applies)
+- "agreement": "all4_same" | "3_same" | "2_2_or_split" | "undeterminable" — computed over the semantic choices; two "other:" labels count as the same only if they mean the same thing; use "undeterminable" if two or more models are "unclear"
+- "common_choice": short description of the shared choice when agreement is all4_same or 3_same, else ""
+- "common_is_wrong": true if the shared choice is neither the reference nor an acceptable choice, false if it is ("ref"), null if no shared choice
+- "note": at most 20 words of SQL evidence
+
+Be careful and literal: base each label on what the SQL does, not on what seems reasonable. Do not guess; use "unclear" when the SQL does not show it. Do not write any script that auto-labels; read each case. Label every entry in the shard. Final reply: number of entries labeled, counts per agreement value, and 2 especially clean examples of all4_same wrong choices (decision_id, reference choice, what all four did). Nothing else.
+
+=== Cross-model choice, decisions all four implement and accepted choices exist (Table 9) ===
+Labeling task for a Text-to-SQL paper. Read {input file} (a JSON list; read the whole file, in parts if needed). Each entry is one annotated "decision" (a semantic choice a SQL query must make). An earlier judge found that all four models' SQL implemented a CORRECT choice for it, where correct means the reference_choice OR any entry of acceptable_choices. Fields: question, decision_question, alternatives, reference_choice, acceptable_choices (list), sql_by_model (four models' SQL).
+
+Goal: decide whether the four models implemented the SAME semantic choice for this decision, or whether they were all correct but via DIFFERENT accepted choices (e.g. two implement the reference and two implement an acceptable alternative). Judge this decision only; ignore every other difference between the queries. SQL text need not match, only the meaning with respect to this decision. Note acceptable_choices are sometimes paraphrases or SQL-level variants that mean the same thing as the reference; what matters is whether the models' actual behaviours differ in meaning.
+
+Write one JSON object per line to {output file} with exactly these keys:
+- "decision_id"
+- "choice_by_model": object model -> one of "ref" (implements the reference choice), "acc:<index>" (0-based index into acceptable_choices, when it implements that one and it differs in meaning from the reference), "wrong:<5-10 word description>" (you find it implements neither, i.e. you disagree with the earlier judge), "unclear" (cannot tell from the SQL, e.g. hardcoded answer or the SQL never reaches this decision)
+- "agreement": "all4_same" | "3_same" | "2_2_or_split" | "undeterminable" (use undeterminable if two or more models are unclear). Two models count as the same only if their behaviour on this decision means the same thing.
+- "difference": if not all4_same, at most 20 words on how the choices differ in meaning; else ""
+- "note": at most 20 words of SQL evidence
+
+Be literal: base each label on what the SQL does. Do not guess; use "unclear" when the SQL does not show it. Read each case yourself; do not auto-label by script. Label every entry. Final reply: number labeled, counts per agreement value, number of entries with any "wrong" label, and one clean example of all-correct-but-different choices if any (decision_id and the two behaviours). Nothing else.
+
+=== Shared incorrect choice in Extra processing (Section 5.1 (3)) ===
+Labeling task for a Text-to-SQL paper. Read {input file} (a JSON list; read the whole file, in parts if needed). Each entry is one annotated "decision" where (a) the reference choice requires processing that the question does not mention (e.g. excluding NULLs, removing or keeping duplicates, an extra filter, an extra join, tie handling, a specific formula), and (b) an earlier reading found that all four models' SQL made the SAME choice, which is not the reference. Fields: question, decision_question, alternatives, reference_choice, theme, earlier_note_on_shared_choice, sql_by_model.
+
+For each entry, read the four SQLs and classify what the shared wrong choice is relative to the reference, for this decision only:
+- "omitted": the models simply do not perform the operation the reference requires; they do the plain thing (e.g. reference excludes NULL rows, models have no NULL filter; reference adds a join/filter, models have none; reference returns an extra column, models do not).
+- "different_operation": the models DO perform some explicit operation at this point, but a different one from the reference (e.g. reference COUNT(col), models COUNT(DISTINCT col); reference exact equality, models LIKE; reference SUM/COUNT formula, models AVG; reference DATE() comparison, models raw string comparison with a different literal).
+- "added_operation": the reference is the plainer behaviour and the models added an operation the reference does not have (e.g. models add DISTINCT or a NULL filter that the reference lacks). Use this when it fits better than different_operation.
+- "other": none of the above; give a short reason.
+- "not_same_or_not_wrong": on reading the SQL you find the four models do not actually share a choice, or the shared choice does implement the reference.
+
+Write one JSON object per line to {output file} with exactly these keys: "decision_id", "category" (one of the five), "reference_operation" (≤12 words), "models_operation" (≤12 words), "sql_evidence" (one short SQL fragment that shows it, ≤25 words), "clean_example" (true if this would make a short, clear example in a paper: short SQL, unambiguous).
+
+Read each case yourself; do not auto-label by script. Label every entry. Final reply: number labeled, counts per category, and the 2 cleanest examples (decision_id, reference operation, what all four did, SQL fragment). Nothing else.
+
+=== Specified mismatch (Section 5.2) ===
+Labeling task for a Text-to-SQL paper. Read {input file} (a JSON list; read the whole file, in parts if needed). Each entry is one case where a model was given an explicit requirement (specified_statement, stating the reference_choice for one annotated decision) and an earlier judge found that the model's SQL (specified_sql.final_sql) still did not implement it. Fields: case_id, question, decision_question, alternatives, reference_choice, acceptable_choices, specified_statement, specified_sql.
+
+For each case, read the SQL and classify WHY the stated requirement is not implemented, with respect to this decision only:
+- "selection": the SQL operation or expression the requirement needs is absent or a different one was chosen. Example: requirement says regions whose total 1997 amount exceeds 10,000; SQL filters individual rows with amount > 10000 and never aggregates per region.
+- "composition": the needed operation/expression IS present in the SQL, but it is applied to the wrong rows, relation, or grouping because of another filter, join, subquery, or grouping. Example: denominator must be all distinct participants; SQL has COUNT(DISTINCT person_id) but an earlier WHERE ... IS NULL already removed participants with drug records.
+- "mixed": both clearly present and not separable.
+- "other": a real mismatch that fits neither (e.g. wrong column/table/literal value, wrong output column set or order, formatting/rounding, wrong constant). Give a 3-6 word subtype.
+- "judgment_issue": on careful reading the SQL does implement the requirement (or an acceptable choice), or the requirement/annotation itself looks faulty, or the SQL evidence is insufficient to tell.
+Do not force borderline cases into selection or composition; use mixed/other/judgment_issue honestly.
+
+Write one JSON object per line to {output file} with exactly these keys: "case_id", "category" (one of the five), "subtype" (short phrase; required for other, optional otherwise), "needed_operation" (what the requirement needs, ≤12 words), "what_sql_does" (≤20 words, with the SQL evidence), "confidence" ("high"|"medium"|"low"), "needs_review" (true if a second reader should check).
+
+Read each case yourself; do not auto-label by script. Label every entry. Final reply: number labeled, counts per category, and the single cleanest example each of selection and composition (case_id, requirement, SQL evidence in one line). Nothing else.
+
+=== EX and implementation disagree (Section 5.3 (1) and (3)) ===
+[English translation of the original reading guide, which was written in Korean. The reader also received
+this launch message: "Follow the reading guide exactly. Your shard: {input file}. Write {output file}, one
+line per case, every case covered. Read the SQL yourself; do not trust the judge labels. SQLite read-only
+execution for BIRD only; never run MySQL or BigQuery; no paid API calls; modify no other file. Reply only:
+rows written, counts per cause, exemplar case_ids."]
+
+Reading guide for SQL where decision-level evaluation and EX disagree
+
+Purpose
+Question: in SQL where the decision-level evaluation and EX disagree, what causes the disagreement?
+- Cell A (all evaluated decisions implemented, but EX fails): every case, Standard and Specified.
+- Cell B (a decision not implemented, but EX passes): stratified sample (benchmark x model, seed 20261118).
+- This reading is provisional (a model reading). A person checks the cases used as examples in the text.
+  The task ends when this shard is done. No further sampling.
+
+For each case
+Read the Q0 SQL (q0_sql), the gold SQL, the question, and the decision list (decisions: decision, label,
+information state). Do not take the judge labels at face value.
+For BIRD you may run the local SQLite database read-only (mode=ro URI). Do not run BEAVER (MySQL) or
+Spider 2.0 (BigQuery); judge by reading, and use unclear if you cannot decide.
+
+Cell A (cell: A) - one cause
+- missed_violation: Q0 actually violates one of the annotated decisions; the judge missed it. Give the
+  decision_id in decision_id.
+- outside_decisions: all annotated decisions are followed, but Q0 differs from the gold SQL in another,
+  unannotated choice (e.g. another filter, another join, result layout). Say what differs in note.
+- shape_only: the values are the same; only the row/column layout, column order, rounding or notation differ.
+- gold_or_scorer: the gold SQL or the scoring is at fault (gold contradicts the question, data drift,
+  nondeterministic order, etc.).
+- unclear
+
+Cell B (cell: B) - one cause
+- no_effect_on_data: Q0 violates the decision, but on this database the result is the same (e.g. there are
+  in fact no duplicates, no NULLs, no ties).
+- scorer_tolerance: the results differ but the scorer accepts them (e.g. BIRD's set comparison ignores
+  duplicates or column order).
+- false_mismatch: what the judge saw as a mismatch actually implements the annotated choice (judge error).
+  Give the decision_id.
+- annotation_issue: the annotated choice itself conflicts with the question or the gold SQL, so a Q0 written
+  like the gold SQL came out as a mismatch.
+- unclear
+
+Input
+{input file}: one line per case. Fields: case_id, cell, condition, model, bench, item, db_id, question,
+gold_sql, q0_sql, final_sql, prediction_status, pred_rows, gold_rows, decisions, trace_path.
+Do not modify the file. Write only one result file. No paid API calls.
+
+Output
+{output file}: one line per case
+{"case_id": ..., "cell": "A|B", "cause": "...", "decision_id": "<if applicable>|null", "db_checked": true|false,
+ "exemplar": true|false, "confidence": "high|low", "note": "<one or two sentences, quoting SQL fragments>"}
+exemplar: short and clear enough to serve as an example in the text.
+
+=== Output difference (Section 5.3 (3)) ===
+Labeling task for a Text-to-SQL paper. Read {input file} (a JSON list; read it all). Each entry is a model-generated SQL (model_sql) that FAILED execution-accuracy scoring against gold_sql even though every annotated semantic decision was judged correctly implemented. An earlier reader attributed the failure to the "shape" of the output rather than to the computed values (earlier_note is that reader's one-line reason; treat it as a hint). Other fields: question, pred_rows and gold_rows (row counts when known), output_decisions (annotated decisions about the output, with the target choice).
+
+For each case compare model_sql with gold_sql and classify the MAIN difference that makes the results differ:
+- "extra_columns": model returns the gold columns plus additional ones (e.g. also returns the count, an id, a name).
+- "missing_columns": model returns fewer columns than gold.
+- "different_columns": same information need but a different column chosen for display (e.g. id instead of name, full name vs first/last separately, concatenated vs separate columns).
+- "column_order": same columns, different order.
+- "row_granularity": different number or unit of rows for the same values: duplicates kept vs removed, one row per entity vs per record, an extra GROUP BY level, one combined row vs several rows, wide vs long layout (values as columns vs as rows).
+- "value_format": same values in a different representation: rounding or decimal precision, percentage vs fraction, integer vs float, date/time format, string case or literal spelling ('yes' vs 'YES'), units, concatenation separators, NULL vs 0 vs empty string.
+- "row_order_or_limit": same rows in a different order where order matters, or different tie-break under LIMIT.
+- "not_shape": on reading, the difference is not about output form (values or row sets genuinely differ: different filter, join, formula); say what.
+- "unclear".
+If two apply, pick the one that by itself would make the scorer fail and note the other in "secondary".
+
+Write one JSON object per line to {output file} with exactly these keys: "case_id", "category", "secondary" (another category or ""), "gold_output" (≤12 words: what gold returns), "model_output" (≤12 words: what the model returns), "question_or_spec_determines" ("yes" if the question text or an output_decisions target_choice clearly says which form is expected and the model deviates from it; "model_follows_spec" if the model follows the stated form and gold deviates from it; "no" if neither the question nor the listed decisions settle it), "clean_example" (true if short and unambiguous enough for a paper).
+
+Read each case yourself; do not auto-label by script; do not execute any database. Label every entry. Final reply: number labeled, counts per category, counts per question_or_spec_determines value. Nothing else.

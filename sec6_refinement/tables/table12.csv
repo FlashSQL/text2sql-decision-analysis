@@ -1,0 +1,6 @@
+Condition,Corrected,Broken,Net,Impl. (%)
+Q0,,,,57.5
+Basic,14,21,-7,57.2
+Targeted,38,38,0,57.5
+Informed,817,16,801,88.8
+Clarification,496,43,453,75.2

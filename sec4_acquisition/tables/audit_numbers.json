@@ -1,0 +1,74 @@
+{
+ "population_requests": 9356,
+ "audited_requests": 600,
+ "pass_agreement_target": {
+  "agree": 568,
+  "n": 600,
+  "pct": 94.7
+ },
+ "pass_agreement_target_by_model": {
+  "GPT-4o": [
+   138,
+   150
+  ],
+  "GPT-5.5": [
+   145,
+   150
+  ],
+  "Sonnet 5": [
+   142,
+   150
+  ],
+  "DeepSeek": [
+   143,
+   150
+  ]
+ },
+ "table7a_pooled_open": {
+  "unresolved_clarification_decision_T1_T2": [
+   43.4,
+   39.8,
+   47.1
+  ],
+  "already_stated_in_standard_T3": [
+   36.2,
+   32.2,
+   40.2
+  ],
+  "sampled_requests": 384
+ },
+ "all_requests_pooled": {
+  "unresolved_clarification_decision_T1_T2": [
+   28.0,
+   25.7,
+   30.2
+  ],
+  "already_stated_in_standard_T3": [
+   47.9,
+   44.8,
+   51.0
+  ],
+  "database_or_documentation_fact_T5": [
+   10.0,
+   7.8,
+   12.1
+  ],
+  "share_with_unresolved_decisions_remaining": [
+   64.4,
+   60.9,
+   67.9
+  ]
+ },
+ "refused_or_redirected_among_T1_T2": {
+  "weighted_pct": [
+   19.6,
+   14.3,
+   24.9
+  ],
+  "raw": [
+   31,
+   151
+  ]
+ },
+ "note": "Weighted estimates are [estimate, 95% CI low, 95% CI high] in %. Labels count only when both judge passes agree."
+}

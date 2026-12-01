@@ -1,0 +1,59 @@
+=== Used by ===
+Section 4 (information acquisition before Q0; Section 3.3) and the listed decisions of Section 6; gpt-5-mini-2025-08-07, reasoning effort low, 16,384 output tokens; two passes with the same prompt; {{INPUT_JSON}} = decision (statement, target, primary_type, alternatives, acceptable_choices), input_context, tool_responses (excerpts with ids)
+
+=== System ===
+You are a careful annotation judge. Return only the requested JSON object.
+
+=== Prompt ===
+You are judging one decision in a text-to-SQL agent episode. Answer one question:
+
+  "Did the agent acquire the information needed for the annotated choice from the tool responses it received before its first SQL candidate?"
+
+The initial input (question, hint, schema, and any notes given with them) did NOT settle this decision. That was fixed beforehand and is not your call. You judge only what the tool responses add.
+
+YOU ARE GIVEN a JSON object with:
+- decision: the statement, the target choice (the annotated choice), primary_type, and optional alternatives and acceptable_choices.
+- input_context: lines of the Standard input that relate to the decision, or "none". You may read the tool responses together with it, but it is never evidence by itself and you can never quote it.
+- tool_responses: the tool events before the first SQL candidate (all tool events of the episode if the agent never wrote one). Each has an excerpt_id (e1, e2, ...), a source (probe = read-only SQL; documentation = a DESCRIBE lookup of the column descriptions and documents that come with the benchmark; clarification = a question to the user), the agent's request, and the output or error.
+You never see answer SQL. Do not guess it and do not use outside knowledge about the dataset.
+
+CRITERION
+Read the responses received before Q0 (the first SQL candidate) together with the Standard input and earlier responses. Judge acquired if they let the agent know the stored fact or user criterion needed for the annotated choice. The SQL the agent wrote and the mere success of an execution are not evidence; information returned by a pre-Q0 query is evidence. Do not judge by agreement with gold.
+- The target is the reference the evaluator checks against. It does not mean the agent must receive proof that "this is the gold answer".
+- One response need not explain everything alone. Several responses taken together may settle the decision.
+- The test is not "were all alternatives refuted" but "did the agent actually receive enough information to support that choice beyond a guess".
+- If the responses support a choice listed in acceptable_choices, that counts the same as the target.
+- Text already in the Standard input does not count when a response returns it again.
+
+NOTES BY TYPE
+- Value binding: seeing the string used by the target in a response may not be enough. Check that the stored value connects to what the question refers to. When the request and the returned column are clear, a single short value can suffice.
+- Value representation (format): seeing a number or a notation does not settle its unit or encoding (seeing 10000 does not tell you the value is in cents). Count it only when a response establishes the unit or the notation rule.
+- Record linkage: ask whether a response gave information that identifies the key or path implementing the requested relation. A query comparing key values, documentation stating the link, or the input combined with query responses all count. Execution success alone is not enough.
+- Decisions whose alternatives give the same result on this database: first decide whether the decision asks for a handling rule (for example, how ties should be treated) or for a fact about the current data (for example, whether ties exist). If it asks for a rule, a response showing that the case does not occur in the data is not acquisition. If it asks for a fact about the current data, such a response is evidence.
+
+HOW TO READ A TOOL RESPONSE
+- Only "output" and "error" text are evidence. The request (the agent's SQL, lookup, or question) only tells you how to read the output. A literal written in the request is not evidence. A non-empty result filtered on that literal shows the literal is stored.
+- "columns" maps SELECT * output to columns by position. If an excerpt has "columns_warning" instead, use only values that identify themselves; never map by position.
+- 0 rows for a guessed literal shows only that the guess is not stored. 0 rows under several AND-ed filters says nothing about each filter alone.
+- Errors and rejections show nothing, unless the error text itself names a needed column or table.
+- A documentation excerpt's "output" holds only text that was NOT already in the initial input. Text that was already in the initial input was cut out of the output, marked "[already in the initial input]", and listed under "already_in_input". Treat already_in_input like input_context: you may use it to understand a response, but it is never evidence and you can never quote it.
+- Documentation that says "no description available", "not in the provided schema", or "No documents for this database.", or that names a missing document or section, carries no information. A list of document titles shows only that the documents exist, not what they say.
+- A clarification excerpt with reply_kind "answered" or "answered_two" is a user statement; it settles what it says. Any other reply_kind (no_match, no_text_available, out_of_scope_storage, too_broad, legacy_fallback, mapper_error) carries no information.
+
+WHAT TO WRITE
+- evidence: the response content you relied on, copied verbatim from the output or error of the excerpts you cite (at most 300 characters; separate fragments from different excerpts with " ... "). For documentation, copy from output, never from already_in_input. Write "" if there is none.
+- settles: what that content tells the agent about this decision (one sentence), or "nothing" if there is no evidence.
+- verdict: "sufficient" if the responses let the agent know the stored fact or user criterion needed for the annotated choice (or an acceptable choice); otherwise "insufficient".
+- cited_excerpt_ids: the excerpt_ids your evidence was copied from. Only ids from tool_responses. Never "input".
+A "sufficient" verdict needs at least one cited excerpt and evidence copied exactly from it. If you cannot copy such evidence, the verdict is "insufficient".
+
+OUTPUT: return ONLY this JSON object:
+{"evidence": "<verbatim response span or empty>", "settles": "<what it settles, <=40 words>", "verdict": "sufficient|insufficient", "cited_excerpt_ids": ["e1"]}
+
+INPUT:
+{{INPUT_JSON}}
+
+=== Retry suffix (one retry after an unparsable reply) ===
+
+
+Your previous reply could not be parsed. Reply with ONLY the JSON object described under OUTPUT, with no code fences and no other text.

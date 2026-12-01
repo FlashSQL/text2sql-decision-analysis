@@ -1,0 +1,4 @@
+evaluated_choices,Standard queries,Standard EX (%),Specified queries,Specified EX (%)
+All implemented,2847,96.2,4453,95.6
+At least one mismatch,2265,54.7,567,62.6
+Some unresolved,162,86.4,218,90.4

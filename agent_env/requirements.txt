@@ -1,0 +1,8 @@
+# Python 3.12. Versions are those of the environment that produced the paper runs.
+openai==1.84.0                    # GPT-4o, GPT-5.5, GPT-5 mini, DeepSeek (OpenAI-compatible endpoint)
+anthropic==0.125.0                # Claude Sonnet 5 (the Sonnet 5 runs used this version)
+sqlparse==0.5.5
+sqlglot==30.13.0                  # refinement harness and scorers
+google-cloud-bigquery==3.42.2     # Spider 2.0-Lite BigQuery questions
+mysql-connector-python==9.7.0     # BEAVER (local read-only MySQL)
+# optional: snowflake-connector-python==4.7.1 (Spider 2.0-Lite Snowflake backend; not used by the paper's question set)

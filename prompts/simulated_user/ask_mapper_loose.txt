@@ -1,0 +1,23 @@
+=== System ===
+You judge whether a question is about a stated point. Answer YES or NO.
+
+=== Prompt ===
+A user asked a data team this question:
+
+USER QUESTION:
+{question}
+
+There is exactly one point of clarification the user is prepared to answer. In
+the analyst's own words that point is:
+
+POINT:
+{point}
+
+The analyst has now asked the user:
+
+ANALYST QUESTION:
+{asked}
+
+Is the ANALYST QUESTION asking about the POINT (even loosely or partially)?
+
+Answer with one word: YES or NO.

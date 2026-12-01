@@ -1,0 +1,24 @@
+=== Paper condition ===
+Type-guided (Section 6 setup). Block inserted after the common review instruction.
+
+=== Template ({cid} = Q0's candidate id; one '- ' line per listed decision) ===
+The choices a query makes fall into the eight types listed below. For each type that applies to this request, compare the SQL with the request and the evidence already available. Listing a type here does not mean that the SQL's current choice is wrong.
+- Column: which column does each phrase in the request refer to?
+- Value: which stored value does each phrase in the request refer to?
+- Format: how should a stored value be read or converted?
+- Linkage: which keys join the relevant tables?
+- Entity: what does one counted item stand for?
+- Scope: which records and periods does the answer include?
+- Calculation: which formula computes the requested measure?
+- Output: which columns and rows does the answer return, and in what order?
+
+=== Recorded block (bird:1009, GPT-4o) ===
+The choices a query makes fall into the eight types listed below. For each type that applies to this request, compare the SQL with the request and the evidence already available. Listing a type here does not mean that the SQL's current choice is wrong.
+- Column: which column does each phrase in the request refer to?
+- Value: which stored value does each phrase in the request refer to?
+- Format: how should a stored value be read or converted?
+- Linkage: which keys join the relevant tables?
+- Entity: what does one counted item stand for?
+- Scope: which records and periods does the answer include?
+- Calculation: which formula computes the requested measure?
+- Output: which columns and rows does the answer return, and in what order?

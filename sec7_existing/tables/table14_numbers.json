@@ -1,0 +1,222 @@
+{
+ "cells": {
+  "ours_lookup_acquired": {
+   "n": 7,
+   "of": 112,
+   "pct": 6.2
+  },
+  "spider_agent_lookup_acquired": {
+   "n": 40,
+   "of": 111,
+   "pct": 36.0
+  },
+  "ours_clarification_acquired": {
+   "n": 0,
+   "of": 307,
+   "pct": 0.0
+  },
+  "spider_agent_clarification_acquired": {
+   "n": 0,
+   "of": 308,
+   "pct": 0.0
+  },
+  "spider_agent_missing_implemented": {
+   "pairs": 352,
+   "standard": {
+    "n": 211,
+    "of": 352,
+    "pct": 59.9
+   },
+   "specified": {
+    "n": 342,
+    "of": 352,
+    "pct": 97.2
+   },
+   "pending_acquisition": 0
+  },
+  "reforce_missing_implemented": {
+   "pairs": 332,
+   "standard": {
+    "n": 188,
+    "of": 332,
+    "pct": 56.6
+   },
+   "specified": {
+    "n": 320,
+    "of": 332,
+    "pct": 96.4
+   },
+   "pending_acquisition": 13
+  },
+  "ours_missing_implemented": {
+   "pairs": 396,
+   "standard": {
+    "n": 245,
+    "of": 396,
+    "pct": 61.9
+   },
+   "specified": {
+    "n": 386,
+    "of": 396,
+    "pct": 97.5
+   }
+  },
+  "ask_available_questions_with_request": {
+   "n": 0,
+   "of": 115,
+   "pct": 0.0
+  },
+  "ask_available_questions_with_request_before_q0": {
+   "n": 0,
+   "of": 115,
+   "pct": 0.0
+  },
+  "ask_available_clarification_resolved": {
+   "n": 0,
+   "of": 308,
+   "pct": 0.0
+  },
+  "ask_available_requests_per_run": {
+   "0": 115
+  },
+  "target_list_questions_with_request": {
+   "n": 0,
+   "of": 115,
+   "pct": 0.0
+  },
+  "target_list_questions_with_request_before_q0": {
+   "n": 0,
+   "of": 115,
+   "pct": 0.0
+  },
+  "target_list_clarification_resolved": {
+   "n": 0,
+   "of": 308,
+   "pct": 0.0
+  },
+  "target_list_requests_per_run": {
+   "0": 115
+  },
+  "ask_first_questions_with_request": {
+   "n": 115,
+   "of": 115,
+   "pct": 100.0
+  },
+  "ask_first_questions_with_request_before_q0": {
+   "n": 115,
+   "of": 115,
+   "pct": 100.0
+  },
+  "ask_first_clarification_resolved": {
+   "n": 84,
+   "of": 308,
+   "pct": 27.3
+  },
+  "ask_first_requests_per_run": {
+   "2": 102,
+   "3": 13
+  },
+  "ask_first_runs_with_exactly_two_requests": {
+   "n": 102,
+   "of": 115,
+   "pct": 88.7
+  },
+  "refinement_common_questions": 105,
+  "refinement_listed_decisions_common": 361,
+  "refinement_decisions_all_judged": 340,
+  "q0_wrong_listed": {
+   "n": 136,
+   "of": 340,
+   "pct": 40.0
+  },
+  "basic_unchanged_q0": {
+   "n": 103,
+   "of": 110,
+   "pct": 93.6
+  },
+  "basic_corrections": {
+   "n": 4,
+   "of": 136,
+   "pct": 2.9
+  },
+  "basic_breaks": {
+   "n": 3,
+   "of": 204,
+   "pct": 1.5
+  },
+  "targeted_unchanged_q0": {
+   "n": 95,
+   "of": 105,
+   "pct": 90.5
+  },
+  "targeted_corrections": {
+   "n": 4,
+   "of": 136,
+   "pct": 2.9
+  },
+  "targeted_breaks": {
+   "n": 4,
+   "of": 204,
+   "pct": 2.0
+  },
+  "informed_unchanged_q0": {
+   "n": 31,
+   "of": 105,
+   "pct": 29.5
+  },
+  "informed_corrections": {
+   "n": 123,
+   "of": 136,
+   "pct": 90.4
+  },
+  "informed_breaks": {
+   "n": 1,
+   "of": 204,
+   "pct": 0.5
+  }
+ },
+ "footnote": {
+  "lookup_decisions_ours_spider_agent": [
+   112,
+   111
+  ],
+  "clarification_decisions_ours_spider_agent": [
+   307,
+   308
+  ],
+  "implementation_pairs_ours_spider_agent_reforce": [
+   396,
+   352,
+   332
+  ],
+  "refinement_listed_decisions_and_questions": [
+   340,
+   105
+  ]
+ },
+ "text": {
+  "spider_agent_lookup_acquired_pct": 36.0,
+  "ours_default_lookup_acquired_pct": 6.2,
+  "ask_first_runs_with_exactly_two_requests": "102/115",
+  "ask_first_clarification_resolved": "84/308",
+  "q0_wrong_of_listed": "136/340",
+  "corrections_basic_targeted_informed": [
+   4,
+   4,
+   123
+  ],
+  "breaks_basic_targeted_informed": [
+   3,
+   4,
+   1
+  ],
+  "spider_agent_missing_standard_to_specified": [
+   "59.9",
+   "97.2"
+  ],
+  "reforce_missing_standard_to_specified": [
+   "56.6",
+   "96.4"
+  ]
+ }
+}

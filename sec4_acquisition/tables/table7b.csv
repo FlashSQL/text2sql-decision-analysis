@@ -1,0 +1,10 @@
+outcome,GPT-4o,GPT-5.5,Sonnet 5,DeepSeek,Pooled
+Requests,1133,1850,1678,1853,6514
+Runs,815,925,917,925,3582
+New information obtained,18.6,39.9,30.2,37.1,32.9
+Redirected to the database,44.8,21.2,29.9,21.5,27.6
+No matching decision,24.0,14.0,14.4,18.0,17.0
+Already determined by Standard,9.9,17.5,14.2,16.2,15.0
+Too broad,1.0,4.2,5.6,3.7,3.9
+Repeated decision,0.9,1.7,4.4,1.9,2.3
+Other,0.8,1.5,1.3,1.6,1.3

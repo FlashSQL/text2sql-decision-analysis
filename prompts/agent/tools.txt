@@ -1,0 +1,28 @@
+=== Action lines of a Default turn (BIRD, Spider 2.0-Lite), verbatim ===
+ANSWER followed by the complete SQL text (for example: ANSWER SELECT ...), or ANSWER {"candidate_id":"c1"}: submit the final answer. Write the SQL itself after the action name; do not write a placeholder or wrap it in tags.
+CANDIDATE {"sql":"...","parent_candidate_ids":[],"operation":"generate"}: register a complete answer WITHOUT executing it. Use operation revise/combine with actual parent IDs when applicable.
+PROBE followed by read-only SQL text: inspect DB values/relationships. Each read-only SQL statement costs one action.
+EXECUTE followed by a candidate ID (for example: EXECUTE c1): execute a previously registered candidate; each statement costs one action.
+CHECK {"candidate_id":"c1","sql":"..."}: check a candidate property; each statement costs one action.
+DESCRIBE {"table":"<table>","columns":["<column>", ...]}: return the documentation provided with the benchmark for up to 8 columns of a table in the given schema (for each column, whichever of column name, description, value description and data format is stored, with its source). One action.
+DESCRIBE {"documents":true}: list the documents provided with the benchmark for this database (document ID, title, section IDs and headings). One action.
+DESCRIBE {"document":"<document ID>","section":"<section ID>"}: return the text of one section of such a document, up to 6000 characters per call; add "offset":<number> to continue from the returned next_offset. One action.
+ASK followed by one clarification question: request clarification of query intent, business definitions, and result requirements (one action; at most 3 ASK actions per episode).
+
+=== BEAVER ===
+Same lines without the three DESCRIBE lines (BEAVER offers no DESCRIBE).
+
+=== Templates in the code ===
+DESCRIBE (release/agent_standard_v3/study_v3.py DESCRIBE_ACTION_LINES; max_columns=8, page_chars=6000):
+DESCRIBE {{"table":"<table>","columns":["<column>", ...]}}: return the documentation provided with the benchmark for up to {max_columns} columns of a table in the given schema (for each column, whichever of column name, description, value description and data format is stored, with its source). One action.
+DESCRIBE {{"documents":true}}: list the documents provided with the benchmark for this database (document ID, title, section IDs and headings). One action.
+DESCRIBE {{"document":"<document ID>","section":"<section ID>"}}: return the text of one section of such a document, up to {page_chars} characters per call; add "offset":<number> to continue from the returned next_offset. One action.
+
+ASK (study_v3.ASK_ACTION_SPECIFIED_CAPPED; cap=3):
+ASK followed by one clarification question: request clarification of query intent, business definitions, and result requirements (one action; at most {cap} ASK actions per episode).
+
+=== Budget line closing every turn ===
+Actions left: 10; LLM calls left including this one: 24. Invalid requests consume actions. Candidate registration and final submission consume LLM calls only.
+
+=== Added to the final forced call ===
+Finalization: submit ANSWER now; no new tool calls are available.

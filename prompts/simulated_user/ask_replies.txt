@@ -1,0 +1,14 @@
+=== How a reply is chosen (paper settings: --ask-scope has-text --ask-matcher split --ask-rule select) ===
+One mapper call per annotated decision of the question: Data Grounding decisions use ask_mapper_loose.txt, Answer Specification decisions use ask_mapper_strict.txt ({question} = the benchmark question, {point} = the decision question, {asked} = the agent's ASK). The pool holds every Answer Specification decision and every other decision with a stored answer. Exactly one pool YES -> that decision's stored ask_answer (verbatim). Two or more -> one ask_selector.txt call: ONE -> that answer, MULTIPLE -> too_broad, NONE -> no_match. Only Data Grounding YES -> storage reply. Mapper and selector: gpt-5-mini-2025-08-07, 2,048 output tokens. Rules: release/agent_standard_v3/ask_answers.py "per-decision YES/NO; if >=2 pool YES, one selector call over those points: ONE -> answer, MULTIPLE -> too_broad, NONE -> no_match"
+
+=== answered ===
+{ask_answer of the matched decision, from agent_inputs/ask_answers.jsonl.gz}
+
+=== out_of_scope_storage ===
+I don't know how the data is stored. Please check the database for that.
+
+=== too_broad ===
+That covers several points. Please ask about one specific point.
+
+=== no_match, no_text_available ===
+I'm not sure. Please use the usual convention.

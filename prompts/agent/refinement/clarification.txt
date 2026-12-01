@@ -1,0 +1,17 @@
+=== Paper condition ===
+Clarification (Section 6 setup). Block inserted after the common review instruction.
+
+=== Template ({cid} = Q0's candidate id; one '- ' line per listed decision) ===
+The request and the information available before candidate {cid} was registered do not resolve the choices listed below. Review how the SQL handles each choice. Listing a choice here does not mean that the SQL's current choice is wrong.
+- {question}
+
+(question turns)
+Before deciding whether to revise the SQL, ask the user a clarification question about a choice listed above. Choose the question whose answer would be most useful for reviewing the SQL. Reply with ASK followed by your question. You will receive the user's answer before continuing the review.
+Allowed action in this turn: ASK only. A question turn does not use any of your DB actions. LLM calls left including this one: {calls}.
+(second and third question turns)
+Before deciding whether to revise the SQL, ask the user a clarification question about a choice listed above. Choose the question whose answer would be most useful for reviewing the SQL. Reply with ASK followed by your question. You will receive the user's answer before continuing the review. You may ask the user another question, up to three questions in total; reply ASK <question>, or DONE if you have no further question.
+Allowed actions in this turn: ASK or DONE. A question turn does not use any of your DB actions. LLM calls left including this one: {calls}.
+
+=== Recorded block (bird:1009, GPT-4o) ===
+The request and the information available before candidate c1 was registered do not resolve the choices listed below. Review how the SQL handles each choice. Listing a choice here does not mean that the SQL's current choice is wrong.
+- Should each driver’s duration be associated with that driver in the output?

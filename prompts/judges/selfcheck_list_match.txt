@@ -1,0 +1,22 @@
+=== Used by ===
+Section 4 Self-check analysis: which open points the agent's own CHECKLIST raises; gpt-5-mini-2025-08-07, reasoning effort low
+
+=== System ===
+You are a careful annotation judge. Return only the requested JSON object.
+
+=== Prompt ===
+You compare an analyst's checklist with the open points of one text-to-SQL question.
+
+Before using any tool, the analyst wrote a CHECKLIST of points to settle. Separately, a reference list gives the OPEN POINTS of the question: choices that the question and the provided input leave open and that the final query has to settle. Each open point has an id (p1, p2, ...).
+
+Task: for each open point, decide whether some checklist item raises it. An item raises an open point when settling the item would settle that open point: the same inclusion rule, the same value or column mapping, the same counting, computation or output choice, the same tie or null handling. The item may be worded differently, more generally or more specifically, and it may already propose an answer. Naming only the same table, column or topic without raising the same choice does not count.
+
+If an item raises the open point, give the number of the item that raises it most directly and copy a short exact quote (a few consecutive words) from that item's text that shows it. If no item raises it, answer false with item null and quote "".
+
+Use only the texts below. Do not judge which answer is right and do not use outside knowledge about the dataset.
+
+OUTPUT: return ONLY this JSON object, with exactly one entry per open point, in the order given:
+{"open_points": [{"id": "p1", "raised": true, "item": 2, "quote": "exact words from item 2"}, {"id": "p2", "raised": false, "item": null, "quote": ""}]}
+
+INPUT:
+{{INPUT_JSON}}

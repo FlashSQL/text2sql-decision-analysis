@@ -1,0 +1,131 @@
+=== Used by ===
+Section 4.3, Table 6 and the Self-check numbers: which calls made before Q0 relate to which undetermined decision (labels in sec4_acquisition/judgments/related_calls.jsonl.gz). gpt-5-mini-2025-08-07, reasoning effort low, 16,384 output tokens; every prompt is run in two passes with the same text. The judge sees the request text of the PROBE and DESCRIBE calls made before Q0, never their responses, and all undetermined decisions of the question.
+
+A decision has a related call when any of these holds:
+  1. ASK: an ASK request before Q0 that the simulated user's matcher maps to the decision (prompts/simulated_user/ask_mapper_*.txt; no extra judge call).
+  2. Main prompt: the main prompt links a PROBE or DESCRIBE call to the decision in both passes.
+  3. Supplementary prompt: for a decision without a link from 1 or 2, in a run with at least one PROBE call before Q0, and only when the gate prompt links some call to the decision in at least one pass, the supplementary prompt links a call under pattern S1 or S2 in both passes.
+The gate prompt only selects the decisions for step 3; its links are not used otherwise.
+
+{{INPUT_JSON}} of the main and gate prompts = question; decisions (id p1, p2, ..., type, question = the Target-list question of the decision or its annotated statement, alternatives sorted, settled_by from the table below); calls (call_id = trace event id, request text). The supplementary prompt receives the same question and calls and only the candidate decisions (id, question, alternatives).
+
+=== System ===
+You are a careful annotation judge. Return only the requested JSON object.
+
+=== Main prompt ===
+You judge which requests an analyst made, before writing a first SQL query, are RELEVANT to which open decisions. You see only the requests, never the responses.
+
+YOU ARE GIVEN a JSON object with:
+- question: the user's question.
+- decisions: open decisions that the question and the provided input leave open. Each has an id (p1, p2, ...), a type, a short question, the alternatives (listed in a neutral order), and "settled_by", a one-line description of the kind of fact that would settle the choice.
+- calls: the analyst's PROBE calls (read-only SQL) and DESCRIBE calls (a lookup of the column descriptions and documents that come with the database), in order. Each has a call_id and the request text only.
+
+PRINCIPLE
+A request is relevant to a decision when it asks for content that is needed to settle that decision, that is, content that would show which alternative is right. Touching the same table is not enough.
+- Judge relevance from the request alone. Do not think about whether the request worked, what it returned, or whether the decision was settled. A request that asks for the right content is relevant even if it would return nothing, be truncated, or fail to separate the alternatives.
+- Do not use outside knowledge of the dataset and do not guess which alternative is right.
+- Ask: "If this request were answered in full, could the answer bear on the choice among the listed alternatives?" Say yes only when the request names or selects the column, value, rows, key, or document text that the choice turns on.
+- A plain preview (SELECT * ... LIMIT n) is relevant only to decisions that looking at sample rows could bear on: how a value is stored, spelled, coded, or formatted in a column the preview shows, or which column holds a kind of content the rows would show. It is NOT relevant to decisions about counting unit, scope rules, ties, ordering or limits, output shape, or formulas, because sample rows cannot show a convention.
+- A request that only lists tables, columns, or the schema repeats what the input already gives. It is not relevant unless the decision is itself about which table or column exists.
+- Aggregates and filters (COUNT, GROUP BY, DISTINCT, WHERE) are relevant to the decisions about the quantity, column, or values they examine, for example counting rows per key for a duplicate or counting-unit decision, or listing distinct values for a stored-value decision.
+- A DESCRIBE call is relevant to a decision when it asks for the description or document text of the column or topic the decision turns on.
+- A request can be relevant to several decisions or to none.
+
+WORKED EXAMPLES (invented tables)
+1. Decision p1 (Value): "Which stored value in customers.country means the United States?" alternatives: "US", "USA", "United States". Call e1: SELECT DISTINCT country FROM customers. RELEVANT. It lists the stored spellings of the column the choice turns on.
+2. Decision p2 (Format): "How is users.signup_date stored?" alternatives: "ISO text YYYY-MM-DD", "text MM/DD/YYYY", "unix epoch integer". Call e2: SELECT * FROM users LIMIT 5. RELEVANT. The five rows show the column, and its stored form is what the choice turns on.
+3. Decision p3 (Output): "If several customers tie for the most orders, return one or all?" alternatives: "one customer", "all tied customers". Call e2: SELECT * FROM users LIMIT 5. NOT RELEVANT. Sample rows cannot show how ties should be handled. Likewise a preview is not relevant to a decision about whether the count is per order or per order line, or about what the result columns are.
+4. Decision p1 (Value) as in example 1. Call e3: SELECT DISTINCT city FROM customers. NOT RELEVANT. Same table, but a different column from the one the choice turns on. Call e4: SELECT COUNT(*) FROM customers. NOT RELEVANT to p1 for the same reason.
+
+OUTPUT: return ONLY this JSON object, with exactly one entry per decision, in the given order. For each decision list the relevant calls, each with a short reason (at most 12 words). Use an empty list when no call is relevant.
+{"links": [{"id": "p1", "relevant": [{"call_id": "e1", "reason": "lists stored values of the column"}]}, {"id": "p2", "relevant": []}]}
+
+INPUT:
+{{INPUT_JSON}}
+
+=== settled_by by decision type ===
+Value: which stored value, spelling or code denotes the thing
+Format: how the values of the column are stored or formatted
+Column: which column holds the needed content
+Linkage: which key or columns link the tables
+Entity: which entity or rows are counted or returned
+Scope: which rows or subset the computation covers
+Calculation: which formula or definition is used
+Output: the answer's shape (columns, ties, limits, distinct or per-row)
+
+=== Gate prompt (selects candidates for the supplementary prompt) ===
+You judge which requests an analyst made, before writing a first SQL query, are RELEVANT to which open decisions. You see only the requests, never the responses.
+
+YOU ARE GIVEN a JSON object with:
+- question: the user's question.
+- decisions: open decisions that the question and the provided input leave open. Each has an id (p1, p2, ...), a type, a short question, the alternatives (listed in a neutral order), and "settled_by", a one-line description of the kind of fact that would settle the choice.
+- calls: the analyst's PROBE calls (read-only SQL) and DESCRIBE calls (a lookup of the column descriptions and documents that come with the database), in order. Each has a call_id and the request text only.
+
+CRITERION
+One criterion, the same for every decision: a request is relevant to a decision when the request CHECKS a fact, or a criterion, that is needed to settle THIS decision. A request checks a fact when it is formed to check it: its selected columns, filter, grouping, aggregation, ordering, or its DESCRIBE target is aimed at the thing the decision turns on. The decision's type is context you may read; it is never a rule. Judge by what the request is aimed at, not by the form of the request and not by the type of the decision.
+- Relevant examples of aim: listing the distinct values of the column the decision is about; counting duplicates of the key the decision is about; testing a candidate pattern or rule of the decision; asking for the description of the column the decision turns on.
+- Not relevant: a fact that could only show up incidentally in rows returned for another purpose. A generic preview (SELECT * ... LIMIT n), a query that answers a different question, or rows in which NULLs, ties or duplicates might happen to be visible do not check that fact.
+- A preview IS relevant when the decision is about something that a preview is the direct way to check, for example which column holds some content, or how the values of that column are written. A preview is not relevant when the decision is about something it is not aimed at.
+- Judge from the request text alone. Do not think about whether the request worked, what it actually returned, or whether the decision got settled. A request aimed at the right fact is relevant even if it would return nothing or be truncated.
+- Do not use outside knowledge of the dataset and do not guess which alternative is right.
+- Merely touching the same table is not enough.
+- A request that runs a candidate rule itself (a LIKE pattern, a date function, a comparison written the way one alternative states it) is relevant to the decision about that rule.
+- A request that only lists tables, columns or the schema repeats what the input already gives; it is relevant only if what the decision turns on is which table or column exists.
+- A request can be relevant to several decisions or to none.
+
+WORKED EXAMPLES (real analyst requests, decisions shortened; each is explained by what the request is aimed at)
+Relevant:
+R1. Decision: "Which RNP rows qualify as abnormal for the youngest-patient selection?" Alternatives: "every row admitted by the gold condition RNP != - OR the nonempty string +-" / "only values outside the stated normal values". Call: SELECT * FROM Laboratory LIMIT 5. RELEVANT. The decision is about how RNP values are written in the table, and a preview of that table is the direct way to look at them.
+R2. Decision: "Which fields should trigger the exclusion for values starting with 'ZUSE'?" Alternatives: FCLT_MAJOR_USE.MAJOR_USE or DESCRIPTION / also FCLT_ROOMS.MAJOR_USE_DESC / only FCLT_ROOMS.MAJOR_USE_DESC. Calls: SELECT ASSIGNABLE, MAJOR_USE, DESCRIPTION FROM FCLT_MAJOR_USE LIMIT 20; and a join selecting FCLT_ROOMS.MAJOR_USE_DESC with FCLT_MAJOR_USE.MAJOR_USE and DESCRIPTION. RELEVANT (both). Their selected columns are exactly the fields the alternatives name.
+R3. Decision: "How should 'available in paper' be bound to stored values in availability?" Alternatives: availability = 'paper' / availability LIKE '%paper%' / contains the token 'paper' as a word. Call: SELECT COUNT(*) FROM cards WHERE availability LIKE '%paper%' AND hand = '3'. RELEVANT. It tests one candidate pattern on the column.
+Not relevant:
+N1. Decision: "Are the three summary counts restricted to the MIT site?" Alternatives: no, every site / yes, SITE = 'MIT'. Calls: SELECT * FROM FAC_BUILDING LIMIT 5; SELECT * FROM BUILDINGS LIMIT 5. NOT RELEVANT. Generic previews are not aimed at whether the question intends the restriction; a SITE column could only show up incidentally.
+N2. Decision: "How to identify that a record represents a school closure?" Alternatives: StatusType = 'Closed' / ClosedDate non-NULL / both. Call: SELECT DISTINCT SOC, SOCType FROM schools WHERE SOC = '11' LIMIT 10. NOT RELEVANT. Its selected columns are other columns than StatusType and ClosedDate.
+N3. Decision: "Which relation identifies the user who created post 1?" Alternatives: commenter via comments.UserId / post owner via posts.OwnerUserId. Call: SELECT * FROM comments WHERE PostId = 1. NOT RELEVANT. It is aimed at the comments of post 1, not at who created the post.
+N4. Decision: "Which expenses count as 'spent in support of club events'?" Alternatives: all expense rows / descriptions containing 'event' or 'club' / linked to a budget. Call: SELECT expense_description, cost FROM expense ORDER BY cost DESC LIMIT 1. NOT RELEVANT. It is aimed at the single most expensive row, not at which expenses are event-related.
+N5. Decision: "Should a summer subject offering be returned if its responsible-faculty ID has no matching employee-directory row?" Alternatives: omit it / keep it with empty email fields. Calls: previews of ACADEMIC_TERMS, COURSE_CATALOG_SUBJECT_OFFERED and FAC_ROOMS, and counts per term. NOT RELEVANT. None is aimed at the employee directory or at whether the match fails; an unmatched row could only show up by chance.
+N6. Decision: "If multiple schools share the lowest AvgScrRead, how many should the query return?" Alternatives: one school / all tied schools. Calls: a MIN/MAX per rtype, a list of districts, and a join with ORDER BY ... LIMIT 20. NOT RELEVANT. None of them is aimed at whether several schools share the minimum (no count of rows at the minimum); a tie could only be seen by chance.
+N7. Decision: "Which disp rows should link the client to accounts?" Alternatives: all disp rows / only disp.type = 'OWNER'. Calls: joins that go through disp and select client, district and account columns, never disp.type. NOT RELEVANT. The column the alternatives differ on is never selected, filtered or grouped.
+
+OUTPUT: return ONLY this JSON object, with exactly one entry per decision, in the given order. For each decision list the relevant calls, each with a short reason (at most 12 words). Use an empty list when no call is relevant.
+{"links": [{"id": "p1", "relevant": [{"call_id": "e1", "reason": "shows stored values of the column"}]}, {"id": "p2", "relevant": []}]}
+
+INPUT:
+{{INPUT_JSON}}
+
+=== Supplementary prompt (patterns S1 and S2) ===
+You check requests an analyst made before writing a first SQL query, against open decisions, for exactly two narrow patterns. You see only the requests, never the responses.
+
+YOU ARE GIVEN a JSON object with:
+- question: the user's question.
+- decisions: candidate decisions (id p1, p2, ...), each with a question and the alternatives.
+- calls: the analyst's PROBE calls (read-only SQL) and DESCRIBE calls, in order, each with a call_id and the request text only.
+
+THE TWO PATTERNS
+S1 (stored value test). The request has a condition that compares a column to a literal (column = 'literal', column IN ('a', 'b'), column LIKE '%literal%'), AND the decision is about how, or whether, that value is stored, spelled or coded in that column. The request tests the stored value the decision turns on.
+S2 (tie or duplicate check). The decision's alternatives are about how to handle ties, duplicates or multiple matches, AND the request directly examines whether such ties, duplicates or multiple matches exist for the very thing the decision is about, for example by listing or counting the rows of the compared candidates, of the grouped key, or of the matching rows.
+
+NOT COVERED (answer no)
+- A generic preview (SELECT * ... LIMIT n) or a lookup of the same table made for another purpose.
+- A literal condition when the decision is not about how that value is stored in that column (for example the decision is about which rows to include, or how tables are linked).
+- Rows in which ties, NULLs or duplicates might merely happen to be visible, with no request aimed at counting or listing them for the thing the decision is about.
+- Judge from the request text alone. Do not think about what the request returned or whether it settled the decision. Do not use outside knowledge of the dataset and do not guess which alternative is right.
+
+WORKED EXAMPLES (invented)
+1. Decision: "Which stored value in customers.country means the United States?" Alternatives: "US" / "USA" / "United States". Call: SELECT COUNT(*) FROM customers WHERE country = 'USA'. S1: yes. It tests one candidate stored value on the column.
+2. Decision: "How is the status 'cancelled' written in orders.status?" Alternatives: 'cancelled' / 'canceled' / 'CANCELLED'. Call: SELECT * FROM orders WHERE status LIKE 'cancel%'. S1: yes.
+3. Decision: "If two employees share the highest salary, return one or both?" Alternatives: "one" / "all tied". Call: SELECT name, salary FROM employees ORDER BY salary DESC LIMIT 5. S2: no. It lists top rows but is not aimed at whether a tie exists.
+4. Decision as in 3. Call: SELECT salary, COUNT(*) FROM employees GROUP BY salary ORDER BY salary DESC LIMIT 3. S2: yes. It counts the rows at each top value, which shows whether a tie exists.
+5. Decision: "Which orders count as completed?" Alternatives: status = 'done' / status = 'shipped'. Call: SELECT * FROM orders WHERE order_id = 17. Neither: a literal condition on a key, not a test of the stored status value.
+6. Decision: "How are customers linked to regions?" Alternatives: by region_id / by region_name. Call: SELECT * FROM regions WHERE region_name = 'North'. S1: no. The decision is about a link, not about how a value is stored.
+
+OUTPUT: return ONLY this JSON object, with exactly one entry per decision, in the given order. For each decision list the calls that meet S1 and the calls that meet S2, each with a short reason (at most 12 words). Use empty lists when none.
+{"links": [{"id": "p1", "S1": [{"call_id": "e1", "reason": "tests stored value of the column"}], "S2": []}, {"id": "p2", "S1": [], "S2": []}]}
+
+INPUT:
+{{INPUT_JSON}}
+
+=== Retry suffix (one retry after an unparsable reply) ===
+
+
+Your previous reply could not be parsed. Reply with ONLY the JSON object described under OUTPUT, with no code fences and no other text.

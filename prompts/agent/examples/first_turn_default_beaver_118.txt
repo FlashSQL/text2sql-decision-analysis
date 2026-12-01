@@ -1,0 +1,57 @@
+Question:
+For the mailing list with owner key LIST69.377-keeper-xenon, list the owner, total number of mailing lists, and total number of members across all these mailing lists.
+
+[DB_ID] dw
+# Schema
+# Table: MOIRA_LIST
+[
+(MOIRA_LIST_KEY:VARCHAR),
+(MOIRA_LIST_NAME:VARCHAR),
+(MOIRA_LIST_DESCRIPTION:VARCHAR),
+(IS_ACTIVE:VARCHAR),
+(IS_MOIRA_MAILING_LIST:VARCHAR),
+(IS_MOIRA_GROUP:VARCHAR),
+(IS_NFS_GROUP:VARCHAR),
+(IS_PUBLIC:VARCHAR),
+(IS_HIDDEN:VARCHAR)
+]
+# Table: MOIRA_LIST_DETAIL
+[
+(MOIRA_LIST_KEY:VARCHAR),
+(MOIRA_LIST_OWNER_KEY:VARCHAR),
+(MOIRA_LIST_MEMBER:VARCHAR),
+(MOIRA_LIST_MEMBER_FULL_NAME:VARCHAR),
+(MOIRA_LIST_MEMBER_MIT_ID:VARCHAR),
+(LAST_UPDATE_DATE:VARCHAR),
+(COUNTER:INT),
+(WAREHOUSE_LOAD_DATE:VARCHAR)
+]
+# Table: MOIRA_LIST_OWNER
+[
+(MOIRA_LIST_OWNER_KEY:VARCHAR),
+(OWNER:VARCHAR),
+(OWNER_TYPE:VARCHAR),
+(WAREHOUSE_LOAD_DATE:VARCHAR)
+]
+
+# Join keys
+- MOIRA_LIST.MOIRA_LIST_KEY = MOIRA_LIST_DETAIL.MOIRA_LIST_KEY
+- MOIRA_LIST_DETAIL.MOIRA_LIST_OWNER_KEY = MOIRA_LIST_OWNER.MOIRA_LIST_OWNER_KEY
+
+# Column mapping (question phrase -> column)
+- 'owner key' -> MOIRA_LIST_OWNER.MOIRA_LIST_OWNER_KEY
+- 'owner' -> MOIRA_LIST_OWNER.OWNER
+- 'mailing lists' -> MOIRA_LIST.MOIRA_LIST_KEY
+- 'members' -> MOIRA_LIST_DETAIL.MOIRA_LIST_MEMBER
+
+
+Write a MySQL query answering the whole request. Emit exactly one action, starting with its uppercase name. Do not emit private reasoning.
+ANSWER followed by the complete SQL text (for example: ANSWER SELECT ...), or ANSWER {"candidate_id":"c1"}: submit the final answer. Write the SQL itself after the action name; do not write a placeholder or wrap it in tags.
+CANDIDATE {"sql":"...","parent_candidate_ids":[],"operation":"generate"}: register a complete answer WITHOUT executing it. Use operation revise/combine with actual parent IDs when applicable.
+PROBE followed by read-only SQL text: inspect DB values/relationships. Each read-only SQL statement costs one action.
+EXECUTE followed by a candidate ID (for example: EXECUTE c1): execute a previously registered candidate; each statement costs one action.
+CHECK {"candidate_id":"c1","sql":"..."}: check a candidate property; each statement costs one action.
+ASK followed by one clarification question: request clarification of query intent, business definitions, and result requirements (one action; at most 3 ASK actions per episode).
+Actions left: 10; LLM calls left including this one: 24. Invalid requests consume actions. Candidate registration and final submission consume LLM calls only. 
+Observed events (complete, no summarization):
+[]

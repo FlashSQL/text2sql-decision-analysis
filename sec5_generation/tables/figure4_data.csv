@@ -1,0 +1,20 @@
+group,series,rate,implemented,judged
+All,Available (Standard),96.4,22048,22870
+All,Missing (Standard),64.1,5045,7870
+All,Stated (Specified),93.7,7378,7870
+Column,Missing (Standard),49.4,38,77
+Column,Stated (Specified),88.3,68,77
+Value,Missing (Standard),62.3,405,650
+Value,Stated (Specified),92.2,599,650
+Format,Missing (Standard),50.6,125,247
+Format,Stated (Specified),88.3,218,247
+Linkage,Missing (Standard),73.0,474,649
+Linkage,Stated (Specified),95.7,621,649
+Entity,Missing (Standard),55.2,373,676
+Entity,Stated (Specified),92.3,624,676
+Scope,Missing (Standard),65.7,1321,2011
+Scope,Stated (Specified),94.4,1898,2011
+Calculation,Missing (Standard),47.1,268,569
+Calculation,Stated (Specified),89.6,510,569
+Output,Missing (Standard),68.2,2041,2991
+Output,Stated (Specified),95.0,2840,2991

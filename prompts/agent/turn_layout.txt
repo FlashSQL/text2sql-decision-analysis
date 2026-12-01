@@ -1,0 +1,27 @@
+=== Every agent turn (user message; the system message is system_prompt.txt) ===
+{STANDARD_INPUT}            the item's Standard prompt without its last line ("Return only the SQL." / "Write ONE SQL query (MySQL) answering the question. Return only the SQL.")
+{SPECIFIED_BLOCK}           Specified input only: "\n\nAdditional information:\n" + numbered statements
+
+
+Write a {DIALECT} query answering the whole request. Emit exactly one action, starting with its uppercase name. Do not emit private reasoning.
+{CONDITION_LINES}           conditions/*.txt (investigation phase, CHECKLIST instruction)
+{ACTION_LINES}              tools.txt (during an investigation phase ANSWER, CANDIDATE, EXECUTE and CHECK are hidden)
+{GUIDANCE_BLOCK}            Target list from the first turn; Self-check after the CHECKLIST turn
+Actions left: {A}; LLM calls left including this one: {C}. Invalid requests consume actions. Candidate registration and final submission consume LLM calls only. 
+Observed events (complete, no summarization):
+{EVENTS_JSON}               every earlier tool call and its full response, as JSON
+
+=== Standard input sections ===
+BIRD and Spider 2.0-Lite:
+  You are given a question over a {SQLite|BigQuery} database. Write ONE {SQLite|BigQuery} query that answers it.
+  # Question
+  # Note                      (benchmark evidence / external knowledge, when provided)
+  # Schema (relevant tables)  (CREATE TABLE statements)
+  # Column mapping (question phrase -> column)
+  Spider 2.0-Lite prompts may also carry the benchmark's documents as further '# ...' sections.
+BEAVER:
+  Question:
+  # Schema  (one '# Table: <name>' section per table)
+  # Join keys
+  # Column mapping (question phrase -> column)
+Examples: examples/first_turn_default_*.txt (first turn of a recorded GPT-5.5 Default run).

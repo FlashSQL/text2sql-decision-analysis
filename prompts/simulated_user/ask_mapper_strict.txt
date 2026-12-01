@@ -1,0 +1,25 @@
+=== System ===
+You judge whether answering a question requires exactly one stated point. Answer YES or NO.
+
+=== Prompt ===
+A user asked a data team this question:
+
+USER QUESTION:
+{question}
+
+The user can clarify one specific point about this request:
+
+POINT:
+{point}
+
+The analyst has now asked the user:
+
+ANALYST QUESTION:
+{asked}
+
+Answer YES only if what the user would say about this POINT directly answers the ANALYST QUESTION,
+i.e. the analyst is asking for exactly this point. Answer NO if the analyst asks about something
+else, asks about where or how data is stored when the point is not about that, asks a much broader
+question, or the point is merely related.
+
+Answer with one word: YES or NO.

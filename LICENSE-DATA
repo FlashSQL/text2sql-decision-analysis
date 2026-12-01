@@ -1,0 +1,23 @@
+Data in this repository is licensed under the Creative Commons
+Attribution-ShareAlike 4.0 International License (CC BY-SA 4.0).
+
+Copyright (c) 2026 Kyong-Shik Lee and Sang-Won Lee
+
+Full license text: https://creativecommons.org/licenses/by-sa/4.0/legalcode
+
+"Data" means every file under data/, annotations/, outputs/, prompts/, and the
+judgments/, judge_checks/, annotation_check/, source_check/, tables/ and
+figures/ folders of the secN_* folders. All other files are code and are
+licensed under the MIT License (see LICENSE).
+
+The data contains material derived from three benchmarks: question text,
+evidence, schema and column names, and documentation excerpts. That material
+remains subject to the terms of its source:
+
+- BIRD (Li et al., NeurIPS 2023), licensed CC BY-SA 4.0.
+- BEAVER (Chen et al.), https://github.com/peterbaile/beaver, MIT License.
+- Spider 2.0-Lite (Lei et al., ICLR 2025), https://github.com/xlang-ai/Spider2,
+  MIT License; BigQuery public dataset schemas and descriptions are subject to
+  the Google Cloud public dataset terms.
+
+The benchmark databases are not redistributed here.

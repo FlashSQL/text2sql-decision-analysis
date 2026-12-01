@@ -1,0 +1,16 @@
+=== Paper condition ===
+Informed (Section 6 setup). Block inserted after the common review instruction.
+
+=== Template ({cid} = Q0's candidate id; one '- ' line per listed decision) ===
+The request and the information available before candidate {cid} was registered do not resolve the choices listed below. Review how the SQL handles each choice. Listing a choice here does not mean that the SQL's current choice is wrong.
+- {question}
+
+Additional information about the choices listed above:
+- {statement}
+
+=== Recorded block (bird:1009, GPT-4o) ===
+The request and the information available before candidate c1 was registered do not resolve the choices listed below. Review how the SQL handles each choice. Listing a choice here does not mean that the SQL's current choice is wrong.
+- Should each driver’s duration be associated with that driver in the output?
+
+Additional information about the choices listed above:
+- Return the pit stop duration values only, as a single column, for all pit stops that occurred during the 2011 Australian Grand Prix.

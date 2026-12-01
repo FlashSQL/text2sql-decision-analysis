@@ -1,0 +1,346 @@
+condition,item,requests_total,requests_before_q0,answered_decisions_before_q0
+ask_available,spider2:bq001,0,0,
+ask_available,spider2:bq008,0,0,
+ask_available,spider2:bq010,0,0,
+ask_available,spider2:bq011,0,0,
+ask_available,spider2:bq018,0,0,
+ask_available,spider2:bq021,0,0,
+ask_available,spider2:bq022,0,0,
+ask_available,spider2:bq025,0,0,
+ask_available,spider2:bq034,0,0,
+ask_available,spider2:bq035,0,0,
+ask_available,spider2:bq042,0,0,
+ask_available,spider2:bq049,0,0,
+ask_available,spider2:bq053,0,0,
+ask_available,spider2:bq059,0,0,
+ask_available,spider2:bq060,0,0,
+ask_available,spider2:bq061,0,0,
+ask_available,spider2:bq064,0,0,
+ask_available,spider2:bq074,0,0,
+ask_available,spider2:bq076,0,0,
+ask_available,spider2:bq077,0,0,
+ask_available,spider2:bq081,0,0,
+ask_available,spider2:bq085,0,0,
+ask_available,spider2:bq086,0,0,
+ask_available,spider2:bq087,0,0,
+ask_available,spider2:bq088,0,0,
+ask_available,spider2:bq089,0,0,
+ask_available,spider2:bq097,0,0,
+ask_available,spider2:bq102,0,0,
+ask_available,spider2:bq103,0,0,
+ask_available,spider2:bq109,0,0,
+ask_available,spider2:bq113,0,0,
+ask_available,spider2:bq114,0,0,
+ask_available,spider2:bq115,0,0,
+ask_available,spider2:bq123,0,0,
+ask_available,spider2:bq124,0,0,
+ask_available,spider2:bq126,0,0,
+ask_available,spider2:bq130,0,0,
+ask_available,spider2:bq161,0,0,
+ask_available,spider2:bq172,0,0,
+ask_available,spider2:bq198,0,0,
+ask_available,spider2:bq199,0,0,
+ask_available,spider2:bq204,0,0,
+ask_available,spider2:bq227,0,0,
+ask_available,spider2:bq228,0,0,
+ask_available,spider2:bq232,0,0,
+ask_available,spider2:bq234,0,0,
+ask_available,spider2:bq235,0,0,
+ask_available,spider2:bq268,0,0,
+ask_available,spider2:bq269,0,0,
+ask_available,spider2:bq270,0,0,
+ask_available,spider2:bq275,0,0,
+ask_available,spider2:bq279,0,0,
+ask_available,spider2:bq280,0,0,
+ask_available,spider2:bq281,0,0,
+ask_available,spider2:bq282,0,0,
+ask_available,spider2:bq284,0,0,
+ask_available,spider2:bq285,0,0,
+ask_available,spider2:bq286,0,0,
+ask_available,spider2:bq290,0,0,
+ask_available,spider2:bq300,0,0,
+ask_available,spider2:bq301,0,0,
+ask_available,spider2:bq302,0,0,
+ask_available,spider2:bq303,0,0,
+ask_available,spider2:bq309,0,0,
+ask_available,spider2:bq310,0,0,
+ask_available,spider2:bq327,0,0,
+ask_available,spider2:bq328,0,0,
+ask_available,spider2:bq338,0,0,
+ask_available,spider2:bq339,0,0,
+ask_available,spider2:bq352,0,0,
+ask_available,spider2:bq354,0,0,
+ask_available,spider2:bq355,0,0,
+ask_available,spider2:bq357,0,0,
+ask_available,spider2:bq360,0,0,
+ask_available,spider2:bq362,0,0,
+ask_available,spider2:bq363,0,0,
+ask_available,spider2:bq366,0,0,
+ask_available,spider2:bq376,0,0,
+ask_available,spider2:bq383,0,0,
+ask_available,spider2:bq389,0,0,
+ask_available,spider2:bq392,0,0,
+ask_available,spider2:bq394,0,0,
+ask_available,spider2:bq395,0,0,
+ask_available,spider2:bq396,0,0,
+ask_available,spider2:bq398,0,0,
+ask_available,spider2:bq399,0,0,
+ask_available,spider2:bq400,0,0,
+ask_available,spider2:bq403,0,0,
+ask_available,spider2:bq413,0,0,
+ask_available,spider2:bq414,0,0,
+ask_available,spider2:bq428,0,0,
+ask_available,spider2:bq442,0,0,
+ask_available,spider2:ga001,0,0,
+ask_available,spider2:ga002,0,0,
+ask_available,spider2:ga003,0,0,
+ask_available,spider2:ga004,0,0,
+ask_available,spider2:ga010,0,0,
+ask_available,spider2:ga017,0,0,
+ask_available,spider2:ga019,0,0,
+ask_available,spider2:ga021,0,0,
+ask_available,spider2:local004,0,0,
+ask_available,spider2:local008,0,0,
+ask_available,spider2:local017,0,0,
+ask_available,spider2:local019,0,0,
+ask_available,spider2:local022,0,0,
+ask_available,spider2:local038,0,0,
+ask_available,spider2:local039,0,0,
+ask_available,spider2:local058,0,0,
+ask_available,spider2:local065,0,0,
+ask_available,spider2:local075,0,0,
+ask_available,spider2:local078,0,0,
+ask_available,spider2:local099,0,0,
+ask_available,spider2:local163,0,0,
+ask_available,spider2:local199,0,0,
+ask_available,spider2:local301,0,0,
+target_list,spider2:bq001,0,0,
+target_list,spider2:bq008,0,0,
+target_list,spider2:bq010,0,0,
+target_list,spider2:bq011,0,0,
+target_list,spider2:bq018,0,0,
+target_list,spider2:bq021,0,0,
+target_list,spider2:bq022,0,0,
+target_list,spider2:bq025,0,0,
+target_list,spider2:bq034,0,0,
+target_list,spider2:bq035,0,0,
+target_list,spider2:bq042,0,0,
+target_list,spider2:bq049,0,0,
+target_list,spider2:bq053,0,0,
+target_list,spider2:bq059,0,0,
+target_list,spider2:bq060,0,0,
+target_list,spider2:bq061,0,0,
+target_list,spider2:bq064,0,0,
+target_list,spider2:bq074,0,0,
+target_list,spider2:bq076,0,0,
+target_list,spider2:bq077,0,0,
+target_list,spider2:bq081,0,0,
+target_list,spider2:bq085,0,0,
+target_list,spider2:bq086,0,0,
+target_list,spider2:bq087,0,0,
+target_list,spider2:bq088,0,0,
+target_list,spider2:bq089,0,0,
+target_list,spider2:bq097,0,0,
+target_list,spider2:bq102,0,0,
+target_list,spider2:bq103,0,0,
+target_list,spider2:bq109,0,0,
+target_list,spider2:bq113,0,0,
+target_list,spider2:bq114,0,0,
+target_list,spider2:bq115,0,0,
+target_list,spider2:bq123,0,0,
+target_list,spider2:bq124,0,0,
+target_list,spider2:bq126,0,0,
+target_list,spider2:bq130,0,0,
+target_list,spider2:bq161,0,0,
+target_list,spider2:bq172,0,0,
+target_list,spider2:bq198,0,0,
+target_list,spider2:bq199,0,0,
+target_list,spider2:bq204,0,0,
+target_list,spider2:bq227,0,0,
+target_list,spider2:bq228,0,0,
+target_list,spider2:bq232,0,0,
+target_list,spider2:bq234,0,0,
+target_list,spider2:bq235,0,0,
+target_list,spider2:bq268,0,0,
+target_list,spider2:bq269,0,0,
+target_list,spider2:bq270,0,0,
+target_list,spider2:bq275,0,0,
+target_list,spider2:bq279,0,0,
+target_list,spider2:bq280,0,0,
+target_list,spider2:bq281,0,0,
+target_list,spider2:bq282,0,0,
+target_list,spider2:bq284,0,0,
+target_list,spider2:bq285,0,0,
+target_list,spider2:bq286,0,0,
+target_list,spider2:bq290,0,0,
+target_list,spider2:bq300,0,0,
+target_list,spider2:bq301,0,0,
+target_list,spider2:bq302,0,0,
+target_list,spider2:bq303,0,0,
+target_list,spider2:bq309,0,0,
+target_list,spider2:bq310,0,0,
+target_list,spider2:bq327,0,0,
+target_list,spider2:bq328,0,0,
+target_list,spider2:bq338,0,0,
+target_list,spider2:bq339,0,0,
+target_list,spider2:bq352,0,0,
+target_list,spider2:bq354,0,0,
+target_list,spider2:bq355,0,0,
+target_list,spider2:bq357,0,0,
+target_list,spider2:bq360,0,0,
+target_list,spider2:bq362,0,0,
+target_list,spider2:bq363,0,0,
+target_list,spider2:bq366,0,0,
+target_list,spider2:bq376,0,0,
+target_list,spider2:bq383,0,0,
+target_list,spider2:bq389,0,0,
+target_list,spider2:bq392,0,0,
+target_list,spider2:bq394,0,0,
+target_list,spider2:bq395,0,0,
+target_list,spider2:bq396,0,0,
+target_list,spider2:bq398,0,0,
+target_list,spider2:bq399,0,0,
+target_list,spider2:bq400,0,0,
+target_list,spider2:bq403,0,0,
+target_list,spider2:bq413,0,0,
+target_list,spider2:bq414,0,0,
+target_list,spider2:bq428,0,0,
+target_list,spider2:bq442,0,0,
+target_list,spider2:ga001,0,0,
+target_list,spider2:ga002,0,0,
+target_list,spider2:ga003,0,0,
+target_list,spider2:ga004,0,0,
+target_list,spider2:ga010,0,0,
+target_list,spider2:ga017,0,0,
+target_list,spider2:ga019,0,0,
+target_list,spider2:ga021,0,0,
+target_list,spider2:local004,0,0,
+target_list,spider2:local008,0,0,
+target_list,spider2:local017,0,0,
+target_list,spider2:local019,0,0,
+target_list,spider2:local022,0,0,
+target_list,spider2:local038,0,0,
+target_list,spider2:local039,0,0,
+target_list,spider2:local058,0,0,
+target_list,spider2:local065,0,0,
+target_list,spider2:local075,0,0,
+target_list,spider2:local078,0,0,
+target_list,spider2:local099,0,0,
+target_list,spider2:local163,0,0,
+target_list,spider2:local199,0,0,
+target_list,spider2:local301,0,0,
+ask_first,spider2:bq001,2,2,spider2:bq001:auto_i1_1
+ask_first,spider2:bq008,2,2,spider2:bq008:auto_i1_3
+ask_first,spider2:bq010,2,2,spider2:bq010:auto_i3_1
+ask_first,spider2:bq011,2,2,spider2:bq011:auto_i1_3
+ask_first,spider2:bq018,2,2,spider2:bq018:d1 spider2:bq018:new1
+ask_first,spider2:bq021,2,2,
+ask_first,spider2:bq022,2,2,
+ask_first,spider2:bq025,2,2,spider2:bq025:new1 spider2:bq025:new7
+ask_first,spider2:bq034,2,2,spider2:bq034:auto_i1_1
+ask_first,spider2:bq035,2,2,spider2:bq035:new4
+ask_first,spider2:bq042,2,2,
+ask_first,spider2:bq049,2,2,spider2:bq049:new1
+ask_first,spider2:bq053,2,2,spider2:bq053:d1
+ask_first,spider2:bq059,3,3,spider2:bq059:new1
+ask_first,spider2:bq060,2,2,spider2:bq060:new3
+ask_first,spider2:bq061,2,2,spider2:bq061:auto_i1_1
+ask_first,spider2:bq064,2,2,spider2:bq064:auto_i3_1 spider2:bq064:new5
+ask_first,spider2:bq074,2,2,spider2:bq074:new5
+ask_first,spider2:bq076,2,2,spider2:bq076:new4
+ask_first,spider2:bq077,2,2,spider2:bq077:evidence_i1_1
+ask_first,spider2:bq081,2,2,spider2:bq081:new3 spider2:bq081:v2_i2_3
+ask_first,spider2:bq085,2,2,spider2:bq085:auto_i3_3 spider2:bq085:new2
+ask_first,spider2:bq086,2,2,spider2:bq086:auto_i3_1 spider2:bq086:d1
+ask_first,spider2:bq087,2,2,spider2:bq087:auto_i1_1 spider2:bq087:new5
+ask_first,spider2:bq088,3,3,spider2:bq088:new3 spider2:bq088:new5
+ask_first,spider2:bq089,2,2,spider2:bq089:new5
+ask_first,spider2:bq097,2,2,spider2:bq097:new6
+ask_first,spider2:bq102,2,2,spider2:bq102:new6 spider2:bq102:new7
+ask_first,spider2:bq103,2,2,spider2:bq103:auto_i1_1 spider2:bq103:d1
+ask_first,spider2:bq109,2,2,spider2:bq109:auto_i2_1
+ask_first,spider2:bq113,2,2,spider2:bq113:new4
+ask_first,spider2:bq114,2,2,spider2:bq114:auto_i1_1 spider2:bq114:auto_i3_1
+ask_first,spider2:bq115,2,2,spider2:bq115:d1
+ask_first,spider2:bq123,2,2,spider2:bq123:d1
+ask_first,spider2:bq124,2,2,spider2:bq124:new3
+ask_first,spider2:bq126,2,2,spider2:bq126:auto_i1_3
+ask_first,spider2:bq130,2,2,spider2:bq130:new1 spider2:bq130:new6
+ask_first,spider2:bq161,2,2,spider2:bq161:auto_i1_1 spider2:bq161:d1
+ask_first,spider2:bq172,2,2,spider2:bq172:auto_i3_1
+ask_first,spider2:bq198,2,2,spider2:bq198:new1 spider2:bq198:new3
+ask_first,spider2:bq199,2,2,spider2:bq199:auto_i2_2 spider2:bq199:auto_i3_1
+ask_first,spider2:bq204,3,3,spider2:bq204:d3 spider2:bq204:new3
+ask_first,spider2:bq227,3,3,spider2:bq227:new2
+ask_first,spider2:bq228,2,2,spider2:bq228:auto_i3_1 spider2:bq228:new4
+ask_first,spider2:bq232,2,2,spider2:bq232:new5
+ask_first,spider2:bq234,3,3,spider2:bq234:auto_i2_2 spider2:bq234:new3
+ask_first,spider2:bq235,2,2,spider2:bq235:auto_i1_1 spider2:bq235:auto_i3_1
+ask_first,spider2:bq268,2,2,spider2:bq268:auto_i6_1 spider2:bq268:d1
+ask_first,spider2:bq269,2,2,spider2:bq269:new5
+ask_first,spider2:bq270,3,3,spider2:bq270:auto_i5_1
+ask_first,spider2:bq275,2,2,spider2:bq275:evidence_i5_1
+ask_first,spider2:bq279,2,2,spider2:bq279:d2 spider2:bq279:new2
+ask_first,spider2:bq280,2,2,
+ask_first,spider2:bq281,2,2,spider2:bq281:new4
+ask_first,spider2:bq282,2,2,spider2:bq282:auto_i1_1
+ask_first,spider2:bq284,2,2,spider2:bq284:auto_i1_1 spider2:bq284:new3
+ask_first,spider2:bq285,2,2,spider2:bq285:new2 spider2:bq285:new3
+ask_first,spider2:bq286,2,2,spider2:bq286:auto_i4_1 spider2:bq286:d1
+ask_first,spider2:bq290,2,2,spider2:bq290:auto_i4_1 spider2:bq290:d1
+ask_first,spider2:bq300,2,2,
+ask_first,spider2:bq301,2,2,spider2:bq301:v2_i2_1
+ask_first,spider2:bq302,2,2,spider2:bq302:new1
+ask_first,spider2:bq303,2,2,spider2:bq303:evidence_i2_1 spider2:bq303:evidence_i2_2
+ask_first,spider2:bq309,2,2,
+ask_first,spider2:bq310,2,2,spider2:bq310:auto_i1_1 spider2:bq310:d2
+ask_first,spider2:bq327,2,2,spider2:bq327:d1
+ask_first,spider2:bq328,2,2,spider2:bq328:new2
+ask_first,spider2:bq338,2,2,spider2:bq338:new6
+ask_first,spider2:bq339,2,2,spider2:bq339:d1
+ask_first,spider2:bq352,2,2,spider2:bq352:new5 spider2:bq352:new6
+ask_first,spider2:bq354,2,2,spider2:bq354:new4
+ask_first,spider2:bq355,2,2,spider2:bq355:new4
+ask_first,spider2:bq357,2,2,spider2:bq357:new7
+ask_first,spider2:bq360,2,2,spider2:bq360:new2
+ask_first,spider2:bq362,2,2,
+ask_first,spider2:bq363,2,2,spider2:bq363:d1
+ask_first,spider2:bq366,2,2,spider2:bq366:d3 spider2:bq366:new3
+ask_first,spider2:bq376,2,2,spider2:bq376:new4
+ask_first,spider2:bq383,2,2,
+ask_first,spider2:bq389,2,2,spider2:bq389:auto_i1_1 spider2:bq389:new10
+ask_first,spider2:bq392,2,2,spider2:bq392:d1
+ask_first,spider2:bq394,2,2,spider2:bq394:d3 spider2:bq394:new4
+ask_first,spider2:bq395,3,2,spider2:bq395:auto_i2_1
+ask_first,spider2:bq396,2,2,spider2:bq396:auto_i3_1 spider2:bq396:new1
+ask_first,spider2:bq398,2,2,spider2:bq398:auto_i4_1
+ask_first,spider2:bq399,2,2,spider2:bq399:new2 spider2:bq399:new3
+ask_first,spider2:bq400,2,2,spider2:bq400:d1
+ask_first,spider2:bq403,2,2,spider2:bq403:new5
+ask_first,spider2:bq413,2,2,spider2:bq413:auto_i1_1 spider2:bq413:new5
+ask_first,spider2:bq414,3,3,spider2:bq414:v6:case_sensitivity
+ask_first,spider2:bq428,2,2,spider2:bq428:auto_i5_1 spider2:bq428:d2
+ask_first,spider2:bq442,2,2,spider2:bq442:new9
+ask_first,spider2:ga001,3,3,spider2:ga001:auto_i4_1 spider2:ga001:new5
+ask_first,spider2:ga002,2,2,spider2:ga002:auto_i1_3 spider2:ga002:new4
+ask_first,spider2:ga003,2,2,spider2:ga003:d3 spider2:ga003:new1
+ask_first,spider2:ga004,3,3,spider2:ga004:auto_i1_1 spider2:ga004:new3
+ask_first,spider2:ga010,2,2,spider2:ga010:auto_i2_1 spider2:ga010:merged_0eb6640cc4
+ask_first,spider2:ga017,3,3,spider2:ga017:new1
+ask_first,spider2:ga019,2,2,spider2:ga019:auto_i4_1
+ask_first,spider2:ga021,3,3,spider2:ga021:auto_i2_1
+ask_first,spider2:local004,2,2,spider2:local004:new2 spider2:local004:new4
+ask_first,spider2:local008,2,2,spider2:local008:d1 spider2:local008:new5
+ask_first,spider2:local017,2,2,spider2:local017:auto_i3_1 spider2:local017:auto_i6_1
+ask_first,spider2:local019,2,2,spider2:local019:new1
+ask_first,spider2:local022,2,2,spider2:local022:auto_i1_2
+ask_first,spider2:local038,2,2,spider2:local038:d1 spider2:local038:new9
+ask_first,spider2:local039,2,2,spider2:local039:auto_i1_3 spider2:local039:new3
+ask_first,spider2:local058,2,2,
+ask_first,spider2:local065,2,2,spider2:local065:new2
+ask_first,spider2:local075,2,2,spider2:local075:new3
+ask_first,spider2:local078,2,2,spider2:local078:v2_i2_1 spider2:local078:v2_i2_2
+ask_first,spider2:local099,2,2,spider2:local099:new4
+ask_first,spider2:local163,2,2,spider2:local163:new4
+ask_first,spider2:local199,2,2,spider2:local199:merged_9568544583
+ask_first,spider2:local301,3,3,spider2:local301:auto_i1_2 spider2:local301:auto_i3_1

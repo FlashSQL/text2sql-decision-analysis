@@ -1,0 +1,41 @@
+{
+ "BIRD": {
+  "questions": 1160,
+  "decisions": 6420,
+  "undetermined": 1475,
+  "undetermined_per_question": 1.3,
+  "answer_spec_share_of_undetermined": 77.4
+ },
+ "BEAVER": {
+  "questions": 53,
+  "decisions": 442,
+  "undetermined": 243,
+  "undetermined_per_question": 4.6,
+  "answer_spec_share_of_undetermined": 80.7
+ },
+ "Spider": {
+  "questions": 115,
+  "decisions": 954,
+  "undetermined": 419,
+  "undetermined_per_question": 3.6,
+  "answer_spec_share_of_undetermined": 70.6
+ },
+ "_user_clarification_recheck": {
+  "decisions_assigned_to_user": 1653,
+  "reassigned": 31,
+  "reassigned_pct": 1.9,
+  "answer_spec_user_pct_after_reassignment": {
+   "BIRD": 95.7,
+   "BEAVER": 94.9,
+   "Spider": 92.6
+  }
+ },
+ "_expert_review": {
+  "sampled": 96,
+  "confirmed_decisions": 89,
+  "choice_matches_gold": 89,
+  "type_agrees": 75,
+  "coverage_agrees": 74,
+  "source_agrees": "29/38"
+ }
+}

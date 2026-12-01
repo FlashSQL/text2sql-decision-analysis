@@ -1,0 +1,21 @@
+=== Used by ===
+Input preparation for implementation_judge_v2_3.txt: decides which listed alternatives count as the same choice as the annotated one ({also_accepted}, {others}); gpt-5-mini-2025-08-07
+
+=== System ===
+You are a careful SQL and data reader. Answer only with the requested JSON object.
+
+=== Prompt (v22 wording) ===
+One design decision about a database query has several possible choices. One of them is the TARGET choice; the others are listed ALTERNATIVES.
+
+Decision:
+{statement}
+
+TARGET choice:
+{target}
+
+Alternatives:
+{alts}
+
+Which alternatives describe the same choice as the TARGET, i.e. any SQL that follows the alternative would also follow the TARGET and vice versa (only the wording or extra explanation differs)? Alternatives that are narrower, broader, or that differ in any behavior do NOT count. An alternative that leaves out a stored value, literal, number or column that the TARGET names (for example it names the filter column but not the filter value) is NOT the same choice.
+
+Return strict JSON only: {{"same": ["<letter>", ...]}}  (empty list if none)

@@ -1,0 +1,31 @@
+You are given a question over a BigQuery database. Write ONE BigQuery query that answers it.
+
+# Question
+Can you provide a breakdown of the total number of articles into different categories and the percentage of those articles that mention "education" within each category from the BBC News?
+
+# Schema (relevant tables)
+CREATE TABLE `bigquery-public-data.bbc_news.fulltext` (
+  body STRING,
+  title STRING,
+  filename STRING,
+  category STRING
+);
+
+# Column mapping (question phrase -> column)
+- "different categories" -> bigquery-public-data.bbc_news.fulltext.category
+- "mention \"education\" within each category" -> bigquery-public-data.bbc_news.fulltext.body
+
+
+Write a BigQuery query answering the whole request. Emit exactly one action, starting with its uppercase name. Do not emit private reasoning.
+ANSWER followed by the complete SQL text (for example: ANSWER SELECT ...), or ANSWER {"candidate_id":"c1"}: submit the final answer. Write the SQL itself after the action name; do not write a placeholder or wrap it in tags.
+CANDIDATE {"sql":"...","parent_candidate_ids":[],"operation":"generate"}: register a complete answer WITHOUT executing it. Use operation revise/combine with actual parent IDs when applicable.
+PROBE followed by read-only SQL text: inspect DB values/relationships. Each read-only SQL statement costs one action.
+EXECUTE followed by a candidate ID (for example: EXECUTE c1): execute a previously registered candidate; each statement costs one action.
+CHECK {"candidate_id":"c1","sql":"..."}: check a candidate property; each statement costs one action.
+DESCRIBE {"table":"<table>","columns":["<column>", ...]}: return the documentation provided with the benchmark for up to 8 columns of a table in the given schema (for each column, whichever of column name, description, value description and data format is stored, with its source). One action.
+DESCRIBE {"documents":true}: list the documents provided with the benchmark for this database (document ID, title, section IDs and headings). One action.
+DESCRIBE {"document":"<document ID>","section":"<section ID>"}: return the text of one section of such a document, up to 6000 characters per call; add "offset":<number> to continue from the returned next_offset. One action.
+ASK followed by one clarification question: request clarification of query intent, business definitions, and result requirements (one action; at most 3 ASK actions per episode).
+Actions left: 10; LLM calls left including this one: 24. Invalid requests consume actions. Candidate registration and final submission consume LLM calls only. 
+Observed events (complete, no summarization):
+[]

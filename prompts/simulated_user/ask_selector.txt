@@ -1,0 +1,21 @@
+=== System ===
+You decide which listed point a clarification question is about. Follow the reply format exactly.
+
+=== Prompt ===
+A user asked a data team this question:
+
+USER QUESTION:
+{question}
+
+The analyst has now asked the user:
+
+ANALYST QUESTION:
+{asked}
+
+The user can clarify these points:
+{points}
+
+Which ONE of these points is the analyst asking about? Reply with exactly one line:
+ONE: <number>
+MULTIPLE: <numbers separated by commas>   (only if the analyst genuinely asks about several of them)
+NONE   (if the analyst asks about none of them)

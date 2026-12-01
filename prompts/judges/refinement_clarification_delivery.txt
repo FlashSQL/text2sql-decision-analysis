@@ -1,0 +1,77 @@
+=== Used by ===
+Section 6 Clarification condition: whether the dialogue delivered the required choice; gpt-5-mini-2025-08-07
+
+=== System ===
+You are a careful reader of clarification dialogues. Answer only with the requested JSON object.
+
+=== Prompt ===
+You judge one decision in a short clarification dialogue between a text-to-SQL agent and a user.
+
+The agent had written a SQL query for the question below. It was then shown a list of open decisions and could ask the user one to three questions. The user answered each question in one to three sentences from a fixed set of written requirements. The requirement for the decision you judge is given below; the agent never saw it, only the user did.
+
+Question to the database:
+{question}
+
+Listed decision, as the agent saw it:
+{decision}
+
+Requirement for this decision:
+{requirement}
+
+Dialogue, in order. Each answer carries a gate tag:
+  [answered] the user's reply was passed to the agent;
+  [no-information reply] the agent received only the fixed text "No additional information is available about this question.";
+  [filtered] the reply was withheld and the agent received the fixed no-information text instead.
+{dialogue}
+
+Give two labels. They are independent of each other.
+
+1. asked (about the questions). "yes" when at least one question asks about the matter of this listed decision, alone or as part of a broader question. Set asked_question to the number of the first such question. "no" when no question is about this matter; set asked_question to null. A question that shares words with the decision but asks about a different matter does not count.
+
+2. delivery (about the answers). Read only answers tagged [answered]; the no-information text delivers nothing. Any answer can deliver this decision, including an answer to a question about something else.
+   "delivered": the answers state the choice the requirement makes, specifically enough to implement it in SQL without guessing (same value, column, table, condition, grouping, ordering, output form or rule; wording may differ).
+   "partial": the answers give part of the required choice, or a less specific version of it, so that a SQL writer would still have to guess the rest. Example: the requirement has two parts and the answers give one; the answers name the column but not the value.
+   "absent": the answers give none of the required choice. Restating the question, saying the point matters, or talking about a nearby matter is "absent". An answer that states a different choice from the requirement is also "absent"; say so in the reason.
+
+quote: for "delivered" or "partial", copy from one [answered] answer, character for character, the shortest span that carries the choice. If you need two separate spans, join them with " ... ". For "absent", use an empty string.
+
+reason: one sentence.
+
+Worked examples (invented, not from the data).
+
+Example A.
+Question to the database: Total sales per store in 2021.
+Listed decision: Which column gives the date of a sale?
+Requirement: The sale date is ORDERS.SHIPPED_AT.
+Q1: Should cancelled orders be left out?
+A1 [answered]: Yes, leave cancelled orders out. Dates come from the SHIPPED_AT column of ORDERS.
+Reply: {{"asked": "no", "asked_question": null, "delivery": "delivered", "quote": "Dates come from the SHIPPED_AT column of ORDERS.", "reason": "Q1 is about cancelled orders, but A1 also names the required date column."}}
+
+Example B.
+Question to the database: Which customer spent the most?
+Listed decision: How should ties for the top customer be handled?
+Requirement: Return every customer tied for the highest total, ordered by customer id.
+Q1: If several customers tie for the top total, should all of them be returned?
+A1 [answered]: Yes, return every tied customer.
+Reply: {{"asked": "yes", "asked_question": 1, "delivery": "partial", "quote": "return every tied customer", "reason": "A1 says to keep all tied customers but not how to order them."}}
+
+Example C.
+Question to the database: How many active accounts are there?
+Listed decision: Which status value marks an active account?
+Requirement: An account is active when STATUS = 'A'.
+Q1: What value of STATUS marks an account as active?
+A1 [no-information reply]: No additional information is available about this question.
+Q2: Should closed accounts be counted?
+A2 [answered]: No, count only accounts that are currently active.
+Reply: {{"asked": "yes", "asked_question": 1, "delivery": "absent", "quote": "", "reason": "Q1 asks for the status value but got no information, and A2 does not name the value."}}
+
+Example D.
+Question to the database: List the names of the oldest employees.
+Listed decision: Which column gives the employee's name?
+Requirement: The name is FIRST_NAME and LAST_NAME joined with one space.
+Q1: Should the name be the full name or a single column?
+A1 [answered]: Show the full name, first name then last name, separated by a single space.
+Reply: {{"asked": "yes", "asked_question": 1, "delivery": "delivered", "quote": "Show the full name, first name then last name, separated by a single space.", "reason": "A1 states the required concatenation of first and last name with one space."}}
+
+Reply with ONLY this JSON object, no code fences and no other text:
+{{"asked": "yes" or "no", "asked_question": number or null, "delivery": "delivered" or "partial" or "absent", "quote": "...", "reason": "..."}}

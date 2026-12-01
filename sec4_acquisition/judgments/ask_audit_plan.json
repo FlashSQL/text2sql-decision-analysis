@@ -1,0 +1,156 @@
+{
+ "description": "Weighted, stratified audit of pre-Q0 clarification requests under Ask-first (budget 10). Strata = model x simulator outcome class. N = requests in the stratum (ask_requests.csv), n = sampled requests; weight = N/n.",
+ "seed": 20261126,
+ "per_model_sample": 150,
+ "min_cell": 5,
+ "population_total": 9356,
+ "sample_total": 600,
+ "judge": {
+  "model": "gpt-5.5-2026-04-23",
+  "reasoning_effort": "low",
+  "passes": 2,
+  "prompt": "prompts/judges/ask_audit_prompt.txt"
+ },
+ "strata": {
+  "gpt-4o-2024-08-06": {
+   "acq_new_user": {
+    "N": 211,
+    "n": 17
+   },
+   "storage": {
+    "N": 796,
+    "n": 64
+   },
+   "too_broad": {
+    "N": 13,
+    "n": 5
+   },
+   "no_match": {
+    "N": 427,
+    "n": 35
+   },
+   "no_text": {
+    "N": 4,
+    "n": 4
+   },
+   "input_settled": {
+    "N": 181,
+    "n": 15
+   },
+   "user_repeat": {
+    "N": 10,
+    "n": 5
+   },
+   "open_dbdoc": {
+    "N": 9,
+    "n": 5
+   }
+  },
+  "gpt-5.5-2026-04-23": {
+   "acq_new_user": {
+    "N": 739,
+    "n": 39
+   },
+   "storage": {
+    "N": 627,
+    "n": 33
+   },
+   "too_broad": {
+    "N": 139,
+    "n": 7
+   },
+   "no_match": {
+    "N": 359,
+    "n": 19
+   },
+   "no_text": {
+    "N": 26,
+    "n": 5
+   },
+   "input_settled": {
+    "N": 717,
+    "n": 37
+   },
+   "user_repeat": {
+    "N": 32,
+    "n": 5
+   },
+   "open_dbdoc": {
+    "N": 17,
+    "n": 5
+   }
+  },
+  "claude-sonnet-5": {
+   "acq_new_user": {
+    "N": 507,
+    "n": 30
+   },
+   "storage": {
+    "N": 785,
+    "n": 47
+   },
+   "too_broad": {
+    "N": 125,
+    "n": 7
+   },
+   "no_match": {
+    "N": 352,
+    "n": 21
+   },
+   "no_text": {
+    "N": 20,
+    "n": 5
+   },
+   "input_settled": {
+    "N": 509,
+    "n": 30
+   },
+   "user_repeat": {
+    "N": 74,
+    "n": 5
+   },
+   "open_dbdoc": {
+    "N": 18,
+    "n": 5
+   }
+  },
+  "deepseek-v4-pro": {
+   "acq_new_user": {
+    "N": 687,
+    "n": 35
+   },
+   "storage": {
+    "N": 615,
+    "n": 32
+   },
+   "too_broad": {
+    "N": 118,
+    "n": 6
+   },
+   "no_match": {
+    "N": 465,
+    "n": 24
+   },
+   "no_text": {
+    "N": 32,
+    "n": 5
+   },
+   "input_settled": {
+    "N": 688,
+    "n": 36
+   },
+   "user_repeat": {
+    "N": 35,
+    "n": 5
+   },
+   "open_dbdoc": {
+    "N": 17,
+    "n": 5
+   },
+   "mapper_error": {
+    "N": 2,
+    "n": 2
+   }
+  }
+ }
+}

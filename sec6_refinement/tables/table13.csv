@@ -1,0 +1,4 @@
+condition,queries,missing_broken,missing_n,missing_break_pct,available_broken,available_n,available_break_pct,gap_pp
+Basic,72,16,130,12.3,4,149,2.7,9.6
+Type-guided,76,19,138,13.8,2,166,1.2,12.6
+Targeted,72,24,135,17.8,3,142,2.1,15.7

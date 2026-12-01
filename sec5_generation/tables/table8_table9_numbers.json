@@ -1,0 +1,36 @@
+{
+ "decisions_all_four_models_missing": 1863,
+ "decisions_all_four_missing_and_judged": 1779,
+ "choice_category_second_reading": {
+  "decisions": 150,
+  "same_category": 137
+ },
+ "decision_model_pairs": 7116,
+ "pairs_judged_in_both_conditions": 6970,
+ "pairs_dropped": {
+  "Specified label unresolved": 74,
+  "no Specified label": 72
+ },
+ "decisions_with_pairs": 1761,
+ "decisions_without_any_pair": 18,
+ "extra_plus_multiple_share_of_standard_mismatches_pct": 57.8,
+ "extra_plus_multiple_share_of_pairs_pct": 33.3,
+ "standard_mismatches_in_pairs": 2584,
+ "table9_excluded_not_identified": 53,
+ "decisions_read_by_llm": 780,
+ "extra_processing_same_incorrect_choice": 131,
+ "extra_processing_same_incorrect_kind": {
+  "omits_operation": 105,
+  "different_operation": 24,
+  "other": 1,
+  "adds_operation": 1
+ },
+ "sensitivity_rates_with_reader_labels": {
+  "same_choice": 71.8,
+  "different_choices": 49.8
+ },
+ "sensitivity_changed": {
+  "decisions": 19,
+  "pairs": 37
+ }
+}

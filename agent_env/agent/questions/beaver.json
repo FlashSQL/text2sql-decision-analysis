@@ -1,0 +1,271 @@
+{
+ "benchmark": "beaver",
+ "neutral_reply": "I'm not sure. Please use the usual convention.",
+ "items": {
+  "beaver:0": {
+   "db_id": "dw",
+   "backend": "mysql",
+   "question": "What is the current building key, building street address, city, state, and postal code of the history department?"
+  },
+  "beaver:1": {
+   "db_id": "dw",
+   "backend": "mysql",
+   "question": "Show the unique activity titles, locations, term start date, and supervisor name for all independent activities, sorted by the ascending order of start date."
+  },
+  "beaver:3": {
+   "db_id": "dw",
+   "backend": "mysql",
+   "question": "What is the room, floor, building key, building street address, city, state, and postal code of Professor Summer Haynes's office?"
+  },
+  "beaver:4": {
+   "db_id": "dw",
+   "backend": "mysql",
+   "question": "List the unique full room names, their corresponding building names, street addresses, cities, states, postal codes, and building heights for rooms associated with subjects that Computer Science students can enroll in."
+  },
+  "beaver:5": {
+   "db_id": "dw",
+   "backend": "mysql",
+   "question": "List the unique term code, subject title, room, floor, building key, building street address, city, state, and postal code, formats, and number of enrolled students for all courses with more than 300 attendees."
+  },
+  "beaver:8": {
+   "db_id": "dw",
+   "backend": "mysql",
+   "question": "For each building key, what is the building name and the number of courses offered by the Center for International Studies?"
+  },
+  "beaver:9": {
+   "db_id": "dw",
+   "backend": "mysql",
+   "question": "What is the name of the building that accomodates the most students, and how many students does it accomodate?"
+  },
+  "beaver:10": {
+   "db_id": "dw",
+   "backend": "mysql",
+   "question": "List the name and floor of the building with the largest floor number."
+  },
+  "beaver:15": {
+   "db_id": "dw",
+   "backend": "mysql",
+   "question": "What is the name of the building, total number of subjects, total fee, and shortest and longest sessions for each physical IAP session location?"
+  },
+  "beaver:17": {
+   "db_id": "dw",
+   "backend": "mysql",
+   "question": "What is the school code, school name, full name of the department, course level, total number of courses, and total number of degree-granting courses for each school code, department, and course level?"
+  },
+  "beaver:18": {
+   "db_id": "dw",
+   "backend": "mysql",
+   "question": "What are the different schools and departments that offer SIS courses? List their school code, school name, department code, department name, the total number of phone numbers, and the most common course level."
+  },
+  "beaver:19": {
+   "db_id": "dw",
+   "backend": "mysql",
+   "question": "What is the school code, school name, DLC key, the graduate level, total number of SIS subjects, the minimum and maximum course numbers, and the total number of departments offering subjects for each school?"
+  },
+  "beaver:23": {
+   "db_id": "dw",
+   "backend": "mysql",
+   "question": "What are the details of courses offered in the current academic term, including the academic year, term code, hgn code, the total number of types of courses, the average number of units, the department name, the name and email address of the person in charge?"
+  },
+  "beaver:24": {
+   "db_id": "dw",
+   "backend": "mysql",
+   "question": "Retrieve information about the IAP subjects, including their titles, categories, session titles, session start time, session end time, sponsor names, and total number of sessions."
+  },
+  "beaver:25": {
+   "db_id": "dw",
+   "backend": "mysql",
+   "question": "Show the department names, the corresponding SIS subject code, subject code descriptions, graduate level, and the total number of courses per department."
+  },
+  "beaver:28": {
+   "db_id": "dw",
+   "backend": "mysql",
+   "question": "What is the course number, subject title, material status, the total, min, and max new shelf price, the total, min, and max used shelf price, total number of schools and the total number of materials for each TIP subject and material status?"
+  },
+  "beaver:29": {
+   "db_id": "dw",
+   "backend": "mysql",
+   "question": "What is material status, the total number of materials, the total number of subjects, the total number of schools, and the most recent publication year for each material status?"
+  },
+  "beaver:30": {
+   "db_id": "dw",
+   "backend": "mysql",
+   "question": "What is the term description, whether the term is current or not, total number of types of TIP subjects offered and materials needed, the minimum and maximum number of enrolled students, the total number of schools offering subjects, and the total number of records for each term code?"
+  },
+  "beaver:31": {
+   "db_id": "dw",
+   "backend": "mysql",
+   "question": "List all buildings with their names, building numbers, building height, street address, city, state, HR department name, assignable square footage, total and average square footage, ordered in descending order of assignable, total, and average square footage."
+  },
+  "beaver:33": {
+   "db_id": "dw",
+   "backend": "mysql",
+   "question": "Show the details of rooms including the full name of the rooms, the building names, floor numbers, the organizations occupying them, name of the departments occupying them, and the percentage of the room area over the assignable floor area and building."
+  },
+  "beaver:34": {
+   "db_id": "dw",
+   "backend": "mysql",
+   "question": "Show the details of rooms including the full name of the rooms, the building names, floor numbers, the organizations occupying them, name of the departments occupying them, and the percentage of the room area over the floor area and building."
+  },
+  "beaver:35": {
+   "db_id": "dw",
+   "backend": "mysql",
+   "question": "What are the academic year, and instructors names for courses offered in the academic year 2022, along with the total number of types of courses per instructor?"
+  },
+  "beaver:37": {
+   "db_id": "dw",
+   "backend": "mysql",
+   "question": "Provide the complete information for students with the first name Kevin, including their full names, email addresses, department names, department phone numbers, school names, and the total student count per department and school. If a student is associated with more than one department, list a separate row for each department."
+  },
+  "beaver:38": {
+   "db_id": "dw",
+   "backend": "mysql",
+   "question": "What are the unique titles of subjects offered in the fall term along with their instructor names, instructor emails, and the total number of types of subjects per instructor?"
+  },
+  "beaver:40": {
+   "db_id": "dw",
+   "backend": "mysql",
+   "question": "Retrieve the titles of subjects offered in the summer term along with their descriptions, responsible faculty names, email address, building name, room name, floor level, building street address, and the total number of types of courses per departmnet."
+  },
+  "beaver:41": {
+   "db_id": "dw",
+   "backend": "mysql",
+   "question": "For each term code, list the term description, attribute desciption, department name, school name, and the number of subjects in the area of humanities, arts and social sciences."
+  },
+  "beaver:43": {
+   "db_id": "dw",
+   "backend": "mysql",
+   "question": "What is the category title, version, department name, school name, total number of courses for each course level, and the total number of degree-granting courses for each CIP category code?"
+  },
+  "beaver:46": {
+   "db_id": "dw",
+   "backend": "mysql",
+   "question": "What is the material status, term description, total number of courses and materials, occurences in departments and school, and the total number of instructors for each library material status code and term code?"
+  },
+  "beaver:47": {
+   "db_id": "dw",
+   "backend": "mysql",
+   "question": "For building 36, list all space units, their floor and building name, building street address, their space usage, and the number of organizations and space units on the same building and floor."
+  },
+  "beaver:49": {
+   "db_id": "dw",
+   "backend": "mysql",
+   "question": "List the mailing lists with the largest number of members and the least number of members, including their names, owners, public status, hidden status, and number of members in the list. If a mailing list has multiple owners, create a separate entry for each owner. Similarly, if multiple lists share the minimum or maximum member count, include all those lists."
+  },
+  "beaver:51": {
+   "db_id": "dw",
+   "backend": "mysql",
+   "question": "Regarding the mailing list about duo users, provide the number of students in this list, and the number of departments and schools associated with these students."
+  },
+  "beaver:54": {
+   "db_id": "dw",
+   "backend": "mysql",
+   "question": "For each mailing list with a name beginning with R (case insensitive), and that Professor Ayden Hopkins is subscribed to, list its name, description, owner, number of people in the list, and number of tenured faculty in the list."
+  },
+  "beaver:58": {
+   "db_id": "dw",
+   "backend": "mysql",
+   "question": "For students with last names starting with H who are subscribed to mailing list 'beacon-date-date', list the names of the students, the phone numbers of departments they belong to, and the size of the mailing list 'beacon-date-date' that they are subscribed to."
+  },
+  "beaver:59": {
+   "db_id": "dw",
+   "backend": "mysql",
+   "question": "Give the count of mailing lists with names starting with B that include members from the Electrical Engineering and Computer Science department, along with the name of the list starting with B that have the highest number of members from that department and the corresponding member count."
+  },
+  "beaver:60": {
+   "db_id": "dw",
+   "backend": "mysql",
+   "question": "For the 'kangaroo-inspire-yearn' email list, for each department present in the list, list the department name, the number of students in that department, and its percentage relative to the students in the mailing list."
+  },
+  "beaver:61": {
+   "db_id": "dw",
+   "backend": "mysql",
+   "question": "Among the mailing lists subscribed by people with physical offices in building 24, provide the name of the most subscribed mailing list and the total number of subscribers."
+  },
+  "beaver:63": {
+   "db_id": "dw",
+   "backend": "mysql",
+   "question": "For the 'ocean-apple' mailing list, identify the department with the highest student count. Provide the department name, phone number, and the total number of students subscribed to the mailing list from that department. If multiple departments have the same highest count, list each one separately."
+  },
+  "beaver:73": {
+   "db_id": "dw",
+   "backend": "mysql",
+   "question": "For each department and school offering courses with materials, list the department name, school name, number of unique course materials, number of courses, average new and used shelf prices of materials, total material records, and number of distinct material statuses. Include a grand total across all schools and departments (the corresponding school and department fields should be null)."
+  },
+  "beaver:79": {
+   "db_id": "dw",
+   "backend": "mysql",
+   "question": "For each department and material status, list the name of the department, the material status, the number of TIP materials associated with this department and status, the number of library materials associated with this department and status, the total number of TIP and library materials associated with this department and status. Include a subtotal for each department and a grand total across all departments."
+  },
+  "beaver:80": {
+   "db_id": "dw",
+   "backend": "mysql",
+   "question": "For each building that is not a subdivision, list the building number, full name, street address, building type, occupancy date, ownership type, and site location. You should also include three rows at the end showing the number of owned, leased, all buildings at MIT that are not subdivisions, in the format of (null, #building Buildings, null, null, null, null, null)."
+  },
+  "beaver:81": {
+   "db_id": "dw",
+   "backend": "mysql",
+   "question": "For each owned building that is not a subdivision, list the construction start year, the building number, and the year of initial occupancy. Display the construction start year only if it differs from the previous row. If the year of initial occupancy or construction start year is unknown, display 'UNKNOWN'. You should also include a row at the end showing the total number of owned buildings that are not subdivisions, in the format of (null, #building Buildings, null)."
+  },
+  "beaver:85": {
+   "db_id": "dw",
+   "backend": "mysql",
+   "question": "Group all rooms into whether or not they are assignable and the major use descriptions. For each group, state \"ASSIGNABLE\" if the room is assignable and \"NON-ASSIGNABLE\" otherwise, the major use description, the total number of rooms, total area, and average area. Include subtotals for each group and a grand total across all groups. The assignable status and major use descriptions should only be displayed when they differ from the previous row. Do not include rooms whose major use or major use description starts with 'ZUSE.' The results should be sorted by assignable status and major use description. The subtotal and grand total rows should not include assignable status or major use description."
+  },
+  "beaver:89": {
+   "db_id": "dw",
+   "backend": "mysql",
+   "question": "For each mailing list that involves subscribers that work in departments with names starting with 'Computer Science', state the ownership type, the list name, the number of owners, and the number of subscribers. Display the ownership type only if it differs from the previous entry. Include subtotals (the corresponding type field shoud be 'SUBTOTAL') for each ownership type and a grand total (the corresponding type field shoud be 'TOTAL') across all ownership types."
+  },
+  "beaver:97": {
+   "db_id": "dw",
+   "backend": "mysql",
+   "question": "Group courses in the biology and chemistry department by whether they are current or not and the cluster type. For each group, list the current status ('CURRENT' if yes and 'NON-CURRENT' otherwise), cluster type, the maximum duration of courses (in terms of days), the maximum units, average duration (in terms of days), and average units. Include subtotals for each current status (the corresponding current status field is 'SUBTOTAL') and a grand total across all current status (the corresponding current status field is 'TOTAL'). Do not repeat the current status if it is the same as the previous row. Sort the table by current status and cluster type."
+  },
+  "beaver:100": {
+   "db_id": "dw",
+   "backend": "mysql",
+   "question": "For each term and department, list the term, department, the number of courses, average number of equivalent subjects, the school name, and department phone number. Include subtotals for each term (the corresponding term field is 'SUBTOTAL') and a grand total across all terms (the corresponding term field is 'TOTAL'). Do not repeat the term if it is the same as the previous row. Sort the table by term and department."
+  },
+  "beaver:109": {
+   "db_id": "dw",
+   "backend": "mysql",
+   "question": "For each department, list its name, number of unique courses offered, the number of unique reserved materials, and the number of unique instructors associated with those courses, sorted by the number of unique courses offered in descending order."
+  },
+  "beaver:110": {
+   "db_id": "dw",
+   "backend": "mysql",
+   "question": "For each course title, list the title, the total number of reserved materials, and the count of distinct material status associated with those materials, sorted by the total number of reserved materials in descending order."
+  },
+  "beaver:112": {
+   "db_id": "dw",
+   "backend": "mysql",
+   "question": "For each publication year, list the year, the total number of reserved materials, the average length of their titles, distinct number of status, and number of courses, sorted by publication year in descending order."
+  },
+  "beaver:113": {
+   "db_id": "dw",
+   "backend": "mysql",
+   "question": "For each IAP category, list the category name, the sponsor name, the number of activities offered, and the average fee per activity, sorted by the number of activities in descending order."
+  },
+  "beaver:117": {
+   "db_id": "dw",
+   "backend": "mysql",
+   "question": "For subjects offered in the summer term, list the subject titles, number of instructors, and the length of the longest instructor name."
+  },
+  "beaver:118": {
+   "db_id": "dw",
+   "backend": "mysql",
+   "question": "For the mailing list with owner key LIST69.377-keeper-xenon, list the owner, total number of mailing lists, and total number of members across all these mailing lists."
+  },
+  "beaver:119": {
+   "db_id": "dw",
+   "backend": "mysql",
+   "question": "For each school, list the school name, total number of courses that appear in SIS subject code catalog, and the total number of degree-granting courses that appear in SIS subject code catalog."
+  },
+  "beaver:120": {
+   "db_id": "dw",
+   "backend": "mysql",
+   "question": "For each department, list the department name, department phone number, number of students, and the length of the longest student full name in that department."
+  }
+ }
+}

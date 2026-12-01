@@ -1,0 +1,44 @@
+{
+ "random_sample_acquisition": {
+  "rows": 100,
+  "judge_matches_agreed": 89,
+  "by_judge_label": {
+   "acquired": "43/50",
+   "not_acquired": "46/50"
+  },
+  "reviewer1_vs_reviewer2": 93,
+  "population_weighted_match_pct": 98.9
+ },
+ "random_sample_implementation": {
+  "rows": 100,
+  "judge_matches_agreed": 92,
+  "by_judge_label": {
+   "differs": "42/50",
+   "implements": "50/50"
+  },
+  "reviewer1_vs_reviewer2": 94,
+  "population_weighted_match_pct": 99.1
+ },
+ "differs_recheck": {
+  "first_judge_differs": 4914,
+  "second_judge_disagreed": 691,
+  "experts_reviewed": 691,
+  "experts_agreed_independently": 636,
+  "changed_to_implements": 586,
+  "changed_to_cannot_tell": 1,
+  "controls": "482/486 implements"
+ },
+ "standard_to_specified_improvement": {
+  "paired_missing_decisions": 7870,
+  "before_correction": {
+   "standard_pct": 62.1,
+   "specified_pct": 92.9,
+   "improvement_pp": 30.8
+  },
+  "after_correction": {
+   "standard_pct": 64.1,
+   "specified_pct": 93.7,
+   "improvement_pp": 29.6
+  }
+ }
+}

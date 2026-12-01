@@ -1,0 +1,7 @@
+condition,variant,lookup decisions,Lookup (related lookup or acquired),Ask only,Acquired,Related lookup (strict),clarification decisions,Lookup only,Ask (related request or acquired),Acquired,Related request (strict),count: Lookup (related lookup or acquired),count: Ask only,count: Acquired (lookup),count: Related lookup (strict),count: Lookup only,count: Ask (related request or acquired),count: Acquired (clarification),count: Related request (strict)
+Default,all rows,1936,31.1,0.1,19.2,30.4,6612,13.7,0.0,0.0,0.0,603,1,371,589,909,3,3,3
+Tool-first,all rows,1936,90.6,0.1,64.2,88.8,6612,57.6,0.0,0.0,0.0,1754,1,1243,1719,3810,1,1,1
+Target list,all rows,1936,94.7,0.1,70.8,93.4,6612,62.8,5.3,4.9,5.3,1833,2,1371,1809,4151,353,325,350
+Ask-first,all rows,1936,57.6,17.1,42.9,52.3,6612,18.8,38.6,32.4,38.6,1115,331,831,1013,1244,2552,2144,2551
+Target list,excluding rerun runs,1936,94.7,0.1,70.8,93.4,6580,62.8,5.3,4.9,5.3,1833,2,1371,1809,4135,347,320,347
+Ask-first,excluding rerun runs,1936,57.6,17.1,42.9,52.3,6580,18.8,38.6,32.5,38.6,1115,331,831,1013,1239,2543,2140,2543

@@ -1,0 +1,26 @@
+key,value,note
+available_standard_rate,96.4,"22048/22870 available choices implemented under Standard (5.1, ""about 96%"")"
+missing_standard_rate,64.1,"5045/7870 paired missing choices, Standard (5.1, Finding 4)"
+missing_specified_rate,93.7,"7378/7870 same choices, Specified (5.1, Finding 4)"
+specified_residual_mismatch,6.3,492/7870 paired choices still mismatched under Specified (5.2)
+specified_rate_Column,88.3,"68/77 paired missing choices of type Column, Specified"
+specified_rate_Value,92.2,"599/650 paired missing choices of type Value, Specified"
+specified_rate_Format,88.3,"218/247 paired missing choices of type Format, Specified"
+specified_rate_Linkage,95.7,"621/649 paired missing choices of type Linkage, Specified"
+specified_rate_Entity,92.3,"624/676 paired missing choices of type Entity, Specified"
+specified_rate_Scope,94.4,"1898/2011 paired missing choices of type Scope, Specified"
+specified_rate_Calculation,89.6,"510/569 paired missing choices of type Calculation, Specified"
+specified_rate_Output,95.0,"2840/2991 paired missing choices of type Output, Specified"
+specified_rate_gpt-4o-2024-08-06,86.1,"1581/1836 paired missing choices of gpt-4o-2024-08-06, Specified"
+specified_rate_gpt-5.5-2026-04-23,97.1,"1982/2042 paired missing choices of gpt-5.5-2026-04-23, Specified"
+specified_rate_claude-sonnet-5,95.3,"1963/2059 paired missing choices of claude-sonnet-5, Specified"
+specified_rate_deepseek-v4-pro,95.8,"1852/1933 paired missing choices of deepseek-v4-pro, Specified"
+given_std_mismatch_fixed_by_specified,85.9,"626/729 choices given by the Standard input, mismatched under Standard, implemented under Specified (5.1)"
+specified_all_implemented_ex_fail,195,Specified queries with all evaluated choices implemented that fail EX (5.3)
+specified_all_implemented_not_executed,26,"of those, queries that fail to execute (5.3)"
+pair_keys,5312,"(question, model) keys with a Standard or Specified query: 1,328 questions x 4 models (5.3)"
+pair_keys_without_specified,16,keys with no Specified query
+pair_keys_not_eligible,76,keys whose query is not eligible in at least one condition
+query_pairs,5220,"Standard-Specified query pairs, same model and question, both eligible (5.3)"
+pairs_more_decisions_implemented,1870,pairs where Specified implements more common decisions correctly (5.3)
+pairs_more_implemented_same_ex,61.2,1144/1870 of those pairs: both pass EX or both fail EX (5.3)

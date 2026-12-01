@@ -1,0 +1,6 @@
+choice_category,decisions,pairs,share_of_pairs (%),standard_implemented,Standard (%),specified_implemented,Specified (%),standard_mismatches,share_of_standard_mismatches (%)
+Direct reading,1175,4652,66.7,3562,76.6,4443,95.5,1090,42.2
+Extra processing,313,1240,17.8,380,30.6,1128,91.0,860,33.3
+Multiple interpretations,273,1078,15.5,444,41.2,959,89.0,634,24.5
+Extra processing + Multiple interpretations,586,2318,33.3,824,35.5,2087,90.0,1494,57.8
+All,1761,6970,100.0,4386,62.9,6530,93.7,2584,100.0

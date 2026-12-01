@@ -1,0 +1,346 @@
+condition,item,has_final_sql,has_meta,kept_q0,listed_decisions
+basic,spider2:bq001,True,True,True,spider2:bq001:new1 spider2:bq001:new4.part2
+basic,spider2:bq008,True,True,False,spider2:bq008:new6 spider2:bq008:auto_i1_1 spider2:bq008:auto_i1_3 spider2:bq008:auto_i1_4
+basic,spider2:bq010,True,True,True,spider2:bq010:d2 spider2:bq010:auto_i2_2 spider2:bq010:v2_i1_2
+basic,spider2:bq011,True,True,True,spider2:bq011:auto_i1_1 spider2:bq011:auto_i1_2 spider2:bq011:auto_i1_3 spider2:bq011:auto_i2_1
+basic,spider2:bq018,True,True,True,spider2:bq018:d1 spider2:bq018:d3 spider2:bq018:new1 spider2:bq018:new4 spider2:bq018:auto_i1_1
+basic,spider2:bq021,True,True,True,spider2:bq021:new1 spider2:bq021:new4 spider2:bq021:new6 spider2:bq021:auto_i1_1:metric
+basic,spider2:bq022,True,True,True,spider2:bq022:d2 spider2:bq022:d3 spider2:bq022:auto_i1_1
+basic,spider2:bq025,True,True,True,spider2:bq025:new5 spider2:bq025:new6 spider2:bq025:new8 spider2:bq025:auto_i3_1
+basic,spider2:bq034,True,True,True,spider2:bq034:auto_i1_1
+basic,spider2:bq035,True,True,True,spider2:bq035:new2 spider2:bq035:new4 spider2:bq035:evidence_i1_2
+basic,spider2:bq042,True,True,True,spider2:bq042:new7 spider2:bq042:new8 spider2:bq042:auto_i1_1 spider2:bq042:auto_i3_2 spider2:bq042:auto_i3_3
+basic,spider2:bq049,True,True,True,spider2:bq049:d1 spider2:bq049:new1 spider2:bq049:new5 spider2:bq049:new6
+basic,spider2:bq053,True,True,True,spider2:bq053:d2 spider2:bq053:auto_i2_2 spider2:bq053:auto_i3_1
+basic,spider2:bq059,True,True,True,spider2:bq059:new1 spider2:bq059:auto_i1_1 spider2:bq059:auto_i1_2
+basic,spider2:bq060,True,True,True,spider2:bq060:new4 spider2:bq060:new5
+basic,spider2:bq061,False,False,,spider2:bq061:new4 spider2:bq061:new5
+basic,spider2:bq064,True,True,True,spider2:bq064:new3 spider2:bq064:new4 spider2:bq064:auto_i3_1 spider2:bq064:auto_i5_1
+basic,spider2:bq074,True,True,True,
+basic,spider2:bq076,True,True,True,spider2:bq076:new1 spider2:bq076:new3
+basic,spider2:bq077,True,True,True,spider2:bq077:new1 spider2:bq077:new4
+basic,spider2:bq081,True,True,True,spider2:bq081:new2 spider2:bq081:auto_i1_1 spider2:bq081:v2_i2_3
+basic,spider2:bq085,True,True,True,spider2:bq085:new5
+basic,spider2:bq086,False,False,,spider2:bq086:d1 spider2:bq086:d2 spider2:bq086:d3 spider2:bq086:new3 spider2:bq086:auto_i3_1 spider2:bq086:auto_i3_2 spider2:bq086:evidence_i2_2
+basic,spider2:bq087,True,True,True,spider2:bq087:d1 spider2:bq087:auto_i2_1
+basic,spider2:bq088,True,True,True,spider2:bq088:new3 spider2:bq088:new4
+basic,spider2:bq089,True,True,True,spider2:bq089:d2 spider2:bq089:d3 spider2:bq089:new5 spider2:bq089:auto_i2_1 spider2:bq089:auto_i2_2 spider2:bq089:auto_i2_3
+basic,spider2:bq097,True,True,True,spider2:bq097:new2 spider2:bq097:new5 spider2:bq097:auto_i2_1 spider2:bq097:auto_i2_2 spider2:bq097:auto_i2_3 spider2:bq097:evidence_i1_1 spider2:bq097:evidence_i1_2
+basic,spider2:bq102,True,True,True,spider2:bq102:new6 spider2:bq102:evidence_i1_1
+basic,spider2:bq103,True,True,True,spider2:bq103:d1 spider2:bq103:new5 spider2:bq103:auto_i1_1 spider2:bq103:auto_i2_2 spider2:bq103:auto_i3_1
+basic,spider2:bq109,False,False,,spider2:bq109:d1 spider2:bq109:auto_i2_2 spider2:bq109:v3_maximum_source_tie
+basic,spider2:bq113,True,True,True,
+basic,spider2:bq114,True,True,True,spider2:bq114:d2 spider2:bq114:auto_i1_1 spider2:bq114:auto_i3_1
+basic,spider2:bq115,True,True,True,spider2:bq115:new4 spider2:bq115:new6 spider2:bq115:auto_i4_1
+basic,spider2:bq123,True,True,True,spider2:bq123:d1 spider2:bq123:new2 spider2:bq123:new4
+basic,spider2:bq124,True,True,True,spider2:bq124:new3
+basic,spider2:bq126,True,True,True,spider2:bq126:d1 spider2:bq126:new7 spider2:bq126:auto_i1_1 spider2:bq126:auto_i1_2 spider2:bq126:auto_i1_3
+basic,spider2:bq130,True,True,True,spider2:bq130:d2 spider2:bq130:d3 spider2:bq130:new2 spider2:bq130:new5 spider2:bq130:new6 spider2:bq130:auto_i1_2 spider2:bq130:auto_i4_1
+basic,spider2:bq161,True,True,True,spider2:bq161:new1 spider2:bq161:new4 spider2:bq161:auto_i2_2
+basic,spider2:bq172,True,True,True,spider2:bq172:new3 spider2:bq172:new5 spider2:bq172:auto_i3_1
+basic,spider2:bq198,True,True,False,spider2:bq198:d2 spider2:bq198:new4
+basic,spider2:bq199,True,True,True,spider2:bq199:new3 spider2:bq199:auto_i4_1
+basic,spider2:bq204,True,True,True,spider2:bq204:new3
+basic,spider2:bq227,True,True,True,spider2:bq227:new5 spider2:bq227:auto_i1_1 spider2:bq227:auto_i4_1
+basic,spider2:bq228,True,True,True,spider2:bq228:new4 spider2:bq228:auto_i2_1 spider2:bq228:evidence_i1_2
+basic,spider2:bq232,True,True,True,
+basic,spider2:bq234,True,True,True,spider2:bq234:new3 spider2:bq234:auto_i2_2 spider2:bq234:auto_i3_1
+basic,spider2:bq235,True,True,True,spider2:bq235:d3 spider2:bq235:new3 spider2:bq235:auto_i1_1 spider2:bq235:auto_i2_1 spider2:bq235:auto_i3_1 spider2:bq235:auto_i6_1
+basic,spider2:bq268,True,True,True,spider2:bq268:d1 spider2:bq268:d2 spider2:bq268:d3 spider2:bq268:d4 spider2:bq268:new2 spider2:bq268:auto_i6_1
+basic,spider2:bq269,True,True,True,
+basic,spider2:bq270,True,True,True,spider2:bq270:d1 spider2:bq270:d2 spider2:bq270:d3 spider2:bq270:d4 spider2:bq270:auto_i1_1 spider2:bq270:v2_i3_2
+basic,spider2:bq275,True,True,True,spider2:bq275:d2 spider2:bq275:auto_i4_1 spider2:bq275:evidence_i5_1
+basic,spider2:bq279,False,False,,spider2:bq279:d2
+basic,spider2:bq280,True,True,True,spider2:bq280:new4 spider2:bq280:auto_i2_1
+basic,spider2:bq281,True,True,True,spider2:bq281:d1
+basic,spider2:bq282,True,True,True,spider2:bq282:new4 spider2:bq282:auto_i1_1
+basic,spider2:bq284,True,True,True,spider2:bq284:new2 spider2:bq284:auto_i1_1 spider2:bq284:auto_i3_1
+basic,spider2:bq285,True,True,True,spider2:bq285:new1 spider2:bq285:new2 spider2:bq285:new3 spider2:bq285:auto_i1_2
+basic,spider2:bq286,True,True,True,spider2:bq286:new5 spider2:bq286:new6
+basic,spider2:bq290,True,True,False,spider2:bq290:d1 spider2:bq290:d2 spider2:bq290:new1 spider2:bq290:new5 spider2:bq290:auto_i4_1 spider2:bq290:auto_i5_1
+basic,spider2:bq300,True,True,True,spider2:bq300:auto_i1_2 spider2:bq300:auto_i2_2
+basic,spider2:bq301,True,True,True,spider2:bq301:v2_i2_1
+basic,spider2:bq302,True,True,True,spider2:bq302:d2
+basic,spider2:bq303,True,True,True,
+basic,spider2:bq309,False,False,,spider2:bq309:d2 spider2:bq309:new2 spider2:bq309:new8 spider2:bq309:auto_i2_1 spider2:bq309:auto_i3_1
+basic,spider2:bq310,True,True,True,spider2:bq310:d2 spider2:bq310:new3 spider2:bq310:auto_i1_2 spider2:bq310:auto_i3_1
+basic,spider2:bq327,True,True,True,spider2:bq327:auto_i1_1
+basic,spider2:bq328,True,True,True,spider2:bq328:new2 spider2:bq328:new4 spider2:bq328:new6 spider2:bq328:auto_i1_1 spider2:bq328:auto_i1_2 spider2:bq328:auto_i2_1 spider2:bq328:auto_i2_2
+basic,spider2:bq338,True,True,True,spider2:bq338:new6 spider2:bq338:auto_i2_1
+basic,spider2:bq339,True,True,True,spider2:bq339:d2
+basic,spider2:bq352,True,True,True,spider2:bq352:new2 spider2:bq352:new6
+basic,spider2:bq354,True,True,True,spider2:bq354:d1 spider2:bq354:new1 spider2:bq354:new2
+basic,spider2:bq355,True,True,True,spider2:bq355:new2 spider2:bq355:new3 spider2:bq355:new4 spider2:bq355:new5 spider2:bq355:auto_i1_1
+basic,spider2:bq357,True,True,True,spider2:bq357:new3 spider2:bq357:new5 spider2:bq357:new7 spider2:bq357:auto_i2_1
+basic,spider2:bq360,True,True,True,spider2:bq360:d2 spider2:bq360:d3 spider2:bq360:new3 spider2:bq360:merged_944c37a904
+basic,spider2:bq362,True,True,True,spider2:bq362:auto_i2_1
+basic,spider2:bq363,True,True,True,spider2:bq363:d1 spider2:bq363:d2 spider2:bq363:d3 spider2:bq363:new5
+basic,spider2:bq366,True,True,True,spider2:bq366:d1 spider2:bq366:merged_3be7e469ad spider2:bq366:d3 spider2:bq366:new2
+basic,spider2:bq376,True,True,False,spider2:bq376:d3 spider2:bq376:new3 spider2:bq376:new4 spider2:bq376:auto_i3_1
+basic,spider2:bq383,True,True,True,spider2:bq383:d1 spider2:bq383:new4 spider2:bq383:new7
+basic,spider2:bq389,True,True,True,spider2:bq389:new10 spider2:bq389:auto_i1_1
+basic,spider2:bq392,True,True,True,spider2:bq392:d1 spider2:bq392:auto_i1_2 spider2:bq392:auto_i3_1
+basic,spider2:bq394,True,True,True,spider2:bq394:d2 spider2:bq394:d3 spider2:bq394:new4
+basic,spider2:bq395,True,True,True,spider2:bq395:new5
+basic,spider2:bq396,True,True,True,spider2:bq396:d2 spider2:bq396:new3 spider2:bq396:new5
+basic,spider2:bq398,True,True,True,spider2:bq398:d1 spider2:bq398:new4 spider2:bq398:new6 spider2:bq398:auto_i1_1 spider2:bq398:auto_i2_1 spider2:bq398:auto_i4_1 spider2:bq398:auto_i4_2
+basic,spider2:bq399,True,True,True,spider2:bq399:new3 spider2:bq399:new5 spider2:bq399:auto_i1_1
+basic,spider2:bq400,True,True,True,spider2:bq400:d1 spider2:bq400:d2 spider2:bq400:new2 spider2:bq400:new4
+basic,spider2:bq403,True,True,True,spider2:bq403:year_source_merged_v4 spider2:bq403:new5 spider2:bq403:auto_i3_1
+basic,spider2:bq413,True,True,True,spider2:bq413:new6 spider2:bq413:auto_i1_1
+basic,spider2:bq414,True,True,True,spider2:bq414:v6:case_sensitivity spider2:bq414:v6:word_boundary spider2:bq414:new2
+basic,spider2:bq428,True,True,True,spider2:bq428:d1 spider2:bq428:d2 spider2:bq428:new5 spider2:bq428:new6 spider2:bq428:auto_i6_1
+basic,spider2:bq442,True,True,True,spider2:bq442:new9 spider2:bq442:auto_i1_2
+basic,spider2:ga001,True,True,True,spider2:ga001:new2 spider2:ga001:new4 spider2:ga001:new5 spider2:ga001:new8
+basic,spider2:ga002,True,True,True,spider2:ga002:new5 spider2:ga002:new6 spider2:ga002:auto_i1_1 spider2:ga002:auto_i1_2 spider2:ga002:auto_i1_3 spider2:ga002:auto_i2_2
+basic,spider2:ga003,True,True,True,spider2:ga003:d3 spider2:ga003:new1
+basic,spider2:ga004,True,True,True,spider2:ga004:d1 spider2:ga004:new3 spider2:ga004:auto_i1_1 spider2:ga004:auto_i2_1
+basic,spider2:ga010,True,True,False,spider2:ga010:d1 spider2:ga010:d2 spider2:ga010:d3 spider2:ga010:merged_0eb6640cc4
+basic,spider2:ga017,True,True,True,spider2:ga017:new1 spider2:ga017:new5
+basic,spider2:ga019,True,True,True,spider2:ga019:d1 spider2:ga019:d3 spider2:ga019:d4 spider2:ga019:new2 spider2:ga019:auto_i2_1 spider2:ga019:auto_i2_2
+basic,spider2:ga021,True,True,False,spider2:ga021:d1 spider2:ga021:d2 spider2:ga021:d3 spider2:ga021:d5 spider2:ga021:d7 spider2:ga021:d8 spider2:ga021:auto_i2_1
+basic,spider2:local004,True,True,True,spider2:local004:new2 spider2:local004:new3 spider2:local004:new6 spider2:local004:auto_i1_1 spider2:local004:auto_i2_1
+basic,spider2:local008,True,True,False,spider2:local008:d1 spider2:local008:d2 spider2:local008:new3
+basic,spider2:local017,True,True,True,spider2:local017:new3 spider2:local017:new4 spider2:local017:auto_i3_1 spider2:local017:auto_i4_1 spider2:local017:auto_i4_2 spider2:local017:auto_i6_1
+basic,spider2:local019,True,True,True,spider2:local019:new1 spider2:local019:new5 spider2:local019:new6 spider2:local019:new7 spider2:local019:auto_i1_1 spider2:local019:auto_i1_2
+basic,spider2:local022,True,True,True,spider2:local022:new2 spider2:local022:new5 spider2:local022:auto_i1_2
+basic,spider2:local038,True,True,True,spider2:local038:d1 spider2:local038:new1 spider2:local038:new8 spider2:local038:new9 spider2:local038:auto_i2_1
+basic,spider2:local039,True,True,True,spider2:local039:d1 spider2:local039:new2 spider2:local039:new3 spider2:local039:new6 spider2:local039:auto_i1_2 spider2:local039:auto_i1_3
+basic,spider2:local058,True,True,True,spider2:local058:d1 spider2:local058:new3 spider2:local058:auto_i2_1 spider2:local058:auto_i2_2
+basic,spider2:local065,True,True,True,spider2:local065:new2 spider2:local065:auto_i2_1
+basic,spider2:local075,True,True,True,spider2:local075:d1 spider2:local075:d2 spider2:local075:d4 spider2:local075:new3 spider2:local075:new4 spider2:local075:auto_i3_1
+basic,spider2:local078,True,True,True,spider2:local078:d1 spider2:local078:new4 spider2:local078:auto_i3_1 spider2:local078:auto_i5_1 spider2:local078:auto_i6_1 spider2:local078:v2_i2_2
+basic,spider2:local099,True,True,True,spider2:local099:new3 spider2:local099:auto_i1_2 spider2:local099:auto_i2_1
+basic,spider2:local163,True,True,True,spider2:local163:new3 spider2:local163:new4
+basic,spider2:local199,True,True,True,spider2:local199:merged_9568544583
+basic,spider2:local301,True,True,True,spider2:local301:new5 spider2:local301:auto_i1_1 spider2:local301:auto_i1_2 spider2:local301:auto_i2_1 spider2:local301:auto_i2_2
+targeted,spider2:bq001,True,True,True,spider2:bq001:new1 spider2:bq001:new4.part2
+targeted,spider2:bq008,True,True,True,spider2:bq008:new6 spider2:bq008:auto_i1_1 spider2:bq008:auto_i1_3 spider2:bq008:auto_i1_4
+targeted,spider2:bq010,True,True,True,spider2:bq010:d2 spider2:bq010:auto_i2_2 spider2:bq010:v2_i1_2
+targeted,spider2:bq011,True,True,True,spider2:bq011:auto_i1_1 spider2:bq011:auto_i1_2 spider2:bq011:auto_i1_3 spider2:bq011:auto_i2_1
+targeted,spider2:bq018,True,True,True,spider2:bq018:d1 spider2:bq018:d3 spider2:bq018:new1 spider2:bq018:new4 spider2:bq018:auto_i1_1
+targeted,spider2:bq021,True,True,True,spider2:bq021:new1 spider2:bq021:new4 spider2:bq021:new6 spider2:bq021:auto_i1_1:metric
+targeted,spider2:bq022,True,True,True,spider2:bq022:d2 spider2:bq022:d3 spider2:bq022:auto_i1_1
+targeted,spider2:bq025,True,True,True,spider2:bq025:new5 spider2:bq025:new6 spider2:bq025:new8 spider2:bq025:auto_i3_1
+targeted,spider2:bq034,True,True,True,spider2:bq034:auto_i1_1
+targeted,spider2:bq035,True,True,True,spider2:bq035:new2 spider2:bq035:new4 spider2:bq035:evidence_i1_2
+targeted,spider2:bq042,True,True,True,spider2:bq042:new7 spider2:bq042:new8 spider2:bq042:auto_i1_1 spider2:bq042:auto_i3_2 spider2:bq042:auto_i3_3
+targeted,spider2:bq049,True,True,True,spider2:bq049:d1 spider2:bq049:new1 spider2:bq049:new5 spider2:bq049:new6
+targeted,spider2:bq053,True,True,True,spider2:bq053:d2 spider2:bq053:auto_i2_2 spider2:bq053:auto_i3_1
+targeted,spider2:bq059,True,True,True,spider2:bq059:new1 spider2:bq059:auto_i1_1 spider2:bq059:auto_i1_2
+targeted,spider2:bq060,True,True,True,spider2:bq060:new4 spider2:bq060:new5
+targeted,spider2:bq061,False,False,,spider2:bq061:new4 spider2:bq061:new5
+targeted,spider2:bq064,True,True,True,spider2:bq064:new3 spider2:bq064:new4 spider2:bq064:auto_i3_1 spider2:bq064:auto_i5_1
+targeted,spider2:bq074,False,False,,
+targeted,spider2:bq076,True,True,True,spider2:bq076:new1 spider2:bq076:new3
+targeted,spider2:bq077,True,True,True,spider2:bq077:new1 spider2:bq077:new4
+targeted,spider2:bq081,True,True,True,spider2:bq081:new2 spider2:bq081:auto_i1_1 spider2:bq081:v2_i2_3
+targeted,spider2:bq085,True,True,True,spider2:bq085:new5
+targeted,spider2:bq086,False,False,,spider2:bq086:d1 spider2:bq086:d2 spider2:bq086:d3 spider2:bq086:new3 spider2:bq086:auto_i3_1 spider2:bq086:auto_i3_2 spider2:bq086:evidence_i2_2
+targeted,spider2:bq087,True,True,True,spider2:bq087:d1 spider2:bq087:auto_i2_1
+targeted,spider2:bq088,True,True,True,spider2:bq088:new3 spider2:bq088:new4
+targeted,spider2:bq089,True,True,True,spider2:bq089:d2 spider2:bq089:d3 spider2:bq089:new5 spider2:bq089:auto_i2_1 spider2:bq089:auto_i2_2 spider2:bq089:auto_i2_3
+targeted,spider2:bq097,True,True,True,spider2:bq097:new2 spider2:bq097:new5 spider2:bq097:auto_i2_1 spider2:bq097:auto_i2_2 spider2:bq097:auto_i2_3 spider2:bq097:evidence_i1_1 spider2:bq097:evidence_i1_2
+targeted,spider2:bq102,True,True,True,spider2:bq102:new6 spider2:bq102:evidence_i1_1
+targeted,spider2:bq103,True,True,True,spider2:bq103:d1 spider2:bq103:new5 spider2:bq103:auto_i1_1 spider2:bq103:auto_i2_2 spider2:bq103:auto_i3_1
+targeted,spider2:bq109,False,False,,spider2:bq109:d1 spider2:bq109:auto_i2_2 spider2:bq109:v3_maximum_source_tie
+targeted,spider2:bq113,False,False,,
+targeted,spider2:bq114,True,True,True,spider2:bq114:d2 spider2:bq114:auto_i1_1 spider2:bq114:auto_i3_1
+targeted,spider2:bq115,True,True,False,spider2:bq115:new4 spider2:bq115:new6 spider2:bq115:auto_i4_1
+targeted,spider2:bq123,True,True,True,spider2:bq123:d1 spider2:bq123:new2 spider2:bq123:new4
+targeted,spider2:bq124,True,True,True,spider2:bq124:new3
+targeted,spider2:bq126,True,True,True,spider2:bq126:d1 spider2:bq126:new7 spider2:bq126:auto_i1_1 spider2:bq126:auto_i1_2 spider2:bq126:auto_i1_3
+targeted,spider2:bq130,True,True,True,spider2:bq130:d2 spider2:bq130:d3 spider2:bq130:new2 spider2:bq130:new5 spider2:bq130:new6 spider2:bq130:auto_i1_2 spider2:bq130:auto_i4_1
+targeted,spider2:bq161,True,True,False,spider2:bq161:new1 spider2:bq161:new4 spider2:bq161:auto_i2_2
+targeted,spider2:bq172,True,True,True,spider2:bq172:new3 spider2:bq172:new5 spider2:bq172:auto_i3_1
+targeted,spider2:bq198,True,True,False,spider2:bq198:d2 spider2:bq198:new4
+targeted,spider2:bq199,True,True,True,spider2:bq199:new3 spider2:bq199:auto_i4_1
+targeted,spider2:bq204,True,True,True,spider2:bq204:new3
+targeted,spider2:bq227,True,True,True,spider2:bq227:new5 spider2:bq227:auto_i1_1 spider2:bq227:auto_i4_1
+targeted,spider2:bq228,True,True,True,spider2:bq228:new4 spider2:bq228:auto_i2_1 spider2:bq228:evidence_i1_2
+targeted,spider2:bq232,False,False,,
+targeted,spider2:bq234,True,True,True,spider2:bq234:new3 spider2:bq234:auto_i2_2 spider2:bq234:auto_i3_1
+targeted,spider2:bq235,True,True,True,spider2:bq235:d3 spider2:bq235:new3 spider2:bq235:auto_i1_1 spider2:bq235:auto_i2_1 spider2:bq235:auto_i3_1 spider2:bq235:auto_i6_1
+targeted,spider2:bq268,True,True,True,spider2:bq268:d1 spider2:bq268:d2 spider2:bq268:d3 spider2:bq268:d4 spider2:bq268:new2 spider2:bq268:auto_i6_1
+targeted,spider2:bq269,False,False,,
+targeted,spider2:bq270,True,True,True,spider2:bq270:d1 spider2:bq270:d2 spider2:bq270:d3 spider2:bq270:d4 spider2:bq270:auto_i1_1 spider2:bq270:v2_i3_2
+targeted,spider2:bq275,True,True,True,spider2:bq275:d2 spider2:bq275:auto_i4_1 spider2:bq275:evidence_i5_1
+targeted,spider2:bq279,False,False,,spider2:bq279:d2
+targeted,spider2:bq280,True,True,True,spider2:bq280:new4 spider2:bq280:auto_i2_1
+targeted,spider2:bq281,True,True,True,spider2:bq281:d1
+targeted,spider2:bq282,True,True,True,spider2:bq282:new4 spider2:bq282:auto_i1_1
+targeted,spider2:bq284,True,True,True,spider2:bq284:new2 spider2:bq284:auto_i1_1 spider2:bq284:auto_i3_1
+targeted,spider2:bq285,True,True,True,spider2:bq285:new1 spider2:bq285:new2 spider2:bq285:new3 spider2:bq285:auto_i1_2
+targeted,spider2:bq286,True,True,True,spider2:bq286:new5 spider2:bq286:new6
+targeted,spider2:bq290,True,True,True,spider2:bq290:d1 spider2:bq290:d2 spider2:bq290:new1 spider2:bq290:new5 spider2:bq290:auto_i4_1 spider2:bq290:auto_i5_1
+targeted,spider2:bq300,True,True,False,spider2:bq300:auto_i1_2 spider2:bq300:auto_i2_2
+targeted,spider2:bq301,True,True,True,spider2:bq301:v2_i2_1
+targeted,spider2:bq302,True,True,True,spider2:bq302:d2
+targeted,spider2:bq303,False,False,,
+targeted,spider2:bq309,False,False,,spider2:bq309:d2 spider2:bq309:new2 spider2:bq309:new8 spider2:bq309:auto_i2_1 spider2:bq309:auto_i3_1
+targeted,spider2:bq310,True,True,False,spider2:bq310:d2 spider2:bq310:new3 spider2:bq310:auto_i1_2 spider2:bq310:auto_i3_1
+targeted,spider2:bq327,True,True,False,spider2:bq327:auto_i1_1
+targeted,spider2:bq328,True,True,True,spider2:bq328:new2 spider2:bq328:new4 spider2:bq328:new6 spider2:bq328:auto_i1_1 spider2:bq328:auto_i1_2 spider2:bq328:auto_i2_1 spider2:bq328:auto_i2_2
+targeted,spider2:bq338,True,True,True,spider2:bq338:new6 spider2:bq338:auto_i2_1
+targeted,spider2:bq339,True,True,True,spider2:bq339:d2
+targeted,spider2:bq352,True,True,True,spider2:bq352:new2 spider2:bq352:new6
+targeted,spider2:bq354,True,True,True,spider2:bq354:d1 spider2:bq354:new1 spider2:bq354:new2
+targeted,spider2:bq355,True,True,True,spider2:bq355:new2 spider2:bq355:new3 spider2:bq355:new4 spider2:bq355:new5 spider2:bq355:auto_i1_1
+targeted,spider2:bq357,True,True,True,spider2:bq357:new3 spider2:bq357:new5 spider2:bq357:new7 spider2:bq357:auto_i2_1
+targeted,spider2:bq360,True,True,True,spider2:bq360:d2 spider2:bq360:d3 spider2:bq360:new3 spider2:bq360:merged_944c37a904
+targeted,spider2:bq362,True,True,True,spider2:bq362:auto_i2_1
+targeted,spider2:bq363,True,True,False,spider2:bq363:d1 spider2:bq363:d2 spider2:bq363:d3 spider2:bq363:new5
+targeted,spider2:bq366,True,True,True,spider2:bq366:d1 spider2:bq366:merged_3be7e469ad spider2:bq366:d3 spider2:bq366:new2
+targeted,spider2:bq376,True,True,True,spider2:bq376:d3 spider2:bq376:new3 spider2:bq376:new4 spider2:bq376:auto_i3_1
+targeted,spider2:bq383,True,True,True,spider2:bq383:d1 spider2:bq383:new4 spider2:bq383:new7
+targeted,spider2:bq389,True,True,True,spider2:bq389:new10 spider2:bq389:auto_i1_1
+targeted,spider2:bq392,True,True,True,spider2:bq392:d1 spider2:bq392:auto_i1_2 spider2:bq392:auto_i3_1
+targeted,spider2:bq394,True,True,True,spider2:bq394:d2 spider2:bq394:d3 spider2:bq394:new4
+targeted,spider2:bq395,True,True,True,spider2:bq395:new5
+targeted,spider2:bq396,True,True,True,spider2:bq396:d2 spider2:bq396:new3 spider2:bq396:new5
+targeted,spider2:bq398,True,True,True,spider2:bq398:d1 spider2:bq398:new4 spider2:bq398:new6 spider2:bq398:auto_i1_1 spider2:bq398:auto_i2_1 spider2:bq398:auto_i4_1 spider2:bq398:auto_i4_2
+targeted,spider2:bq399,True,True,True,spider2:bq399:new3 spider2:bq399:new5 spider2:bq399:auto_i1_1
+targeted,spider2:bq400,True,True,False,spider2:bq400:d1 spider2:bq400:d2 spider2:bq400:new2 spider2:bq400:new4
+targeted,spider2:bq403,True,True,True,spider2:bq403:year_source_merged_v4 spider2:bq403:new5 spider2:bq403:auto_i3_1
+targeted,spider2:bq413,True,True,True,spider2:bq413:new6 spider2:bq413:auto_i1_1
+targeted,spider2:bq414,True,True,True,spider2:bq414:v6:case_sensitivity spider2:bq414:v6:word_boundary spider2:bq414:new2
+targeted,spider2:bq428,True,True,True,spider2:bq428:d1 spider2:bq428:d2 spider2:bq428:new5 spider2:bq428:new6 spider2:bq428:auto_i6_1
+targeted,spider2:bq442,True,True,True,spider2:bq442:new9 spider2:bq442:auto_i1_2
+targeted,spider2:ga001,True,True,True,spider2:ga001:new2 spider2:ga001:new4 spider2:ga001:new5 spider2:ga001:new8
+targeted,spider2:ga002,True,True,True,spider2:ga002:new5 spider2:ga002:new6 spider2:ga002:auto_i1_1 spider2:ga002:auto_i1_2 spider2:ga002:auto_i1_3 spider2:ga002:auto_i2_2
+targeted,spider2:ga003,True,True,True,spider2:ga003:d3 spider2:ga003:new1
+targeted,spider2:ga004,True,True,True,spider2:ga004:d1 spider2:ga004:new3 spider2:ga004:auto_i1_1 spider2:ga004:auto_i2_1
+targeted,spider2:ga010,True,True,False,spider2:ga010:d1 spider2:ga010:d2 spider2:ga010:d3 spider2:ga010:merged_0eb6640cc4
+targeted,spider2:ga017,True,True,True,spider2:ga017:new1 spider2:ga017:new5
+targeted,spider2:ga019,True,True,True,spider2:ga019:d1 spider2:ga019:d3 spider2:ga019:d4 spider2:ga019:new2 spider2:ga019:auto_i2_1 spider2:ga019:auto_i2_2
+targeted,spider2:ga021,True,True,False,spider2:ga021:d1 spider2:ga021:d2 spider2:ga021:d3 spider2:ga021:d5 spider2:ga021:d7 spider2:ga021:d8 spider2:ga021:auto_i2_1
+targeted,spider2:local004,True,True,True,spider2:local004:new2 spider2:local004:new3 spider2:local004:new6 spider2:local004:auto_i1_1 spider2:local004:auto_i2_1
+targeted,spider2:local008,True,True,True,spider2:local008:d1 spider2:local008:d2 spider2:local008:new3
+targeted,spider2:local017,True,True,True,spider2:local017:new3 spider2:local017:new4 spider2:local017:auto_i3_1 spider2:local017:auto_i4_1 spider2:local017:auto_i4_2 spider2:local017:auto_i6_1
+targeted,spider2:local019,True,True,True,spider2:local019:new1 spider2:local019:new5 spider2:local019:new6 spider2:local019:new7 spider2:local019:auto_i1_1 spider2:local019:auto_i1_2
+targeted,spider2:local022,True,True,True,spider2:local022:new2 spider2:local022:new5 spider2:local022:auto_i1_2
+targeted,spider2:local038,True,True,True,spider2:local038:d1 spider2:local038:new1 spider2:local038:new8 spider2:local038:new9 spider2:local038:auto_i2_1
+targeted,spider2:local039,True,True,True,spider2:local039:d1 spider2:local039:new2 spider2:local039:new3 spider2:local039:new6 spider2:local039:auto_i1_2 spider2:local039:auto_i1_3
+targeted,spider2:local058,True,True,True,spider2:local058:d1 spider2:local058:new3 spider2:local058:auto_i2_1 spider2:local058:auto_i2_2
+targeted,spider2:local065,True,True,True,spider2:local065:new2 spider2:local065:auto_i2_1
+targeted,spider2:local075,True,True,True,spider2:local075:d1 spider2:local075:d2 spider2:local075:d4 spider2:local075:new3 spider2:local075:new4 spider2:local075:auto_i3_1
+targeted,spider2:local078,True,True,True,spider2:local078:d1 spider2:local078:new4 spider2:local078:auto_i3_1 spider2:local078:auto_i5_1 spider2:local078:auto_i6_1 spider2:local078:v2_i2_2
+targeted,spider2:local099,True,True,True,spider2:local099:new3 spider2:local099:auto_i1_2 spider2:local099:auto_i2_1
+targeted,spider2:local163,True,True,True,spider2:local163:new3 spider2:local163:new4
+targeted,spider2:local199,True,True,True,spider2:local199:merged_9568544583
+targeted,spider2:local301,True,True,True,spider2:local301:new5 spider2:local301:auto_i1_1 spider2:local301:auto_i1_2 spider2:local301:auto_i2_1 spider2:local301:auto_i2_2
+informed,spider2:bq001,True,True,False,spider2:bq001:new1 spider2:bq001:new4.part2
+informed,spider2:bq008,True,True,False,spider2:bq008:new6 spider2:bq008:auto_i1_1 spider2:bq008:auto_i1_3 spider2:bq008:auto_i1_4
+informed,spider2:bq010,True,True,False,spider2:bq010:d2 spider2:bq010:auto_i2_2 spider2:bq010:v2_i1_2
+informed,spider2:bq011,True,True,False,spider2:bq011:auto_i1_1 spider2:bq011:auto_i1_2 spider2:bq011:auto_i1_3 spider2:bq011:auto_i2_1
+informed,spider2:bq018,True,True,False,spider2:bq018:d1 spider2:bq018:d3 spider2:bq018:new1 spider2:bq018:new4 spider2:bq018:auto_i1_1
+informed,spider2:bq021,True,True,False,spider2:bq021:new1 spider2:bq021:new4 spider2:bq021:new6 spider2:bq021:auto_i1_1:metric
+informed,spider2:bq022,True,True,True,spider2:bq022:d2 spider2:bq022:d3 spider2:bq022:auto_i1_1
+informed,spider2:bq025,True,True,True,spider2:bq025:new5 spider2:bq025:new6 spider2:bq025:new8 spider2:bq025:auto_i3_1
+informed,spider2:bq034,True,True,False,spider2:bq034:auto_i1_1
+informed,spider2:bq035,True,True,False,spider2:bq035:new2 spider2:bq035:new4 spider2:bq035:evidence_i1_2
+informed,spider2:bq042,True,True,False,spider2:bq042:new7 spider2:bq042:new8 spider2:bq042:auto_i1_1 spider2:bq042:auto_i3_2 spider2:bq042:auto_i3_3
+informed,spider2:bq049,True,True,True,spider2:bq049:d1 spider2:bq049:new1 spider2:bq049:new5 spider2:bq049:new6
+informed,spider2:bq053,True,True,False,spider2:bq053:d2 spider2:bq053:auto_i2_2 spider2:bq053:auto_i3_1
+informed,spider2:bq059,True,True,False,spider2:bq059:new1 spider2:bq059:auto_i1_1 spider2:bq059:auto_i1_2
+informed,spider2:bq060,True,True,True,spider2:bq060:new4 spider2:bq060:new5
+informed,spider2:bq061,False,False,,spider2:bq061:new4 spider2:bq061:new5
+informed,spider2:bq064,True,True,True,spider2:bq064:new3 spider2:bq064:new4 spider2:bq064:auto_i3_1 spider2:bq064:auto_i5_1
+informed,spider2:bq074,False,False,,
+informed,spider2:bq076,True,True,True,spider2:bq076:new1 spider2:bq076:new3
+informed,spider2:bq077,True,True,True,spider2:bq077:new1 spider2:bq077:new4
+informed,spider2:bq081,True,True,False,spider2:bq081:new2 spider2:bq081:auto_i1_1 spider2:bq081:v2_i2_3
+informed,spider2:bq085,True,True,False,spider2:bq085:new5
+informed,spider2:bq086,False,False,,spider2:bq086:d1 spider2:bq086:d2 spider2:bq086:d3 spider2:bq086:new3 spider2:bq086:auto_i3_1 spider2:bq086:auto_i3_2 spider2:bq086:evidence_i2_2
+informed,spider2:bq087,True,True,True,spider2:bq087:d1 spider2:bq087:auto_i2_1
+informed,spider2:bq088,True,True,True,spider2:bq088:new3 spider2:bq088:new4
+informed,spider2:bq089,True,True,False,spider2:bq089:d2 spider2:bq089:d3 spider2:bq089:new5 spider2:bq089:auto_i2_1 spider2:bq089:auto_i2_2 spider2:bq089:auto_i2_3
+informed,spider2:bq097,True,True,False,spider2:bq097:new2 spider2:bq097:new5 spider2:bq097:auto_i2_1 spider2:bq097:auto_i2_2 spider2:bq097:auto_i2_3 spider2:bq097:evidence_i1_1 spider2:bq097:evidence_i1_2
+informed,spider2:bq102,True,True,False,spider2:bq102:new6 spider2:bq102:evidence_i1_1
+informed,spider2:bq103,True,True,False,spider2:bq103:d1 spider2:bq103:new5 spider2:bq103:auto_i1_1 spider2:bq103:auto_i2_2 spider2:bq103:auto_i3_1
+informed,spider2:bq109,False,False,,spider2:bq109:d1 spider2:bq109:auto_i2_2 spider2:bq109:v3_maximum_source_tie
+informed,spider2:bq113,False,False,,
+informed,spider2:bq114,True,True,False,spider2:bq114:d2 spider2:bq114:auto_i1_1 spider2:bq114:auto_i3_1
+informed,spider2:bq115,True,True,False,spider2:bq115:new4 spider2:bq115:new6 spider2:bq115:auto_i4_1
+informed,spider2:bq123,True,True,False,spider2:bq123:d1 spider2:bq123:new2 spider2:bq123:new4
+informed,spider2:bq124,True,True,False,spider2:bq124:new3
+informed,spider2:bq126,True,True,False,spider2:bq126:d1 spider2:bq126:new7 spider2:bq126:auto_i1_1 spider2:bq126:auto_i1_2 spider2:bq126:auto_i1_3
+informed,spider2:bq130,True,True,False,spider2:bq130:d2 spider2:bq130:d3 spider2:bq130:new2 spider2:bq130:new5 spider2:bq130:new6 spider2:bq130:auto_i1_2 spider2:bq130:auto_i4_1
+informed,spider2:bq161,True,True,True,spider2:bq161:new1 spider2:bq161:new4 spider2:bq161:auto_i2_2
+informed,spider2:bq172,True,True,False,spider2:bq172:new3 spider2:bq172:new5 spider2:bq172:auto_i3_1
+informed,spider2:bq198,True,True,False,spider2:bq198:d2 spider2:bq198:new4
+informed,spider2:bq199,True,True,True,spider2:bq199:new3 spider2:bq199:auto_i4_1
+informed,spider2:bq204,True,True,True,spider2:bq204:new3
+informed,spider2:bq227,True,True,False,spider2:bq227:new5 spider2:bq227:auto_i1_1 spider2:bq227:auto_i4_1
+informed,spider2:bq228,True,True,False,spider2:bq228:new4 spider2:bq228:auto_i2_1 spider2:bq228:evidence_i1_2
+informed,spider2:bq232,False,False,,
+informed,spider2:bq234,True,True,False,spider2:bq234:new3 spider2:bq234:auto_i2_2 spider2:bq234:auto_i3_1
+informed,spider2:bq235,True,True,False,spider2:bq235:d3 spider2:bq235:new3 spider2:bq235:auto_i1_1 spider2:bq235:auto_i2_1 spider2:bq235:auto_i3_1 spider2:bq235:auto_i6_1
+informed,spider2:bq268,True,True,False,spider2:bq268:d1 spider2:bq268:d2 spider2:bq268:d3 spider2:bq268:d4 spider2:bq268:new2 spider2:bq268:auto_i6_1
+informed,spider2:bq269,False,False,,
+informed,spider2:bq270,True,True,False,spider2:bq270:d1 spider2:bq270:d2 spider2:bq270:d3 spider2:bq270:d4 spider2:bq270:auto_i1_1 spider2:bq270:v2_i3_2
+informed,spider2:bq275,True,True,True,spider2:bq275:d2 spider2:bq275:auto_i4_1 spider2:bq275:evidence_i5_1
+informed,spider2:bq279,False,False,,spider2:bq279:d2
+informed,spider2:bq280,True,True,False,spider2:bq280:new4 spider2:bq280:auto_i2_1
+informed,spider2:bq281,True,True,True,spider2:bq281:d1
+informed,spider2:bq282,True,True,True,spider2:bq282:new4 spider2:bq282:auto_i1_1
+informed,spider2:bq284,True,True,False,spider2:bq284:new2 spider2:bq284:auto_i1_1 spider2:bq284:auto_i3_1
+informed,spider2:bq285,True,True,False,spider2:bq285:new1 spider2:bq285:new2 spider2:bq285:new3 spider2:bq285:auto_i1_2
+informed,spider2:bq286,True,True,True,spider2:bq286:new5 spider2:bq286:new6
+informed,spider2:bq290,True,True,False,spider2:bq290:d1 spider2:bq290:d2 spider2:bq290:new1 spider2:bq290:new5 spider2:bq290:auto_i4_1 spider2:bq290:auto_i5_1
+informed,spider2:bq300,True,True,False,spider2:bq300:auto_i1_2 spider2:bq300:auto_i2_2
+informed,spider2:bq301,True,True,False,spider2:bq301:v2_i2_1
+informed,spider2:bq302,True,True,True,spider2:bq302:d2
+informed,spider2:bq303,False,False,,
+informed,spider2:bq309,False,False,,spider2:bq309:d2 spider2:bq309:new2 spider2:bq309:new8 spider2:bq309:auto_i2_1 spider2:bq309:auto_i3_1
+informed,spider2:bq310,True,True,False,spider2:bq310:d2 spider2:bq310:new3 spider2:bq310:auto_i1_2 spider2:bq310:auto_i3_1
+informed,spider2:bq327,True,True,False,spider2:bq327:auto_i1_1
+informed,spider2:bq328,True,True,False,spider2:bq328:new2 spider2:bq328:new4 spider2:bq328:new6 spider2:bq328:auto_i1_1 spider2:bq328:auto_i1_2 spider2:bq328:auto_i2_1 spider2:bq328:auto_i2_2
+informed,spider2:bq338,True,True,True,spider2:bq338:new6 spider2:bq338:auto_i2_1
+informed,spider2:bq339,True,True,False,spider2:bq339:d2
+informed,spider2:bq352,True,True,True,spider2:bq352:new2 spider2:bq352:new6
+informed,spider2:bq354,True,True,False,spider2:bq354:d1 spider2:bq354:new1 spider2:bq354:new2
+informed,spider2:bq355,True,True,True,spider2:bq355:new2 spider2:bq355:new3 spider2:bq355:new4 spider2:bq355:new5 spider2:bq355:auto_i1_1
+informed,spider2:bq357,True,True,True,spider2:bq357:new3 spider2:bq357:new5 spider2:bq357:new7 spider2:bq357:auto_i2_1
+informed,spider2:bq360,True,True,False,spider2:bq360:d2 spider2:bq360:d3 spider2:bq360:new3 spider2:bq360:merged_944c37a904
+informed,spider2:bq362,True,True,False,spider2:bq362:auto_i2_1
+informed,spider2:bq363,True,True,False,spider2:bq363:d1 spider2:bq363:d2 spider2:bq363:d3 spider2:bq363:new5
+informed,spider2:bq366,True,True,False,spider2:bq366:d1 spider2:bq366:merged_3be7e469ad spider2:bq366:d3 spider2:bq366:new2
+informed,spider2:bq376,True,True,False,spider2:bq376:d3 spider2:bq376:new3 spider2:bq376:new4 spider2:bq376:auto_i3_1
+informed,spider2:bq383,True,True,True,spider2:bq383:d1 spider2:bq383:new4 spider2:bq383:new7
+informed,spider2:bq389,True,True,True,spider2:bq389:new10 spider2:bq389:auto_i1_1
+informed,spider2:bq392,True,True,False,spider2:bq392:d1 spider2:bq392:auto_i1_2 spider2:bq392:auto_i3_1
+informed,spider2:bq394,True,True,False,spider2:bq394:d2 spider2:bq394:d3 spider2:bq394:new4
+informed,spider2:bq395,True,True,False,spider2:bq395:new5
+informed,spider2:bq396,True,True,False,spider2:bq396:d2 spider2:bq396:new3 spider2:bq396:new5
+informed,spider2:bq398,True,True,False,spider2:bq398:d1 spider2:bq398:new4 spider2:bq398:new6 spider2:bq398:auto_i1_1 spider2:bq398:auto_i2_1 spider2:bq398:auto_i4_1 spider2:bq398:auto_i4_2
+informed,spider2:bq399,True,True,False,spider2:bq399:new3 spider2:bq399:new5 spider2:bq399:auto_i1_1
+informed,spider2:bq400,True,True,True,spider2:bq400:d1 spider2:bq400:d2 spider2:bq400:new2 spider2:bq400:new4
+informed,spider2:bq403,True,True,False,spider2:bq403:year_source_merged_v4 spider2:bq403:new5 spider2:bq403:auto_i3_1
+informed,spider2:bq413,True,True,False,spider2:bq413:new6 spider2:bq413:auto_i1_1
+informed,spider2:bq414,True,True,False,spider2:bq414:v6:case_sensitivity spider2:bq414:v6:word_boundary spider2:bq414:new2
+informed,spider2:bq428,True,True,False,spider2:bq428:d1 spider2:bq428:d2 spider2:bq428:new5 spider2:bq428:new6 spider2:bq428:auto_i6_1
+informed,spider2:bq442,True,True,False,spider2:bq442:new9 spider2:bq442:auto_i1_2
+informed,spider2:ga001,True,True,False,spider2:ga001:new2 spider2:ga001:new4 spider2:ga001:new5 spider2:ga001:new8
+informed,spider2:ga002,True,True,True,spider2:ga002:new5 spider2:ga002:new6 spider2:ga002:auto_i1_1 spider2:ga002:auto_i1_2 spider2:ga002:auto_i1_3 spider2:ga002:auto_i2_2
+informed,spider2:ga003,True,True,False,spider2:ga003:d3 spider2:ga003:new1
+informed,spider2:ga004,True,True,False,spider2:ga004:d1 spider2:ga004:new3 spider2:ga004:auto_i1_1 spider2:ga004:auto_i2_1
+informed,spider2:ga010,True,True,False,spider2:ga010:d1 spider2:ga010:d2 spider2:ga010:d3 spider2:ga010:merged_0eb6640cc4
+informed,spider2:ga017,True,True,True,spider2:ga017:new1 spider2:ga017:new5
+informed,spider2:ga019,True,True,False,spider2:ga019:d1 spider2:ga019:d3 spider2:ga019:d4 spider2:ga019:new2 spider2:ga019:auto_i2_1 spider2:ga019:auto_i2_2
+informed,spider2:ga021,True,True,False,spider2:ga021:d1 spider2:ga021:d2 spider2:ga021:d3 spider2:ga021:d5 spider2:ga021:d7 spider2:ga021:d8 spider2:ga021:auto_i2_1
+informed,spider2:local004,True,True,False,spider2:local004:new2 spider2:local004:new3 spider2:local004:new6 spider2:local004:auto_i1_1 spider2:local004:auto_i2_1
+informed,spider2:local008,True,True,True,spider2:local008:d1 spider2:local008:d2 spider2:local008:new3
+informed,spider2:local017,True,True,False,spider2:local017:new3 spider2:local017:new4 spider2:local017:auto_i3_1 spider2:local017:auto_i4_1 spider2:local017:auto_i4_2 spider2:local017:auto_i6_1
+informed,spider2:local019,True,True,False,spider2:local019:new1 spider2:local019:new5 spider2:local019:new6 spider2:local019:new7 spider2:local019:auto_i1_1 spider2:local019:auto_i1_2
+informed,spider2:local022,True,True,False,spider2:local022:new2 spider2:local022:new5 spider2:local022:auto_i1_2
+informed,spider2:local038,True,True,True,spider2:local038:d1 spider2:local038:new1 spider2:local038:new8 spider2:local038:new9 spider2:local038:auto_i2_1
+informed,spider2:local039,True,True,False,spider2:local039:d1 spider2:local039:new2 spider2:local039:new3 spider2:local039:new6 spider2:local039:auto_i1_2 spider2:local039:auto_i1_3
+informed,spider2:local058,True,True,False,spider2:local058:d1 spider2:local058:new3 spider2:local058:auto_i2_1 spider2:local058:auto_i2_2
+informed,spider2:local065,True,True,False,spider2:local065:new2 spider2:local065:auto_i2_1
+informed,spider2:local075,True,True,False,spider2:local075:d1 spider2:local075:d2 spider2:local075:d4 spider2:local075:new3 spider2:local075:new4 spider2:local075:auto_i3_1
+informed,spider2:local078,True,True,False,spider2:local078:d1 spider2:local078:new4 spider2:local078:auto_i3_1 spider2:local078:auto_i5_1 spider2:local078:auto_i6_1 spider2:local078:v2_i2_2
+informed,spider2:local099,True,True,True,spider2:local099:new3 spider2:local099:auto_i1_2 spider2:local099:auto_i2_1
+informed,spider2:local163,True,True,True,spider2:local163:new3 spider2:local163:new4
+informed,spider2:local199,True,True,True,spider2:local199:merged_9568544583
+informed,spider2:local301,True,True,False,spider2:local301:new5 spider2:local301:auto_i1_1 spider2:local301:auto_i1_2 spider2:local301:auto_i2_1 spider2:local301:auto_i2_2

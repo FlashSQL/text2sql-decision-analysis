@@ -1,0 +1,13 @@
+group,source,BIRD,BEAVER,Spider
+Overall,n,1475,243,419
+Overall,Database,19.9,14.4,24.3
+Overall,Documentation,2.9,0.0,2.4
+Overall,User clarification,77.2,85.6,73.3
+Data Grounding,n,334,47,123
+Data Grounding,Database,81.7,66.0,74.0
+Data Grounding,Documentation,7.5,0.0,6.5
+Data Grounding,User clarification,10.8,34.0,19.5
+Answer Specification,n,1141,196,296
+Answer Specification,Database,1.8,2.0,3.7
+Answer Specification,Documentation,1.6,0.0,0.7
+Answer Specification,User clarification,96.6,98.0,95.6

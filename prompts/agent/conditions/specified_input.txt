@@ -1,0 +1,20 @@
+=== Paper condition ===
+Specified input (Section 5)
+
+=== Lines added to the first turn, relative to Default (bird:0, recorded run) ===
+Additional information:
+1. The eligible free rate for K through 12 is the K through 12 free meal count divided by the K through 12 enrollment.
+2. Only include rows where County Name equals Alameda to restrict the data to Alameda County.
+3. Return a single scalar value representing the highest per-school eligible free rate among Alameda County schools.
+4. Treat K-12 as part of the eligible-free-rate measure and do not apply an additional K-12 filter beyond that.
+5. Compute the rate for each Alameda County school and select the maximum rate.
+
+=== Lines removed ===
+(none)
+
+=== Template ===
+{STANDARD_INPUT}
+
+Additional information:
+1. {statement}
+2. ...

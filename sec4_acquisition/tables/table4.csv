@@ -1,0 +1,7 @@
+benchmark,call,GPT-4o,GPT-5.5,Sonnet 5,DeepSeek,questions
+BIRD,Lookup,98.4,0.2,0.4,19.0,854
+BIRD,Clarification,0.2,0.0,0.0,0.0,854
+BEAVER,Lookup,100.0,20.8,3.8,77.4,53
+BEAVER,Clarification,7.5,0.0,0.0,0.0,53
+Spider,Lookup,100.0,7.1,4.5,47.3,112
+Spider,Clarification,5.4,0.0,0.0,0.0,112

@@ -1,0 +1,34 @@
+=== Paper condition ===
+Target list (Table 5)
+
+=== Lines added to the first turn, relative to Default (bird:0, recorded run) ===
+Investigation phase: at least 2 PROBE, DESCRIBE or ASK actions are required before a candidate or answer can be submitted (0 done).
+Open points for this question (not settled by the input):
+(none identified)
+Use the available actions to check the points on this list that you need to settle before writing the query. The number of actions is limited, so decide which points to check first. You do not have to check every point.
+
+=== Lines removed from the first turn during the investigation phase ===
+ANSWER followed by the complete SQL text (for example: ANSWER SELECT ...), or ANSWER {"candidate_id":"c1"}: submit the final answer. Write the SQL itself after the action name; do not write a placeholder or wrap it in tags.
+CANDIDATE {"sql":"...","parent_candidate_ids":[],"operation":"generate"}: register a complete answer WITHOUT executing it. Use operation revise/combine with actual parent IDs when applicable.
+EXECUTE followed by a candidate ID (for example: EXECUTE c1): execute a previously registered candidate; each statement costs one action.
+CHECK {"candidate_id":"c1","sql":"..."}: check a candidate property; each statement costs one action.
+
+=== Rejection text when a candidate, answer, EXECUTE or CHECK comes too early (recorded) ===
+investigation phase: at least 2 PROBE, DESCRIBE or ASK actions are required before CANDIDATE or ANSWER (N done)
+
+=== Templates in the code (study_v3; PROBE/ASK is replaced by the counted tools) ===
+Investigation phase: at least {k} PROBE/ASK actions are required before a candidate or answer can be submitted ({done} done).
+investigation phase: at least {k} PROBE/ASK actions are required before CANDIDATE or ANSWER ({done} done)
+investigation phase: at least {k} {tools} actions are required before EXECUTE or CHECK ({done} done)
+
+=== Example block with listed decisions (bird:289, recorded run) ===
+Open points for this question (not settled by the input):
+1. In what form should the carcinogenicity indicator be returned?
+Use the available actions to check the points on this list that you need to settle before writing the query. The number of actions is limited, so decide which points to check first. You do not have to check every point.
+
+=== Template in the code (study_v3.render_guidance_block) ===
+Open points for this question (not settled by the input):
+1. {decision question}
+2. ...
+(or (none identified) when the list is empty)
+Use the available actions to check the points on this list that you need to settle before writing the query. The number of actions is limited, so decide which points to check first. You do not have to check every point.

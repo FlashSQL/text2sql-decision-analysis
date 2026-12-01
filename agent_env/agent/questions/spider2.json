@@ -1,0 +1,915 @@
+{
+ "benchmark": "spider2",
+ "neutral_reply": "I'm not sure. Please use the usual convention.",
+ "items": {
+  "spider2:bq001": {
+   "db_id": "ga360",
+   "backend": "bigquery",
+   "question": "For each visitor who made at least one transaction in February 2017, how many days elapsed between the date of their first visit in February and the date of their first transaction in February, and on what type of device did they make that first transaction?",
+   "allowed_table_prefixes": [
+    "bigquery-public-data.google_analytics_sample"
+   ]
+  },
+  "spider2:bq008": {
+   "db_id": "ga360",
+   "backend": "bigquery",
+   "question": "In January 2017, among visitors whose campaign name contains 'Data Share' and who accessed any page starting with '/home', which page did they most commonly visit next, and what is the maximum time (in seconds) they spent on the '/home' page before moving on?",
+   "allowed_table_prefixes": [
+    "bigquery-public-data.google_analytics_sample"
+   ]
+  },
+  "spider2:bq010": {
+   "db_id": "ga360",
+   "backend": "bigquery",
+   "question": "Find the top-selling product among customers who bought 'Youtube Men’s Vintage Henley' in July 2017, excluding itself.",
+   "allowed_table_prefixes": [
+    "bigquery-public-data.google_analytics_sample"
+   ]
+  },
+  "spider2:bq011": {
+   "db_id": "ga4",
+   "backend": "bigquery",
+   "question": "How many distinct pseudo users had positive engagement time  in the 7-day period ending on January 7, 2021 at 23:59:59, but had no positive engagement time in the 2-day period ending on the same date (January 7, 2021 at 23:59:59) ?",
+   "allowed_table_prefixes": [
+    "[event_params](https://support.google",
+    "[items](https://support.google",
+    "bigquery-public-data.ga4_obfuscated_sample_ecommerce"
+   ]
+  },
+  "spider2:bq018": {
+   "db_id": "covid19_open_data",
+   "backend": "bigquery",
+   "question": "Which day in March and April had the highest COVID-19 confirmed case growth rate in the United States? The format is MM-DD.",
+   "allowed_table_prefixes": [
+    "bigquery-public-data.covid19_open_data"
+   ]
+  },
+  "spider2:bq021": {
+   "db_id": "new_york",
+   "backend": "bigquery",
+   "question": "For the top 20 Citi Bike routes in 2016, which route is faster than yellow taxis and among those, which one has the longest average bike duration? Please provide the start station name of this route. The coordinates are rounded to three decimals.",
+   "allowed_table_prefixes": [
+    "bigquery-public-data.new_york"
+   ]
+  },
+  "spider2:bq022": {
+   "db_id": "chicago",
+   "backend": "bigquery",
+   "question": "Calculate the minimum and maximum trip duration in minutes (rounded to the nearest whole number), total number of trips, and average fare for each of six equal quantile groups based on trip duration, considering only trips between 0 and 60 minutes.",
+   "allowed_table_prefixes": [
+    "bigquery-public-data.chicago_taxi_trips"
+   ]
+  },
+  "spider2:bq025": {
+   "db_id": "census_bureau_international",
+   "backend": "bigquery",
+   "question": "Provide a list of the top 10 countries for the year 2020, ordered by the highest percentage of their population under 20 years old. For each country, include the total population under 20 years old, the total midyear population, and the percentage of the population that is under 20 years old.",
+   "allowed_table_prefixes": [
+    "bigquery-public-data.census_bureau_international"
+   ]
+  },
+  "spider2:bq034": {
+   "db_id": "ghcn_d",
+   "backend": "bigquery",
+   "question": "I want to know the IDs, names of weather stations within a 50 km straight-line distance from the center of Chicago (41.8319°N, 87.6847°W)",
+   "allowed_table_prefixes": [
+    "bigquery-public-data.ghcn_d"
+   ]
+  },
+  "spider2:bq035": {
+   "db_id": "san_francisco",
+   "backend": "bigquery",
+   "question": "What is the total distance traveled by each bike in the San Francisco Bikeshare program, measured in meters? Use data from bikeshare trips and stations to calculate this.",
+   "allowed_table_prefixes": [
+    "bigquery-public-data.san_francisco"
+   ]
+  },
+  "spider2:bq042": {
+   "db_id": "noaa_data",
+   "backend": "bigquery",
+   "question": "Can you help me retrieve the average temperature, average wind speed, and precipitation for LaGuardia Airport in NYC on June 12 for each year from 2011 through 2020, specifically using the station ID 725030?",
+   "allowed_table_prefixes": [
+    "bigquery-public-data.noaa_gsod"
+   ]
+  },
+  "spider2:bq049": {
+   "db_id": "iowa_liquor_sales_plus",
+   "backend": "bigquery",
+   "question": "Please show the monthly per capita Bourbon Whiskey sales during 2022 in Dubuque County for the zip code that ranks third in total Bourbon Whiskey sales, using only the population aged 21 and older.",
+   "allowed_table_prefixes": [
+    "bigquery-public-data.census_bureau_usa",
+    "bigquery-public-data.iowa_liquor_sales"
+   ]
+  },
+  "spider2:bq053": {
+   "db_id": "new_york",
+   "backend": "bigquery",
+   "question": "Calculate the change in the number of living trees of each fall color in New York City from 1995 to 2015 by computing, for each tree species, the difference between the number of trees not marked as dead in 1995 and the number of trees alive in 2015, matching species by the uppercase form of their scientific names from the tree_species table. Then, group the species by their fall color and sum these differences to determine the total change in the number of trees for each fall color.",
+   "allowed_table_prefixes": [
+    "bigquery-public-data.new_york"
+   ]
+  },
+  "spider2:bq059": {
+   "db_id": "san_francisco_plus",
+   "backend": "bigquery",
+   "question": "What is the highest average speed (rounded to 1 decimal, in metric m/s) for bike trips in Berkeley with trip distance greater than 1000 meters?",
+   "allowed_table_prefixes": [
+    "bigquery-public-data.san_francisco_bikeshare"
+   ]
+  },
+  "spider2:bq060": {
+   "db_id": "census_bureau_international",
+   "backend": "bigquery",
+   "question": "Which top 3 countries had the highest net migration in 2017 among those with an area greater than 500 square kilometers? And what are their migration rates?",
+   "allowed_table_prefixes": [
+    "bigquery-public-data.census_bureau_international"
+   ]
+  },
+  "spider2:bq061": {
+   "db_id": "census_bureau_acs_1",
+   "backend": "bigquery",
+   "question": "Which census tract has witnessed the largest increase in median income between 2015 and 2018 in California? Tell me the tract code.",
+   "allowed_table_prefixes": [
+    "bigquery-public-data.census_bureau_acs",
+    "bigquery-public-data.geo_census_tracts"
+   ]
+  },
+  "spider2:bq064": {
+   "db_id": "census_bureau_acs_1",
+   "backend": "bigquery",
+   "question": "Using the 2017 U.S. Census Tract data from the BigQuery public datasets, you need to proportionally allocate each tract's population and income to the zip codes based on the overlapping area between their geographic boundaries. Then, filter the results to include only those zip codes located within a 5-mile radius of a specific point in Washington State, with coordinates at latitude 47.685833°N and longitude -122.191667°W. Finally, calculate the total population and the average individual income for each zip code (rounded to one decimal place) and sort the results by the average individual income in descending order.",
+   "allowed_table_prefixes": [
+    "bigquery-public-data.census_bureau_acs",
+    "bigquery-public-data.geo_census_tracts",
+    "bigquery-public-data.geo_us_boundaries"
+   ]
+  },
+  "spider2:bq074": {
+   "db_id": "sdoh",
+   "backend": "bigquery",
+   "question": "Count the number of counties that experienced an increase in unemployment from 2015 to 2018, using 5-year ACS data, and a decrease in dual-eligible enrollee counts between December 1, 2015, and December 1, 2018.",
+   "allowed_table_prefixes": [
+    "bigquery-public-data.census_bureau_acs",
+    "bigquery-public-data.sdoh_cms_dual_eligible_enrollment"
+   ]
+  },
+  "spider2:bq076": {
+   "db_id": "chicago",
+   "backend": "bigquery",
+   "question": "What is the highest number of motor vehicle theft incidents that occurred in any single month during 2016?",
+   "allowed_table_prefixes": [
+    "bigquery-public-data.chicago_crime"
+   ]
+  },
+  "spider2:bq077": {
+   "db_id": "chicago",
+   "backend": "bigquery",
+   "question": "For each year from 2010 to 2016, what is the highest number of motor thefts in one month?",
+   "allowed_table_prefixes": [
+    "bigquery-public-data.chicago_crime"
+   ]
+  },
+  "spider2:bq081": {
+   "db_id": "san_francisco_plus",
+   "backend": "bigquery",
+   "question": "Find the latest ride data for each region between 2014 and 2017. I want to know the name of each region, the trip ID of this ride, the ride duration, the start time, the starting station, and the gender of the rider.",
+   "allowed_table_prefixes": [
+    "bigquery-public-data.san_francisco_bikeshare"
+   ]
+  },
+  "spider2:bq085": {
+   "db_id": "covid19_jhu_world_bank",
+   "backend": "bigquery",
+   "question": "Could you provide, for the United States, France, China, Italy, Spain, Germany, and Iran, the total number of confirmed COVID-19 cases as of April 20, 2020, along with the number of cases per 100,000 people based on their total 2020 populations calculated by summing all relevant population entries from the World Bank data",
+   "allowed_table_prefixes": [
+    "bigquery-public-data.covid19_jhu_csse",
+    "bigquery-public-data.world_bank_wdi"
+   ]
+  },
+  "spider2:bq086": {
+   "db_id": "covid19_open_world_bank",
+   "backend": "bigquery",
+   "question": "You need to calculate the percentage of each country's population that had been confirmed with COVID-19 by June 30, 2020. The population data for 2018 can be found in the World Bank dataset, and the cumulative COVID-19 confirmed cases data is available in the COVID-19 Open Data dataset. Calculate the percentage of each country's population, that was cumulatively confirmed to have COVID-19",
+   "allowed_table_prefixes": [
+    "bigquery-public-data.covid19_open_data",
+    "bigquery-public-data.world_bank_global_population"
+   ]
+  },
+  "spider2:bq087": {
+   "db_id": "covid19_symptom_search",
+   "backend": "bigquery",
+   "question": "Please calculate the overall percentage change in the average weekly search frequency for the symptom 'Anosmia' across the five New York City counties—Bronx County, Queens County, Kings County, New York County, and Richmond County—by comparing the combined data from January 1, 2019, through December 31, 2019, with the combined data from January 1, 2020, through December 31, 2020.",
+   "allowed_table_prefixes": [
+    "bigquery-public-data.covid19_symptom_search"
+   ]
+  },
+  "spider2:bq088": {
+   "db_id": "covid19_symptom_search",
+   "backend": "bigquery",
+   "question": "Please calculate the average levels of anxiety and depression symptoms from the weekly country data for the United States during the periods from January 1, 2019, to January 1, 2020, and from January 1, 2020, to January 1, 2021. Then, compute the percentage increase in these average symptom levels from the 2019 period to the 2020 period.",
+   "allowed_table_prefixes": [
+    "bigquery-public-data.covid19_symptom_search"
+   ]
+  },
+  "spider2:bq089": {
+   "db_id": "covid19_usa",
+   "backend": "bigquery",
+   "question": "Given the latest population estimates from the 2018 five-year American Community Survey, what is the number of vaccine sites per 1000 people for counties in California?",
+   "allowed_table_prefixes": [
+    "bigquery-public-data.census_bureau_acs",
+    "bigquery-public-data.covid19_vaccination_access"
+   ]
+  },
+  "spider2:bq097": {
+   "db_id": "sdoh",
+   "backend": "bigquery",
+   "question": "What is the increasing amount of the average earnings per job between the years 2012 and 2017 for each geographic region in Massachusetts (indicated by \"MA\" at the end of GeoName)?",
+   "allowed_table_prefixes": [
+    "bigquery-public-data.sdoh_bea_cainc30"
+   ]
+  },
+  "spider2:bq102": {
+   "db_id": "gnomAD",
+   "backend": "bigquery",
+   "question": "Identify which start positions are associated with missense variants in the BRCA1 gene on chromosome 17, where the reference base is 'C' and the alternate base is 'T'. Using data from the gnomAD v2.1.1 version.",
+   "allowed_table_prefixes": [
+    "bigquery-public-data.gnomAD"
+   ]
+  },
+  "spider2:bq103": {
+   "db_id": "gnomAD",
+   "backend": "bigquery",
+   "question": "Generate summary statistics on genetic variants in the region between positions 55039447 and 55064852 on chromosome 1. This includes the number of variants, the total allele count, the total number of alleles, and distinct gene symbols (using Variant Effect Predictor, VEP, for gene annotation). Additionally, compute the density of mutations by dividing the length of the region by the number of variants.  Using data from the gnomAD v3 version.",
+   "allowed_table_prefixes": [
+    "bigquery-public-data.gnomAD"
+   ]
+  },
+  "spider2:bq109": {
+   "db_id": "open_targets_genetics_1",
+   "backend": "bigquery",
+   "question": "Find the average, variance, max-min difference, and the QTL source(right study) of the maximum log2(h4/h3) for data where right gene id is \"ENSG00000169174\", h4 > 0.8, h3 < 0.02, reported trait includes \"lesterol levels\", right biological feature is \"IPSC\", and the variant is '1_55029009_C_T'.",
+   "allowed_table_prefixes": [
+    "open-targets-genetics.genetics"
+   ]
+  },
+  "spider2:bq113": {
+   "db_id": "bls",
+   "backend": "bigquery",
+   "question": "Which county in Utah experienced the greatest percentage increase in construction employment from 2000 to 2018, calculated by averaging the employment levels during the third month of each quarter in those years? What is the corresponding percentage increase?",
+   "allowed_table_prefixes": [
+    "bigquery-public-data.bls_qcew",
+    "bigquery-public-data.geo_us_boundaries"
+   ]
+  },
+  "spider2:bq114": {
+   "db_id": "openaq",
+   "backend": "bigquery",
+   "question": "Which three cities have the largest difference between their 1990 EPA PM2.5 measurements (using units_of_measure = 'Micrograms/cubic meter (LC)' and parameter_name = 'Acceptable PM2.5 AQI & Speciation Mass') and their 2020 OpenAQ PM2.5 measurements (where pollutant = 'pm25' based on the year extracted from the timestamp), with both datasets matched by latitude and longitude rounded to two decimals, and the difference ordered from greatest to least?",
+   "allowed_table_prefixes": [
+    "bigquery-public-data.epa_historical_air_quality",
+    "bigquery-public-data.openaq"
+   ]
+  },
+  "spider2:bq115": {
+   "db_id": "census_bureau_international",
+   "backend": "bigquery",
+   "question": "Which country has the highest percentage of population under the age of 25 in 2017?",
+   "allowed_table_prefixes": [
+    "bigquery-public-data.census_bureau_international"
+   ]
+  },
+  "spider2:bq123": {
+   "db_id": "stackoverflow",
+   "backend": "bigquery",
+   "question": "You need to determine which day of the week has the third highest percentage of questions on Stack Overflow that receive an answer within an hour. To do this, use the question creation date from the posts_questions table and the earliest answer creation date from the posts_answers table. Once you’ve calculated the percentage of questions that get answered within an hour for each day, identify the day with the third highest percentage and report that percentage.",
+   "allowed_table_prefixes": [
+    "bigquery-public-data.stackoverflow"
+   ]
+  },
+  "spider2:bq124": {
+   "db_id": "fhir_synthea",
+   "backend": "bigquery",
+   "question": "Among all patients, how many individuals remain alive (i.e., with no recorded deceased.dateTime), have a diagnosis of either Diabetes or Hypertension, and are prescribed at least seven distinct active medications?",
+   "allowed_table_prefixes": [
+    "bigquery-public-data.fhir_synthea"
+   ]
+  },
+  "spider2:bq126": {
+   "db_id": "the_met",
+   "backend": "bigquery",
+   "question": "What are the titles, artist names, mediums, and original image URLs of objects with 'Photograph' in their names from the 'Photographs' department, created not by an unknown artist, with an object end date of 1839 or earlier?",
+   "allowed_table_prefixes": [
+    "bigquery-public-data.the_met"
+   ]
+  },
+  "spider2:bq130": {
+   "db_id": "covid19_nyt",
+   "backend": "bigquery",
+   "question": "Analyze daily new COVID-19 case counts from March to May 2020, identifying the top five states by daily increases. Please compile a ranking based on how often each state appears in these daily top fives. Then, examine the state that ranks fourth overall and identify its top five counties based on their frequency of appearing in the daily top five new case counts.",
+   "allowed_table_prefixes": [
+    "bigquery-public-data.covid19_nyt"
+   ]
+  },
+  "spider2:bq161": {
+   "db_id": "pancancer_atlas_2",
+   "backend": "bigquery",
+   "question": "Calculate the net difference between the number of pancreatic adenocarcinoma (PAAD) patients in TCGA's dataset who are confirmed to have mutations in both KRAS and TP53 genes, and those without mutations in either gene. Utilize patient clinical and follow-up data alongside genomic mutation details from TCGA’s cancer genomics database, focusing specifically on PAAD studies where the mutations have passed quality filters.",
+   "allowed_table_prefixes": [
+    "isb-cgc-bq.pancancer_atlas"
+   ]
+  },
+  "spider2:bq172": {
+   "db_id": "cms_data",
+   "backend": "bigquery",
+   "question": "For the drug with the highest total number of prescriptions in New York State during 2014, could you list the top five states with the highest total claim counts for this drug? Please also include their total claim counts and total drug costs.",
+   "allowed_table_prefixes": [
+    "bigquery-public-data.cms_medicare"
+   ]
+  },
+  "spider2:bq198": {
+   "db_id": "ncaa_basketball",
+   "backend": "bigquery",
+   "question": "List the top 5 universities with the most seasons where they achieved the maximum wins in their respective NCAA basketball seasons between 1900-2000, showing each team's total number of such peak-performance seasons, while excluding entries with missing team names.",
+   "allowed_table_prefixes": [
+    "bigquery-public-data.ncaa_basketball"
+   ]
+  },
+  "spider2:bq199": {
+   "db_id": "iowa_liquor_sales",
+   "backend": "bigquery",
+   "question": "Identify the top 10 liquor categories in Iowa in 2021 by calculating, for each category, the average of the per-liter retail prices across all sales transactions in that category during 2021. For these top categories, provide their average per-liter retail prices calculated in the same manner for the years 2019, 2020, and 2021.",
+   "allowed_table_prefixes": [
+    "bigquery-public-data.iowa_liquor_sales"
+   ]
+  },
+  "spider2:bq204": {
+   "db_id": "eclipse_megamovie",
+   "backend": "bigquery",
+   "question": "Find the user with the highest total clicks across all records from all available photo collections.",
+   "allowed_table_prefixes": [
+    "bigquery-public-data.eclipse_megamovie"
+   ]
+  },
+  "spider2:bq227": {
+   "db_id": "london",
+   "backend": "bigquery",
+   "question": "Could you provide the annual percentage shares, rounded to two decimal places, of the top 5 minor crime categories from 2008 in London's total crimes, with each year displayed in one row?",
+   "allowed_table_prefixes": [
+    "bigquery-public-data.london_crime"
+   ]
+  },
+  "spider2:bq228": {
+   "db_id": "london",
+   "backend": "bigquery",
+   "question": "Please provide a list of the top three major crime categories in the borough of Barking and Dagenham, along with the number of incidents in each category.",
+   "allowed_table_prefixes": [
+    "bigquery-public-data.london_crime"
+   ]
+  },
+  "spider2:bq232": {
+   "db_id": "london",
+   "backend": "bigquery",
+   "question": "Could you provide the total number of 'Other Theft' incidents within the 'Theft and Handling' category for each year in the Westminster borough?",
+   "allowed_table_prefixes": [
+    "bigquery-public-data.london_crime"
+   ]
+  },
+  "spider2:bq234": {
+   "db_id": "cms_data",
+   "backend": "bigquery",
+   "question": "What is the most prescribed medication in each state in 2014?",
+   "allowed_table_prefixes": [
+    "bigquery-public-data.cms_medicare"
+   ]
+  },
+  "spider2:bq235": {
+   "db_id": "cms_data",
+   "backend": "bigquery",
+   "question": "Can you tell me which healthcare provider incurs the highest combined average costs for both outpatient and inpatient services in 2014?",
+   "allowed_table_prefixes": [
+    "bigquery-public-data.cms_medicare"
+   ]
+  },
+  "spider2:bq268": {
+   "db_id": "ga360",
+   "backend": "bigquery",
+   "question": "Identify the longest number of days between the first visit and the last recorded event (either the last visit or the first transaction) for a user, where the last recorded event is associated with a mobile device. The last recorded event could either be the last visit or the first transaction, and you should focus on users whose last recorded event occurred on a mobile device.",
+   "allowed_table_prefixes": [
+    "bigquery-public-data.google_analytics_sample"
+   ]
+  },
+  "spider2:bq269": {
+   "db_id": "ga360",
+   "backend": "bigquery",
+   "question": "Between June 1, 2017, and July 31, 2017, consider only sessions that have non-null pageviews. Classify each session as ‘purchase’ if it has at least one transaction, or ‘non_purchase’ otherwise. For each month, sum each visitor’s total pageviews under each classification, then compute the average pageviews per visitor for both purchase and non-purchase groups in each month, and present the results side by side.",
+   "allowed_table_prefixes": [
+    "bigquery-public-data.google_analytics_sample"
+   ]
+  },
+  "spider2:bq270": {
+   "db_id": "ga360",
+   "backend": "bigquery",
+   "question": "What were the monthly add-to-cart and purchase conversion rates, calculated as a percentage of pageviews on product details, from January to March 2017?",
+   "allowed_table_prefixes": [
+    "bigquery-public-data.google_analytics_sample"
+   ]
+  },
+  "spider2:bq275": {
+   "db_id": "ga360",
+   "backend": "bigquery",
+   "question": "Which visitor IDs belong to users whose first transaction occurred on a device explicitly labeled as 'mobile' on a later date than their first visit?",
+   "allowed_table_prefixes": [
+    "bigquery-public-data.google_analytics_sample"
+   ]
+  },
+  "spider2:bq279": {
+   "db_id": "austin",
+   "backend": "bigquery",
+   "question": "Can you provide the number of distinct active and closed bike share stations for each year 2013 and 2014?",
+   "allowed_table_prefixes": [
+    "bigquery-public-data.austin_bikeshare"
+   ]
+  },
+  "spider2:bq280": {
+   "db_id": "stackoverflow",
+   "backend": "bigquery",
+   "question": "Please provide the display name of the user who has answered the most questions on Stack Overflow, considering only users with a reputation greater than 10.",
+   "allowed_table_prefixes": [
+    "bigquery-public-data.stackoverflow"
+   ]
+  },
+  "spider2:bq281": {
+   "db_id": "austin",
+   "backend": "bigquery",
+   "question": "What is the highest number of electric bike rides lasting more than 10 minutes taken by subscribers with 'Student Membership' in a single day, excluding rides starting or ending at 'Mobile Station' or 'Repair Shop'?",
+   "allowed_table_prefixes": [
+    "bigquery-public-data.austin_bikeshare"
+   ]
+  },
+  "spider2:bq282": {
+   "db_id": "austin",
+   "backend": "bigquery",
+   "question": "Can you tell me the numeric value of the active council district in Austin which has the highest number of bike trips that start and end within the same district, but not at the same station?",
+   "allowed_table_prefixes": [
+    "bigquery-public-data.austin_bikeshare"
+   ]
+  },
+  "spider2:bq284": {
+   "db_id": "bbc",
+   "backend": "bigquery",
+   "question": "Can you provide a breakdown of the total number of articles into different categories and the percentage of those articles that mention \"education\" within each category from the BBC News?",
+   "allowed_table_prefixes": [
+    "bigquery-public-data.bbc_news"
+   ]
+  },
+  "spider2:bq285": {
+   "db_id": "fda",
+   "backend": "bigquery",
+   "question": "Could you provide me with the zip code of the location that has the highest number of bank institutions in Florida?",
+   "allowed_table_prefixes": [
+    "bigquery-public-data.census_utility",
+    "bigquery-public-data.fdic_banks",
+    "bigquery-public-data.geo_us_boundaries"
+   ]
+  },
+  "spider2:bq286": {
+   "db_id": "usa_names",
+   "backend": "bigquery",
+   "question": "Can you tell me the name of the most popular female baby in Wyoming for the year 2021, based on the proportion of female babies given that name compared to the total number of female babies given the same name across all states?",
+   "allowed_table_prefixes": [
+    "bigquery-public-data.usa_names"
+   ]
+  },
+  "spider2:bq290": {
+   "db_id": "noaa_data",
+   "backend": "bigquery",
+   "question": "Can you calculate the difference in maximum temperature, minimum temperature, and average temperature between US and UK weather stations for each day in October 2023, using the date field, and excluding records with missing or invalid temperature values?",
+   "allowed_table_prefixes": [
+    "bigquery-public-data.noaa_gsod"
+   ]
+  },
+  "spider2:bq300": {
+   "db_id": "stackoverflow",
+   "backend": "bigquery",
+   "question": "What is the highest number of answers received for a single Python 2 specific question on Stack Overflow, excluding any discussions that involve Python 3?",
+   "allowed_table_prefixes": [
+    "bigquery-public-data.stackoverflow"
+   ]
+  },
+  "spider2:bq301": {
+   "db_id": "stackoverflow",
+   "backend": "bigquery",
+   "question": "Retrieve details of accepted answers to Stack Overflow questions posted in January 2016 that have tags including \"javascript\" and at least one of \"xss\", \"cross-site\", \"exploit\", or \"cybersecurity\"; the answers themselves must also have been posted in January 2016. For each accepted answer, include the answer's ID, the answerer's reputation, score, and comment count, along with the associated question's tags, score, answer count, the asker's reputation, view count, and comment count.",
+   "allowed_table_prefixes": [
+    "bigquery-public-data.stackoverflow"
+   ]
+  },
+  "spider2:bq302": {
+   "db_id": "stackoverflow",
+   "backend": "bigquery",
+   "question": "What is the monthly proportion of Stack Overflow questions tagged with 'python' in the year 2022?",
+   "allowed_table_prefixes": [
+    "bigquery-public-data.stackoverflow"
+   ]
+  },
+  "spider2:bq303": {
+   "db_id": "stackoverflow",
+   "backend": "bigquery",
+   "question": "From July 1, 2019 through December 31, 2019, for all users with IDs between 16712208 and 18712208 on Stack Overflow, retrieve the user ID and the tags of the relevant question for each of their contributions, including comments on both questions and answers, any answers they posted, and any questions they authored, making sure to correctly associate the comment or answer with its parent question’s tags.",
+   "allowed_table_prefixes": [
+    "bigquery-public-data.stackoverflow"
+   ]
+  },
+  "spider2:bq309": {
+   "db_id": "stackoverflow",
+   "backend": "bigquery",
+   "question": "Retrieve the top 10 longest questions on Stack Overflow, measured by the length of their body text, where each question either has an accepted answer or has no accepted answer but has at least one answer with a score-to-view ratio exceeding 0.01. For each of these questions, include the reputation of the user who asked the question, the user's net votes (calculated as their total up_votes minus down_votes), and the total number of badges the user has earned.",
+   "allowed_table_prefixes": [
+    "bigquery-public-data.stackoverflow"
+   ]
+  },
+  "spider2:bq310": {
+   "db_id": "stackoverflow",
+   "backend": "bigquery",
+   "question": "What is the title of the most viewed \"how\" question related to Android development on StackOverflow, across specified tags such as 'android-layout', 'android-activity', 'android-intent', and others",
+   "allowed_table_prefixes": [
+    "bigquery-public-data.stackoverflow"
+   ]
+  },
+  "spider2:bq327": {
+   "db_id": "world_bank",
+   "backend": "bigquery",
+   "question": "How many debt indicators for Russia have a value of 0, excluding NULL values?",
+   "allowed_table_prefixes": [
+    "bigquery-public-data.world_bank_intl_debt"
+   ]
+  },
+  "spider2:bq328": {
+   "db_id": "world_bank",
+   "backend": "bigquery",
+   "question": "Which region has the highest median GDP (constant 2015 US$) value?",
+   "allowed_table_prefixes": [
+    "bigquery-public-data.world_bank_wdi"
+   ]
+  },
+  "spider2:bq338": {
+   "db_id": "census_bureau_acs_1",
+   "backend": "bigquery",
+   "question": "Can you find the census tracts in the 36047 area that are among the top 20 for the largest percentage increases in population from 2011 to 2018, are also among the top 20 for the largest absolute increases in median income during the same period, and had over 1,000 residents in each of those years?",
+   "allowed_table_prefixes": [
+    "bigquery-public-data.census_bureau_acs"
+   ]
+  },
+  "spider2:bq339": {
+   "db_id": "san_francisco_plus",
+   "backend": "bigquery",
+   "question": "Which month in 2017 had the largest absolute difference between cumulative bike usage minutes for customers and subscribers?\tWhich month (in number) in 2017 had the largest absolute difference between cumulative bike usage minutes (in thousands) for customers and subscribers, based on the trip end dates in the San Francisco bikeshare data?",
+   "allowed_table_prefixes": [
+    "bigquery-public-data.san_francisco_bikeshare"
+   ]
+  },
+  "spider2:bq352": {
+   "db_id": "sdoh",
+   "backend": "bigquery",
+   "question": "Please list the average number of prenatal weeks in 2018 for counties in Wisconsin where more than 5% of the employed population had commutes of 45-59 minutes in 2017.",
+   "allowed_table_prefixes": [
+    "bigquery-public-data.census_bureau_acs",
+    "bigquery-public-data.sdoh_cdc_wonder_natality"
+   ]
+  },
+  "spider2:bq354": {
+   "db_id": "cms_data",
+   "backend": "bigquery",
+   "question": "Could you provide the percentage of participants for standard acne, atopic dermatitis, psoriasis, and vitiligo as defined by the International Classification of Diseases 10-CM (ICD-10-CM), including their subcategories? Please include all related concepts mapped to the standard ICD-10-CM codes (L70 for acne, L20 for atopic dermatitis, L40 for psoriasis, and L80 for vitiligo) by utilizing concept relationships, including descendant concepts. The percentage should be calculated based on the total number of participants, considering only the standard concepts and their related descendants.",
+   "allowed_table_prefixes": [
+    "bigquery-public-data.cms_synthetic_patient_data_omop"
+   ]
+  },
+  "spider2:bq355": {
+   "db_id": "cms_data",
+   "backend": "bigquery",
+   "question": "Please tell me the percentage of participants not using quinapril and related medications(Quinapril RxCUI: 35208).",
+   "allowed_table_prefixes": [
+    "bigquery-public-data.cms_synthetic_patient_data_omop"
+   ]
+  },
+  "spider2:bq357": {
+   "db_id": "noaa_data",
+   "backend": "bigquery",
+   "question": "What are the latitude and longitude coordinates and dates between 2005 and 2015 with the top 5 highest daily average wind speeds, excluding records with missing wind speed values? Using data from tables start with prefix \"icoads_core\".",
+   "allowed_table_prefixes": [
+    "bigquery-public-data.noaa_icoads"
+   ]
+  },
+  "spider2:bq360": {
+   "db_id": "nppes",
+   "backend": "bigquery",
+   "question": "Among healthcare providers whose practice location is in Mountain View, CA, and who have a specified specialization in the field healthcare provider taxonomy, identify the top 10 most common specializations based on the count of distinct NPIs. Then determine which of those top 10 has a count of distinct NPIs closest to the average count across those 10 specializations.",
+   "allowed_table_prefixes": [
+    "bigquery-public-data.nppes"
+   ]
+  },
+  "spider2:bq362": {
+   "db_id": "chicago",
+   "backend": "bigquery",
+   "question": "Which three companies had the largest increase in trip numbers between two consecutive months in 2018?",
+   "allowed_table_prefixes": [
+    "bigquery-public-data.chicago_taxi_trips"
+   ]
+  },
+  "spider2:bq363": {
+   "db_id": "chicago",
+   "backend": "bigquery",
+   "question": "Calculate the total number of trips and average fare (formatted to two decimal places) for ten equal-sized quantile groups. Create ten quantile groups by partitioning the trip duration dimension (from 1-50 minutes) into equal sets. Each group should represent a similar number of distinct minute values. Display each group's time range formatted as \"XXm to XXm\" (where the numbers are zero-padded to two digits), the total trips count, and the average fare. The time ranges should represent the minimum and maximum duration values within each quantile. Sort the results chronologically by time range. Use NTILE(10) to create the quantiles from the ordered trip durations.",
+   "allowed_table_prefixes": [
+    "bigquery-public-data.chicago_taxi_trips"
+   ]
+  },
+  "spider2:bq366": {
+   "db_id": "the_met",
+   "backend": "bigquery",
+   "question": "What are the top three most frequently associated labels with artworks from each historical period in The Met's collection, only considering labels linked to 500 or more artworks? Provide me with the period, label, and the associated count.",
+   "allowed_table_prefixes": [
+    "bigquery-public-data.the_met"
+   ]
+  },
+  "spider2:bq376": {
+   "db_id": "san_francisco_plus",
+   "backend": "bigquery",
+   "question": "For each neighborhood in San Francisco where at least one bike share station and at least one crime incident are located, provide the neighborhood name along with the total count of bike share stations and the total number of crime incidents in that neighborhood.",
+   "allowed_table_prefixes": [
+    "bigquery-public-data.san_francisco",
+    "bigquery-public-data.san_francisco_neighborhoods"
+   ]
+  },
+  "spider2:bq383": {
+   "db_id": "ghcn_d",
+   "backend": "bigquery",
+   "question": "Could you provide the highest recorded precipitation, minimum temperature, and maximum temperature from the last 15 days of each year from 2013 to 2016 at weather station USW00094846? Ensure each value represents the peak measurement for that period, with precipitation in millimeters and temperatures in degrees Celsius, using only validated data (non-null values and no quality flags)",
+   "allowed_table_prefixes": [
+    "bigquery-public-data.ghcn_d"
+   ]
+  },
+  "spider2:bq389": {
+   "db_id": "epa_historical_air_quality",
+   "backend": "bigquery",
+   "question": "Please calculate the monthly average levels of PM10, PM2.5 FRM, PM2.5 non-FRM, volatile organic emissions, SO2 (scaled by a factor of 10), and Lead (scaled by a factor of 100) air pollutants in California for the year 2020.",
+   "allowed_table_prefixes": [
+    "bigquery-public-data.epa_historical_air_quality"
+   ]
+  },
+  "spider2:bq392": {
+   "db_id": "noaa_gsod",
+   "backend": "bigquery",
+   "question": "What are the top 3 dates in October 2009 with the highest average temperature for station number 723758, in the format YYYY-MM-DD?",
+   "allowed_table_prefixes": [
+    "bigquery-public-data.noaa_gsod"
+   ]
+  },
+  "spider2:bq394": {
+   "db_id": "noaa_data",
+   "backend": "bigquery",
+   "question": "What are the top 3 months between 2010 and 2014 with the smallest sum of absolute differences between the average air temperature, wet bulb temperature, dew point temperature, and sea surface temperature, including respective years and sum of differences? Please present the year and month in numerical format.",
+   "allowed_table_prefixes": [
+    "bigquery-public-data.noaa_icoads"
+   ]
+  },
+  "spider2:bq395": {
+   "db_id": "sdoh",
+   "backend": "bigquery",
+   "question": "Calculate the percentage change in the total number of unsheltered homeless people from 2015 to 2018 for each state by summing the counts over all Continuums of Care (CoCs) within each state. Then, determine the national average of these state percentage changes. Identify the five states whose percentage change is closest to this national average percentage change. Please provide the state abbreviations.",
+   "allowed_table_prefixes": [
+    "bigquery-public-data.sdoh_hud_pit_homelessness"
+   ]
+  },
+  "spider2:bq396": {
+   "db_id": "nhtsa_traffic_fatalities",
+   "backend": "bigquery",
+   "question": "Which top 3 states had the largest differences in the number of traffic accidents between rainy and clear weather during weekends in 2016? Please also provide the respective differences for each state.",
+   "allowed_table_prefixes": [
+    "bigquery-public-data.nhtsa_traffic_fatalities"
+   ]
+  },
+  "spider2:bq398": {
+   "db_id": "world_bank",
+   "backend": "bigquery",
+   "question": "What are the top three debt indicators for Russia based on the highest debt values?",
+   "allowed_table_prefixes": [
+    "bigquery-public-data.world_bank_intl_debt"
+   ]
+  },
+  "spider2:bq399": {
+   "db_id": "world_bank",
+   "backend": "bigquery",
+   "question": "Which high-income country had the highest average crude birth rate respectively in each region, and what are their corresponding average birth rate, during the 1980s?",
+   "allowed_table_prefixes": [
+    "bigquery-public-data.world_bank_wdi"
+   ]
+  },
+  "spider2:bq400": {
+   "db_id": "san_francisco_plus",
+   "backend": "bigquery",
+   "question": "For trips where 'Clay St & Drumm St' occurs before 'Sacramento St & Davis St' in the stop sequence (one direction only), what are the earliest departure times from 'Clay St & Drumm St' and the latest arrival times at 'Sacramento St & Davis St' in the format HH:MM:SS? Please provide the trip headsign for each route.",
+   "allowed_table_prefixes": [
+    "bigquery-public-data.san_francisco_transit_muni"
+   ]
+  },
+  "spider2:bq403": {
+   "db_id": "irs_990",
+   "backend": "bigquery",
+   "question": "Which three years in 2012-2017 have the smallest absolute difference between median revenue and median functional expenses for organizations filing IRS 990 forms? Please output three years and respective differences.",
+   "allowed_table_prefixes": [
+    "bigquery-public-data.irs_990"
+   ]
+  },
+  "spider2:bq413": {
+   "db_id": "dimensions_ai_covid19",
+   "backend": "bigquery",
+   "question": "Retrieve the venue titles of publications that have a `date_inserted` from the year 2021 onwards and are associated with a grid whose address city is 'Qianjiang'. For each publication, prioritize the venue title by selecting the journal title first if it exists; if not, then the proceedings title; if that's also unavailable, then the book title; and finally, if none of those are available, the book series title.",
+   "allowed_table_prefixes": [
+    "bigquery-public-data.dimensions_ai_covid19"
+   ]
+  },
+  "spider2:bq414": {
+   "db_id": "the_met",
+   "backend": "bigquery",
+   "question": "Retrieve the object id, title, and the formatted metadata date (as a string in 'YYYY-MM-DD' format) for objects in the \"The Libraries\" department where the cropConfidence is greater than 0.5, the object's title contains the word \"book\".",
+   "allowed_table_prefixes": [
+    "bigquery-public-data.the_met"
+   ]
+  },
+  "spider2:bq428": {
+   "db_id": "ncaa_basketball",
+   "backend": "bigquery",
+   "question": "For the top five team markets with the highest number of distinct players who scored at least 15 points during the second period of games between 2010 and 2018, provide details of each game they played in NCAA basketball historical tournament matches during the same period, as specified in the data model document.",
+   "allowed_table_prefixes": [
+    "bigquery-public-data.ncaa_basketball"
+   ]
+  },
+  "spider2:bq442": {
+   "db_id": "CYMBAL_INVESTMENTS",
+   "backend": "bigquery",
+   "question": "Please collect the information of the top 6 trade report with the highest closing prices. Refer to the document for all the information I want.",
+   "allowed_table_prefixes": [
+    "bigquery-public-data.cymbal_investments"
+   ]
+  },
+  "spider2:ga001": {
+   "db_id": "ga4",
+   "backend": "bigquery",
+   "question": "I want to know the preferences of customers who purchased the Google Navy Speckled Tee in December 2020. What other product was purchased with the highest total quantity alongside this item?",
+   "allowed_table_prefixes": [
+    "bigquery-public-data.ga4_obfuscated_sample_ecommerce"
+   ]
+  },
+  "spider2:ga002": {
+   "db_id": "ga4",
+   "backend": "bigquery",
+   "question": "Tell me the most purchased other products and their quantities by customers who bought the Google Red Speckled Tee each month for the three months starting from November 2020.",
+   "allowed_table_prefixes": [
+    "bigquery-public-data.ga4_obfuscated_sample_ecommerce"
+   ]
+  },
+  "spider2:ga003": {
+   "db_id": "firebase",
+   "backend": "bigquery",
+   "question": "I'm trying to evaluate which board types were most effective on September 15, 2018. Can you find out the average scores for each board type from the quick play mode completions on that day?",
+   "allowed_table_prefixes": [
+    "firebase-public-project.analytics_153293282"
+   ]
+  },
+  "spider2:ga004": {
+   "db_id": "ga4",
+   "backend": "bigquery",
+   "question": "Can you figure out the average difference in pageviews between users who bought something and those who didn’t in December 2020? Just label anyone who was involved in purchase events as a purchaser.",
+   "allowed_table_prefixes": [
+    "bigquery-public-data.ga4_obfuscated_sample_ecommerce"
+   ]
+  },
+  "spider2:ga010": {
+   "db_id": "ga4",
+   "backend": "bigquery",
+   "question": "Can you give me an overview of our website traffic for December 2020? I'm particularly interested in the channel with the fourth highest number of sessions.",
+   "allowed_table_prefixes": [
+    "^(.*(([^a-df-z]\\|^)shop\\|shopping)",
+    "^(.*cp",
+    "^(.*video",
+    "bigquery-public-data.ga4_obfuscated_sample_ecommerce"
+   ]
+  },
+  "spider2:ga017": {
+   "db_id": "ga4",
+   "backend": "bigquery",
+   "question": "How many distinct users viewed the most frequently visited page during January 2021?",
+   "allowed_table_prefixes": [
+    "bigquery-public-data.ga4_obfuscated_sample_ecommerce"
+   ]
+  },
+  "spider2:ga019": {
+   "db_id": "firebase",
+   "backend": "bigquery",
+   "question": "Could you determine what percentage of users either did not uninstall our app within seven days or never uninstalled it after installing during August and September 2018?",
+   "allowed_table_prefixes": [
+    "firebase-public-project.analytics_153293282"
+   ]
+  },
+  "spider2:ga021": {
+   "db_id": "firebase",
+   "backend": "bigquery",
+   "question": "What is the retention rate for users two weeks after their initial quickplay event, calculated separately for each quickplay event type, within the period from July 2, 2018, to July 16, 2018? Please focus on users who started a session (session_start) during this period.",
+   "allowed_table_prefixes": [
+    "firebase-public-project.analytics_153293282"
+   ]
+  },
+  "spider2:local004": {
+   "db_id": "E_commerce",
+   "backend": "sqlite",
+   "question": "Could you tell me the number of orders, average payment per order and customer lifespan in weeks of the 3 custumers with the highest average payment per order, where the lifespan is calculated by subtracting the earliest purchase date from the latest purchase date in days, dividing by seven, and if the result is less than seven days, setting it to 1.0?",
+   "sqlite_file": "E_commerce.sqlite"
+  },
+  "spider2:local008": {
+   "db_id": "Baseball",
+   "backend": "sqlite",
+   "question": "I would like to know the given names of baseball players who have achieved the highest value of games played, runs, hits, and home runs, with their corresponding score values.",
+   "sqlite_file": "Baseball.sqlite"
+  },
+  "spider2:local017": {
+   "db_id": "California_Traffic_Collision",
+   "backend": "sqlite",
+   "question": "In which year were the two most common causes of traffic accidents different from those in other years?",
+   "sqlite_file": "California_Traffic_Collision.sqlite"
+  },
+  "spider2:local019": {
+   "db_id": "WWE",
+   "backend": "sqlite",
+   "question": "For the NXT title that had the shortest match (excluding titles with \"title change\"), what were the names of the two wrestlers involved?",
+   "sqlite_file": "WWE.sqlite"
+  },
+  "spider2:local022": {
+   "db_id": "IPL",
+   "backend": "sqlite",
+   "question": "Retrieve the names of players who scored no less than 100 runs in a match while playing for the team that lost that match.",
+   "sqlite_file": "IPL.sqlite"
+  },
+  "spider2:local038": {
+   "db_id": "Pagila",
+   "backend": "sqlite",
+   "question": "Could you help me determine which actor starred most frequently in English-language children's category films that were rated either G or PG, had a running time of 120 minutes or less, and were released between 2000 and 2010? Please provide the actor's full name.",
+   "sqlite_file": "Pagila.sqlite"
+  },
+  "spider2:local039": {
+   "db_id": "Pagila",
+   "backend": "sqlite",
+   "question": "Please help me find the film category with the highest total rental hours in cities where the city's name either starts with \"A\" or contains a hyphen.",
+   "sqlite_file": "Pagila.sqlite"
+  },
+  "spider2:local058": {
+   "db_id": "education_business",
+   "backend": "sqlite",
+   "question": "Can you provide a list of hardware product segments along with their unique product counts for 2020 in the output, ordered by the highest percentage increase in unique fact sales products from 2020 to 2021?",
+   "sqlite_file": "education_business.sqlite"
+  },
+  "spider2:local065": {
+   "db_id": "modern_data",
+   "backend": "sqlite",
+   "question": "Calculate the total income from Meat Lovers pizzas priced at $12 and Vegetarian pizzas at $10. Include any extra toppings charged at $1 each. Ensure that canceled orders are filtered out. How much money has Pizza Runner earned in total?",
+   "sqlite_file": "modern_data.sqlite"
+  },
+  "spider2:local075": {
+   "db_id": "bank_sales_trading",
+   "backend": "sqlite",
+   "question": "Can you provide a breakdown of how many times each product was viewed, how many times they were added to the shopping cart, and how many times they were left in the cart without being purchased? Also, give me the count of actual purchases for each product. Ensure that products with a page id in (1, 2, 12, 13) are filtered out.",
+   "sqlite_file": "bank_sales_trading.sqlite"
+  },
+  "spider2:local078": {
+   "db_id": "bank_sales_trading",
+   "backend": "sqlite",
+   "question": "Identify the top 10 and bottom 10 interest categories based on their highest composition values across all months. For each category, display the time(MM-YYYY), interest name, and the composition value",
+   "sqlite_file": "bank_sales_trading.sqlite"
+  },
+  "spider2:local099": {
+   "db_id": "Db-IMDB",
+   "backend": "sqlite",
+   "question": "I need you to look into the actor collaborations and tell me how many actors have made more films with Yash Chopra than with any other director. This will help us understand his influence on the industry better.",
+   "sqlite_file": "Db-IMDB.sqlite"
+  },
+  "spider2:local163": {
+   "db_id": "education_business",
+   "backend": "sqlite",
+   "question": "Which university faculty members' salaries are closest to the average salary for their respective ranks? Please provide the ranks, first names, last names, and salaries.university",
+   "sqlite_file": "education_business.sqlite"
+  },
+  "spider2:local199": {
+   "db_id": "sqlite-sakila",
+   "backend": "sqlite",
+   "question": "Can you identify the year and month with the highest rental orders created by the store's staff for each store? Please list the store ID, the year, the month, and the total rentals for those dates.",
+   "sqlite_file": "sqlite-sakila.sqlite"
+  },
+  "spider2:local301": {
+   "db_id": "bank_sales_trading",
+   "backend": "sqlite",
+   "question": "For weekly-sales data, I need an analysis of our sales performance around mid-June for the years 2018, 2019, and 2020. Specifically, calculate the percentage change in sales between the four weeks leading up to June 15 and the four weeks following June 15 for each year.",
+   "sqlite_file": "bank_sales_trading.sqlite"
+  }
+ }
+}

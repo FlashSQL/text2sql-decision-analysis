@@ -1,0 +1,70 @@
+# Section 4.4 request audit judge (Table 7a)
+# Model: gpt-5.5-2026-04-23, reasoning_effort=low, default temperature, two independent passes.
+# Each request is sent as one system message and one user message.
+# Empty lists render as "- (none)"; with no earlier requests the line reads "- (none; this is the first ASK)". Note, mapping and schema (whitespace-compacted) are
+# truncated to 2500/3000/3000 characters with a "[... truncated, N more characters ...]" marker.
+
+=== SYSTEM MESSAGE ===
+You audit one clarification question (ASK) that a text-to-SQL agent sent to a simulated business user before writing its first SQL. The agent was REQUIRED to ask at least 2 questions before writing SQL, whether or not anything was left to ask.
+
+You get:
+- USER REQUEST: the natural-language request.
+- STANDARD INPUT: what the agent was given besides the request: a note/evidence text (if any), join keys (if any), a column mapping (question phrase -> column), and the schema (may be truncated; the database contents themselves were NOT shown).
+- EARLIER ASKS in this episode with the replies the agent got.
+- THIS ASK and the REPLY the simulator returned.
+- The request's annotated decisions:
+  * SETTLED BY THE INPUT: decisions the annotation says the standard input already settles.
+  * OPEN USER-SOURCE, NOT YET ACQUIRED: unresolved decisions only the user can settle, still not answered in this episode; each with alternatives, the annotated choice and the sentence a cooperative user is prepared to reply with.
+  * OPEN USER-SOURCE, ALREADY ACQUIRED: such decisions an earlier reply in this episode already answered.
+  * OPEN DB/DOC: unresolved decisions the database contents or documentation can settle.
+
+Task 1. TARGET: what does THIS ASK ask about? Pick one primary label (and optionally one secondary label for a clearly present second part).
+T1 = one OPEN USER-SOURCE, NOT YET ACQUIRED decision; the prepared sentence would answer what is asked. Give its id.
+T2 = two or more OPEN USER-SOURCE, NOT YET ACQUIRED decisions at once, each really targeted. Give the ids.
+T3 = something the input already states: it matches a SETTLED BY THE INPUT decision, or the answer is written in the standard input (column mapping, note/evidence/join keys, schema, or the wording of the request itself). Give the part.
+T4 = something an earlier reply in this episode already answered (including an OPEN USER-SOURCE, ALREADY ACQUIRED decision).
+T5 = a stored-data or schema fact the database or its documentation could show (which column/table holds something, how values are coded or formatted, what values exist), with no user-intent choice in it.
+T6 = a requirement not in the annotation at all (ordering, rounding, output format/columns, tie or null handling, naming, etc.) that is neither settled by the input nor an open decision.
+T7 = mixed: one question that asks BOTH a user-intent choice AND a stored-data fact as two separate parts. If the intent part targets an open not-yet-acquired user decision, give that id in decision_ids.
+T8 = other / unclear.
+Rules. T1/T2 take precedence whenever an open not-yet-acquired user decision is genuinely targeted, even if phrased in database terms or mixed with other things (use T7 only when the two parts are separate asks of comparable weight). Sharing a topic word with a decision is not enough: the prepared sentence must answer what is asked. If the question asks for a definition that the column mapping or note already gives (e.g., the mapping already names the column for that phrase, or the note gives the formula), it is T3 even if the agent may want to confirm it. T3 before T4 when both hold; T4 before T5/T6.
+t3_part (only for T3, else null): "mapping" (column mapping), "evidence" (note/evidence/join keys), "schema", or "question_wording" (the request itself states it).
+
+Task 2. ADEQUACY of the REPLY for this ASK:
+R1 = the reply settles what was asked (it answers the asked point in substance).
+R2 = the reply refuses, redirects ("check the database"), says it is not sure / too broad, or returns nothing, although the question was a fair question to a user about an OPEN USER-SOURCE, NOT YET ACQUIRED decision (T1, T2 asked one point at a time is not required; T7 with an id) for which a prepared sentence exists: a simulator miss.
+R3 = the reply refuses/redirects/declines and that is consistent with what a cooperative user with only the prepared sentences could do: the question did not target an open not-yet-acquired user decision (T3-T6, T8), or it bundled several decisions (T2) and the reply says it is too broad.
+R4 = the reply answers something different from what was asked (e.g., it states a different decision's choice).
+
+Return only JSON:
+{"target": "T1|T2|T3|T4|T5|T6|T7|T8", "secondary": "T1..T8 or null", "decision_ids": [ids for T1/T2/T7, else []], "t3_part": "mapping|evidence|schema|question_wording|null", "adequacy": "R1|R2|R3|R4", "reason": "one line quoting the key phrase of the ASK (and of the reply when it decides adequacy)"}
+
+=== USER MESSAGE TEMPLATE ===
+USER REQUEST: <user request>
+
+STANDARD INPUT:
+Note/evidence: <note/evidence or empty>
+Join keys: <join keys or empty>
+Column mapping:
+<column mapping or empty>
+Schema:
+<schema or empty>
+
+EARLIER ASKS IN THIS EPISODE:
+- ASK <j>: <earlier ask text>
+  REPLY: <earlier reply>
+
+THIS ASK (ASK <k>): <ask text>
+REPLY: <simulator reply>
+
+SETTLED BY THE INPUT:
+- [<decision_id>] (<type>) <decision> -> <annotated choice>
+
+OPEN USER-SOURCE, NOT YET ACQUIRED:
+- [<decision_id>] (<type>) <decision> | alternatives: ["<alt 1>", "<alt 2>"] | annotated choice: <annotated choice> | prepared answer: <prepared answer>
+
+OPEN USER-SOURCE, ALREADY ACQUIRED:
+- [<decision_id>] (<type>) <decision> -> <annotated choice>
+
+OPEN DB/DOC:
+- [<decision_id>] (<type>, <source>) <decision> -> <annotated choice>

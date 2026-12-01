@@ -1,0 +1,8 @@
+=== Paper condition ===
+Basic (Section 6 setup). Block inserted after the common review instruction.
+
+=== Template ({cid} = Q0's candidate id; one '- ' line per listed decision) ===
+(no block)
+
+=== Recorded block (bird:1009, GPT-4o) ===
+(no block)

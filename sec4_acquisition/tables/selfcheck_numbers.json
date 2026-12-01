@@ -1,0 +1,62 @@
+{
+ "pooled": {
+  "clarification decisions": 6612,
+  "identified": 4742,
+  "identified %": 71.7,
+  "of identified: asked": 8,
+  "of identified: asked %": 0.2,
+  "of identified: lookup only": 3153,
+  "of identified: lookup only %": 66.5,
+  "of identified: no related call": 1581,
+  "of identified: no related call %": 33.3,
+  "of identified: acquired": 6
+ },
+ "gpt-4o-2024-08-06": {
+  "clarification decisions": 1653,
+  "identified": 935,
+  "identified %": 56.6,
+  "of identified: asked": 1,
+  "of identified: asked %": 0.1,
+  "of identified: lookup only": 446,
+  "of identified: lookup only %": 47.7,
+  "of identified: no related call": 488,
+  "of identified: no related call %": 52.2,
+  "of identified: acquired": 1
+ },
+ "gpt-5.5-2026-04-23": {
+  "clarification decisions": 1653,
+  "identified": 1284,
+  "identified %": 77.7,
+  "of identified: asked": 1,
+  "of identified: asked %": 0.1,
+  "of identified: lookup only": 971,
+  "of identified: lookup only %": 75.6,
+  "of identified: no related call": 312,
+  "of identified: no related call %": 24.3,
+  "of identified: acquired": 1
+ },
+ "claude-sonnet-5": {
+  "clarification decisions": 1653,
+  "identified": 1067,
+  "identified %": 64.5,
+  "of identified: asked": 0,
+  "of identified: asked %": 0.0,
+  "of identified: lookup only": 628,
+  "of identified: lookup only %": 58.9,
+  "of identified: no related call": 439,
+  "of identified: no related call %": 41.1,
+  "of identified: acquired": 0
+ },
+ "deepseek-v4-pro": {
+  "clarification decisions": 1653,
+  "identified": 1456,
+  "identified %": 88.1,
+  "of identified: asked": 6,
+  "of identified: asked %": 0.4,
+  "of identified: lookup only": 1108,
+  "of identified: lookup only %": 76.1,
+  "of identified: no related call": 342,
+  "of identified: no related call %": 23.5,
+  "of identified: acquired": 4
+ }
+}
